@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مفكرتي</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow: hidden;
+    }
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+    }
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      background: transparent;
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:active { background: #f1f5f9; }
+    .logo-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #f59e0b;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .save-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .save-badge.saving {
+      color: #64748b;
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+    }
+    .new-btn {
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .new-btn:active { background: #d97706; }
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 25;
+    }
+    .backdrop.show { display: block; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 290px;
+      max-width: 85vw;
+      background: #ffffff;
+      border-left: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .search-box {
+      padding: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 34px 8px 30px;
+      font-size: 13px;
+      color: #1e293b;
+      outline: none;
+    }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: #fbbf24;
+    }
+    .search-icon {
+      position: absolute;
+      right: 10px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .clear-search {
+      position: absolute;
+      left: 8px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      display: none;
+      padding: 2px;
+    }
+    .clear-search.show { display: inline-flex; }
+    .sidebar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .close-sidebar-btn {
+      background: none;
+      border: none;
+      color: #d97706;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .notes-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .note-item {
+      width: 100%;
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #f1f5f9;
+      border-right-width: 4px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .note-item.active {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .note-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .note-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .note-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .pin-star { color: #f59e0b; font-size: 12px; }
+    .list-delete-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      border-radius: 6px;
+      color: #94a3b8;
+      cursor: pointer;
+      display: inline-flex;
+    }
+    .list-delete-btn:active { color: #e11d48; background: #ffe4e6; }
+    .note-item-preview {
+      font-size: 12px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+    .note-item-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .editor-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .toolbar {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      background: rgba(248, 250, 252, 0.8);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .colors-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .colors-label { font-size: 12px; color: #64748b; }
+    .color-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-btn.selected {
+      outline: 2px solid #334155;
+      outline-offset: 1px;
+    }
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .action-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .action-btn.pinned {
+      color: #d97706;
+      background: #fef3c7;
+    }
+    .action-btn.danger {
+      color: #e11d48;
+      background: #fff1f2;
+    }
+    .editor-fields {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .title-input {
+      width: 100%;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      background: transparent;
+      border: none;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .body-input {
+      width: 100%;
+      flex: 1;
+      resize: none;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #334155;
+      background: transparent;
+      border: none;
+      outline: none;
+      min-height: 200px;
+    }
+    .empty-state {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+    }
+    .empty-state.show { display: flex; }
+    .editor-footer {
+      padding: 8px 16px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .c-slate-border { border-right-color: #cbd5e1; }
+    .c-amber-border { border-right-color: #fbbf24; }
+    .c-emerald-border { border-right-color: #34d399; }
+    .c-sky-border { border-right-color: #38bdf8; }
+    .c-rose-border { border-right-color: #fb7185; }
+    .c-slate-bg { background: #ffffff; }
+    .c-amber-bg { background: #fffdf5; }
+    .c-emerald-bg { background: #f6fef9; }
+    .c-sky-bg { background: #f5faff; }
+    .c-rose-bg { background: #fff6f7; }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    }
+    .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .modal-desc { font-size: 13px; color: #475569; margin-bottom: 18px; line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-cancel {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-confirm {
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      z-index: 60;
+    }
+    .toast.show { display: block; }
+    @media (min-width: 768px) {
+      #toggleSidebarBtn, .close-sidebar-btn { display: none; }
+      .sidebar {
+        position: static;
+        transform: none;
+        width: 300px;
+      }
+      .main { background: #f8fafc; padding: 14px; }
+      .editor-card {
+        max-width: 820px;
+        width: 100%;
+        margin: 0 auto;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="header-right">
+        <button id="toggleSidebarBtn" type="button" class="icon-btn" aria-label="قائمة الملاحظات">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="logo-box">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+        <h1 class="app-title">مفكرتي</h1>
+      </div>
+      <div class="header-left">
+        <span id="saveStatus" class="save-badge">تم الحفظ</span>
+        <button id="newNoteHeaderBtn" type="button" class="new-btn">
+          <span>+</span>
+          <span>جديدة</span>
+        </button>
+      </div>
+    </header>
+    <div class="workspace">
+      <div id="sidebarBackdrop" class="backdrop"></div>
+      <aside id="sidebar" class="sidebar">
+        <div class="search-box">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="searchInput" type="text" class="search-input" placeholder="ابحث في الملاحظات..." />
+            <button id="clearSearchBtn" type="button" class="clear-search" aria-label="مسح">✕</button>
+          </div>
+          <div class="sidebar-meta">
+            <span id="notesCountLabel">0 ملاحظات</span>
+            <button id="closeSidebarMobileBtn" type="button" class="close-sidebar-btn">إغلاق</button>
+          </div>
+        </div>
+        <div id="notesList" class="notes-list"></div>
+      </aside>
+      <main class="main">
+        <div id="editorContainer" class="editor-card c-slate-bg">
+          <div class="toolbar">
+            <div class="colors-group">
+              <span class="colors-label">اللون:</span>
+              <button type="button" data-color="slate" class="color-btn" style="background:#cbd5e1"></button>
+              <button type="button" data-color="amber" class="color-btn" style="background:#fcd34d"></button>
+              <button type="button" data-color="emerald" class="color-btn" style="background:#6ee7b7"></button>
+              <button type="button" data-color="sky" class="color-btn" style="background:#7dd3fc"></button>
+              <button type="button" data-color="rose" class="color-btn" style="background:#fda4af"></button>
+            </div>
+            <div class="actions-group">
+              <button id="pinNoteBtn" type="button" class="action-btn">
+                <span>★</span>
+                <span id="pinBtnText">تثبيت</span>
+              </button>
+              <button id="copyNoteBtn" type="button" class="action-btn">نسخ</button>
+              <button id="deleteNoteBtn" type="button" class="action-btn danger">حذف</button>
+            </div>
+          </div>
+          <div id="noteEditorFields" class="editor-fields">
+            <input id="noteTitleInput" type="text" class="title-input" placeholder="عنوان الملاحظة..." />
+            <textarea id="noteBodyInput" class="body-input" placeholder="ابدأ الكتابة هنا... يتم الحفظ تلقائياً."></textarea>
+          </div>
+          <div id="emptyEditorState" class="empty-state">
+            <h2 style="font-size:17px;margin-bottom:6px;">لا توجد ملاحظة محددة</h2>
+            <p style="font-size:13px;color:#64748b;margin-bottom:16px;">اختر ملاحظة من القائمة أو أنشئ ملاحظة جديدة.</p>
+            <button id="emptyNewNoteBtn" type="button" class="new-btn">+ ملاحظة جديدة</button>
+          </div>
+          <div id="editorFooter" class="editor-footer">
+            <span id="wordCharCount">0 كلمة · 0 حرف</span>
+            <span id="lastUpdatedLabel">الآن</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="deleteModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 class="modal-title">حذف الملاحظة؟</h3>
+      <p class="modal-desc">هل أنت متأكد من حذف هذه الملاحظة؟ لا يمكن التراجع عن هذا الإجراء.</p>
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" type="button" class="btn-cancel">إلغاء</button>
+        <button id="confirmDeleteBtn" type="button" class="btn-confirm">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script>
+    (function () {
+      var STORAGE_KEY = 'arabic_notes_app_v1';
+      var DOT_COLORS = {
+        slate: '#94a3b8',
+        amber: '#fbbf24',
+        emerald: '#34d399',
+        sky: '#38bdf8',
+        rose: '#fb7185'
+      };
+      var notes = [];
+      var activeNoteId = null;
+      var pendingDeleteId = null;
+      var searchQuery = '';
+      var saveTimeout = null;
+      var toastTimeout = null;
+
+      var sidebar = document.getElementById('sidebar');
+      var sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      var toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+      var closeSidebarMobileBtn = document.getElementById('closeSidebarMobileBtn');
+      var newNoteHeaderBtn = document.getElementById('newNoteHeaderBtn');
+      var emptyNewNoteBtn = document.getElementById('emptyNewNoteBtn');
+      var searchInput = document.getElementById('searchInput');
+      var clearSearchBtn = document.getElementById('clearSearchBtn');
+      var notesCountLabel = document.getElementById('notesCountLabel');
+      var notesList = document.getElementById('notesList');
+      var saveStatus = document.getElementById('saveStatus');
+      var editorContainer = document.getElementById('editorContainer');
+      var noteEditorFields = document.getElementById('noteEditorFields');
+      var emptyEditorState = document.getElementById('emptyEditorState');
+      var editorFooter = document.getElementById('editorFooter');
+      var noteTitleInput = document.getElementById('noteTitleInput');
+      var noteBodyInput = document.getElementById('noteBodyInput');
+      var wordCharCount = document.getElementById('wordCharCount');
+      var lastUpdatedLabel = document.getElementById('lastUpdatedLabel');
+      var pinNoteBtn = document.getElementById('pinNoteBtn');
+      var pinBtnText = document.getElementById('pinBtnText');
+      var copyNoteBtn = document.getElementById('copyNoteBtn');
+      var deleteNoteBtn = document.getElementById('deleteNoteBtn');
+      var colorButtons = document.querySelectorAll('.color-btn');
+      var deleteModal = document.getElementById('deleteModal');
+      var cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+      var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+      var toast = document.getElementById('toast');
+
+      function generateId() {
+        return 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      }
+      function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+      function loadNotes() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) notes = parsed;
+          }
+        } catch (e) { notes = []; }
+        if (notes.length === 0) {
+          notes = [{
+            id: generateId(),
+            title: 'أهلاً بك في مفكرتك!',
+            body: 'اكتب ملاحظاتك هنا وسيتم حفظها تلقائياً على جهازك بدون الحاجة للإنترنت.',
+            color: 'amber',
+            pinned: true,
+            updatedAt: Date.now()
+          }];
+          persistNotes();
+        }
+        var sorted = getSortedFilteredNotes();
+        activeNoteId = sorted.length > 0 ? sorted[0].id : null;
+      }
+      function persistNotes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+          saveStatus.textContent = 'تم الحفظ';
+          saveStatus.className = 'save-badge';
+        } catch (e) { saveStatus.textContent = 'تعذّر الحفظ'; }
+      }
+      function scheduleSave() {
+        saveStatus.textContent = 'جارٍ الحفظ...';
+        saveStatus.className = 'save-badge saving';
+        if (saveTimeout) clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(persistNotes, 250);
+      }
+      function getSortedFilteredNotes() {
+        var q = searchQuery.trim().toLowerCase();
+        return notes
+          .filter(function (n) {
+            if (!q) return true;
+            return (n.title || '').toLowerCase().indexOf(q) !== -1 ||
+                   (n.body || '').toLowerCase().indexOf(q) !== -1;
+          })
+          .sort(function (a, b) {
+            if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+            return (b.updatedAt || 0) - (a.updatedAt || 0);
+          });
+      }
+      function formatDate(ts) {
+        if (!ts) return '';
+        try {
+          return new Intl.DateTimeForma
