@@ -1200,9 +1200,9 @@
           <img id="modalAvatarImg" class="profile-avatar-img" alt="" />
         </div>
         <div class="profile-photo-actions">
-          <button id="pickAvatarBtn" type="button" class="small-btn primary">اختيار صورة من المعرض</button>
+          <label id="pickAvatarBtn" for="avatarFileInput" class="small-btn primary" style="display:inline-flex;align-items:center;">اختيار صورة من المعرض</label>
           <button id="resetAvatarBtn" type="button" class="small-btn">الصورة الافتراضية</button>
-          <input id="avatarFileInput" type="file" accept="image/*" style="display:none;" />
+          <input id="avatarFileInput" type="file" accept="image/*" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;" />
         </div>
       </div>
 
@@ -2537,7 +2537,6 @@
       });
       pickAvatarBtn.addEventListener('click', function () {
         avatarFileInput.value = '';
-        avatarFileInput.click();
       });
       resetAvatarBtn.addEventListener('click', function () {
         draftAvatar = '';
