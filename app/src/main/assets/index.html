@@ -484,6 +484,33 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
+    }
+    .read-fab {
+      position: absolute;
+      bottom: 48px;
+      left: 16px;
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      min-width: 54px;
+      height: 50px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      z-index: 15;
+    }
+    .read-fab:active { background: #d97706; transform: scale(0.96); }
+    .read-fab.speaking {
+      background: #e11d48;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
     }
     .toolbar {
       padding: 10px 14px;
@@ -565,6 +592,7 @@
       line-height: 1.75;
       color: #334155;
       min-height: 180px;
+      padding-bottom: 66px;
     }
     .empty-state {
       flex: 1;
@@ -1125,6 +1153,10 @@
             <input id="noteTitleInput" type="text" class="title-input" placeholder="عنوان الملاحظة..." />
             <textarea id="noteBodyInput" class="body-input" placeholder="ابدأ الكتابة هنا... يتم الحفظ تلقائياً."></textarea>
           </div>
+          <button id="readNoteBtn" type="button" class="read-fab" aria-label="قراءة الملاحظة">
+            <span id="readBtnIcon">🔊</span>
+            <span id="readBtnText">قراءة</span>
+          </button>
           <div id="emptyEditorState" class="empty-state">
             <h2 id="emptyEditorTitle" style="font-size:17px;margin-bottom:6px;">لا توجد ملاحظة محددة</h2>
             <p id="emptyEditorDesc" style="font-size:13px;color:#64748b;margin-bottom:16px;">اختر ملاحظة من القائمة أو أنشئ ملاحظة جديدة.</p>
@@ -1299,6 +1331,9 @@
           unhide: 'إظهار',
           copy: 'نسخ',
           delete: 'حذف',
+          readBtn: 'قراءة',
+          stopReadBtn: 'إيقاف',
+          ttsUnavailable: 'ميزة القراءة غير متوفرة في هذا المتصفح',
           titlePlaceholder: 'عنوان الملاحظة...',
           bodyPlaceholder: 'ابدأ الكتابة هنا... يتم الحفظ تلقائياً.',
           emptyTitle: 'لا توجد ملاحظة محددة',
@@ -1402,6 +1437,9 @@
           unhide: 'Unhide',
           copy: 'Copy',
           delete: 'Delete',
+          readBtn: 'Read',
+          stopReadBtn: 'Stop',
+          ttsUnavailable: 'Text-to-speech is not available here',
           titlePlaceholder: 'Note title...',
           bodyPlaceholder: 'Start writing here... auto-saved locally.',
           emptyTitle: 'No note selected',
@@ -1550,6 +1588,10 @@
       var longPressTriggered = false;
       var copyNoteBtn = document.getElementById('copyNoteBtn');
       var deleteNoteBtn = document.getElementById('deleteNoteBtn');
+      var readNoteBtn = document.getElementById('readNoteBtn');
+      var readBtnIcon = document.getElementById('readBtnIcon');
+      var readBtnText = document.getElementById('readBtnText');
+      var isSpeaking = false;
       var colorButtons = document.querySelectorAll('.color-btn');
       var deleteModal = document.getElementById('deleteModal');
       var deleteModalTitle = document.getElementById('deleteModalTitle');
@@ -1640,6 +1682,7 @@
         colorsLabel.textContent = t('colorLabel');
         copyNoteBtn.textContent = t('copy');
         deleteNoteBtn.textContent = t('delete');
+        updateReadButtonUI();
         noteTitleInput.placeholder = t('titlePlaceholder');
         noteBodyInput.placeholder = t('bodyPlaceholder');
         emptyNewNoteBtn.textContent = t('emptyBtn');
@@ -1738,7 +1781,75 @@
       }
 
       // Mode Switching
+      function updateReadButtonUI() {
+        if (isSpeaking) {
+          readNoteBtn.classList.add('speaking');
+          readBtnIcon.textContent = '⏹️';
+          readBtnText.textContent = t('stopReadBtn');
+        } else {
+          readNoteBtn.classList.remove('speaking');
+          readBtnIcon.textContent = '🔊';
+          readBtnText.textContent = t('readBtn');
+        }
+      }
+      function stopReading() {
+        isSpeaking = false;
+        updateReadButtonUI();
+        if (window.AndroidTTS) {
+          try { window.AndroidTTS.stop(); } catch (e) {}
+        }
+        if (window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+      window.onAndroidTTSEnd = function () {
+        isSpeaking = false;
+        updateReadButtonUI();
+      };
+      function startReadingNote() {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        var textToRead = [note.title, note.body].filter(Boolean).join('. ').trim();
+        if (!textToRead) {
+          showToast(t('noteEmpty'));
+          return;
+        }
+        var hasArabic = /[؀-ۿ]/.test(textToRead);
+        var langCode = hasArabic ? 'ar' : 'en';
+
+        if (window.AndroidTTS) {
+          try {
+            isSpeaking = true;
+            updateReadButtonUI();
+            window.AndroidTTS.speak(textToRead, langCode);
+            return;
+          } catch (e) {}
+        }
+        if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
+          try {
+            window.speechSynthesis.cancel();
+            var utter = new SpeechSynthesisUtterance(textToRead);
+            utter.lang = hasArabic ? 'ar-SA' : 'en-US';
+            utter.onend = function () {
+              isSpeaking = false;
+              updateReadButtonUI();
+            };
+            utter.onerror = function () {
+              isSpeaking = false;
+              updateReadButtonUI();
+            };
+            isSpeaking = true;
+            updateReadButtonUI();
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch (e) {}
+        }
+        isSpeaking = false;
+        updateReadButtonUI();
+        showToast(t('ttsUnavailable'));
+      }
       function switchMode(mode) {
+        stopReading();
         if (mode === 'tasks') {
           tabTasksBtn.classList.add('active');
           tabNotesBtn.classList.remove('active');
@@ -1899,12 +2010,14 @@
           } else {
             noteEditorFields.style.display = 'none';
             editorFooter.style.display = 'none';
+            readNoteBtn.style.display = 'none';
             emptyEditorState.classList.add('show');
             return;
           }
         }
         noteEditorFields.style.display = 'flex';
         editorFooter.style.display = 'flex';
+        readNoteBtn.style.display = 'inline-flex';
         emptyEditorState.classList.remove('show');
         noteTitleInput.value = note.title || '';
         noteBodyInput.value = note.body || '';
@@ -2283,6 +2396,7 @@
         }
         var item = e.target.closest('.note-item');
         if (!item) return;
+        stopReading();
         activeNoteId = item.dataset.noteId;
         renderNotesList();
         renderEditor();
@@ -2371,6 +2485,10 @@
         } else {
           openPinModal('unlock', null);
         }
+      });
+      readNoteBtn.addEventListener('click', function () {
+        if (isSpeaking) stopReading();
+        else startReadingNote();
       });
       copyNoteBtn.addEventListener('click', function () {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
