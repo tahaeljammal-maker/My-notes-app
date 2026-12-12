@@ -512,6 +512,102 @@
       background: #e11d48;
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
     }
+    .recording-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: #fff1f2;
+      border-bottom: 1px solid #fecdd3;
+      color: #be123c;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .recording-bar.show { display: flex; }
+    .note-attachments {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+      padding-bottom: 66px;
+    }
+    .note-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+    }
+    .note-photo-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      aspect-ratio: 1 / 1;
+      background: #f1f5f9;
+    }
+    .note-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .att-remove-btn {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .note-audios-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .note-audio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .note-audio-item audio {
+      flex: 1;
+      height: 34px;
+      min-width: 0;
+    }
+    .audio-del-btn {
+      background: #fff1f2;
+      color: #e11d48;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html.dark .recording-bar {
+      background: #4c0519;
+      border-color: #9f1239;
+      color: #fda4af;
+    }
+    html.dark .note-photo-wrap,
+    html.dark .note-audio-item {
+      background: #0f172a;
+      border-color: #334155;
+    }
     .toolbar {
       padding: 10px 14px;
       border-bottom: 1px solid #f1f5f9;
@@ -1145,13 +1241,30 @@
                 <span id="pinBtnText">تثبيت</span>
               </button>
 
+              <label id="addPhotoLabel" for="notePhotoInput" class="action-btn" style="cursor:pointer;">
+                <span>🖼️</span>
+                <span id="addPhotoText">صورة</span>
+              </label>
+              <input id="notePhotoInput" type="file" accept="image/*" multiple style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;" />
+              <button id="recordVoiceBtn" type="button" class="action-btn">
+                <span>🎙️</span>
+                <span id="recordVoiceText">تسجيل</span>
+              </button>
               <button id="copyNoteBtn" type="button" class="action-btn">نسخ</button>
               <button id="deleteNoteBtn" type="button" class="action-btn danger">حذف</button>
             </div>
           </div>
+          <div id="recordingBar" class="recording-bar">
+            <span id="recordingStatusText">🔴 جارٍ التسجيل الصوتي... 00:00</span>
+            <button id="stopRecordBtn" type="button" class="small-btn danger">⏹️ إيقاف وحفظ</button>
+          </div>
           <div id="noteEditorFields" class="editor-fields">
             <input id="noteTitleInput" type="text" class="title-input" placeholder="عنوان الملاحظة..." />
             <textarea id="noteBodyInput" class="body-input" placeholder="ابدأ الكتابة هنا... يتم الحفظ تلقائياً."></textarea>
+            <div id="noteAttachments" class="note-attachments">
+              <div id="notePhotosGrid" class="note-photos-grid"></div>
+              <div id="noteAudiosList" class="note-audios-list"></div>
+            </div>
           </div>
           <button id="readNoteBtn" type="button" class="read-fab" aria-label="قراءة الملاحظة">
             <span id="readBtnIcon">🔊</span>
@@ -1252,6 +1365,14 @@
           </div>
         </div>
 
+        <div class="settings-row">
+          <span id="voiceGenderLabel" class="settings-row-label">صوت القراءة</span>
+          <div class="lang-pills">
+            <button id="voiceMaleBtn" type="button" class="lang-pill active">👨 شاب</button>
+            <button id="voiceFemaleBtn" type="button" class="lang-pill">👩 بنت</button>
+          </div>
+        </div>
+
         <p id="vaultSettingDesc" class="profile-hint" style="margin-bottom:10px;">اضغط مطولاً على أي ملاحظة في القائمة لقفلها، ثم افتحها من زر 🔒 القفل داخل القائمة.</p>
 
         <label id="pinSettingLabel" for="pinSettingInput" class="profile-field-label">كلمة مرور القفل (4 أرقام)</label>
@@ -1290,6 +1411,14 @@
         <button id="contextLockBtn" type="button" class="new-btn" style="width:100%;justify-content:center;">🔒 قفل الملاحظة</button>
         <button id="contextCancelBtn" type="button" class="btn-cancel" style="width:100%;">إلغاء</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Photo Preview Modal -->
+  <div id="photoPreviewModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:92vw;padding:10px;text-align:center;">
+      <img id="photoPreviewImg" src="" alt="" style="max-width:100%;max-height:75vh;border-radius:10px;display:block;margin:0 auto 10px;" />
+      <button id="closePhotoPreviewBtn" type="button" class="btn-cancel" style="width:100%;">إغلاق</button>
     </div>
   </div>
 
@@ -1368,6 +1497,20 @@
           themeLabel: 'المظهر',
           lightMode: '☀️ فاتح',
           darkMode: '🌙 داكن',
+          voiceGenderLabel: 'صوت القراءة',
+          voiceMale: '👨 شاب',
+          voiceFemale: '👩 بنت',
+          addPhoto: 'صورة',
+          recordVoice: 'تسجيل',
+          stopSaveVoice: '⏹️ إيقاف وحفظ',
+          recordingPrefix: '🔴 جارٍ التسجيل... ',
+          voiceSaved: 'تم حفظ التسجيل الصوتي',
+          voiceError: 'تعذّر تشغيل المايكروفون',
+          photoAdded: 'تمت إضافة الصورة',
+          photoRemoved: 'تم حذف الصورة',
+          audioRemoved: 'تم حذف التسجيل الصوتي',
+          audioNotePreview: '🎙️ تسجيل صوتي',
+          photoNotePreview: '🖼️ صورة',
           showHiddenLabel: 'إظهار الملاحظات والمهام المخفية',
           on: 'مفعّل',
           off: 'مغلق',
@@ -1474,6 +1617,20 @@
           themeLabel: 'Theme',
           lightMode: '☀️ Light',
           darkMode: '🌙 Dark',
+          voiceGenderLabel: 'Reading Voice',
+          voiceMale: '👨 Male',
+          voiceFemale: '👩 Female',
+          addPhoto: 'Photo',
+          recordVoice: 'Record',
+          stopSaveVoice: '⏹️ Stop & Save',
+          recordingPrefix: '🔴 Recording... ',
+          voiceSaved: 'Voice note saved',
+          voiceError: 'Microphone unavailable',
+          photoAdded: 'Photo added',
+          photoRemoved: 'Photo removed',
+          audioRemoved: 'Voice note deleted',
+          audioNotePreview: '🎙️ Voice note',
+          photoNotePreview: '🖼️ Photo',
           showHiddenLabel: 'Show hidden notes & tasks',
           on: 'On',
           off: 'Off',
@@ -1528,10 +1685,17 @@
       };
       var notes = [];
       var slots = [];
-      var profile = { name: '', avatar: '', lang: 'ar', darkMode: false, pin: '' };
+      var profile = { name: '', avatar: '', lang: 'ar', darkMode: false, voiceGender: 'male', pin: '' };
       var draftAvatar = '';
       var draftLang = 'ar';
       var draftDarkMode = false;
+      var draftVoiceGender = 'male';
+      var isRecording = false;
+      var recordSeconds = 0;
+      var recordTimer = null;
+      var mediaRecorder = null;
+      var mediaChunks = [];
+      var mediaStream = null;
       var vaultUnlocked = false;
       var pinModalMode = 'unlock';
       var pendingLockNoteId = null;
@@ -1629,6 +1793,21 @@
       var themeSettingLabel = document.getElementById('themeSettingLabel');
       var themeLightBtn = document.getElementById('themeLightBtn');
       var themeDarkBtn = document.getElementById('themeDarkBtn');
+      var voiceGenderLabel = document.getElementById('voiceGenderLabel');
+      var voiceMaleBtn = document.getElementById('voiceMaleBtn');
+      var voiceFemaleBtn = document.getElementById('voiceFemaleBtn');
+      var addPhotoText = document.getElementById('addPhotoText');
+      var notePhotoInput = document.getElementById('notePhotoInput');
+      var recordVoiceBtn = document.getElementById('recordVoiceBtn');
+      var recordVoiceText = document.getElementById('recordVoiceText');
+      var recordingBar = document.getElementById('recordingBar');
+      var recordingStatusText = document.getElementById('recordingStatusText');
+      var stopRecordBtn = document.getElementById('stopRecordBtn');
+      var notePhotosGrid = document.getElementById('notePhotosGrid');
+      var noteAudiosList = document.getElementById('noteAudiosList');
+      var photoPreviewModal = document.getElementById('photoPreviewModal');
+      var photoPreviewImg = document.getElementById('photoPreviewImg');
+      var closePhotoPreviewBtn = document.getElementById('closePhotoPreviewBtn');
       var sidebarVaultBtn = document.getElementById('sidebarVaultBtn');
       var vaultBtnIcon = document.getElementById('vaultBtnIcon');
       var vaultBtnText = document.getElementById('vaultBtnText');
@@ -1703,6 +1882,13 @@
         themeSettingLabel.textContent = t('themeLabel');
         themeLightBtn.textContent = t('lightMode');
         themeDarkBtn.textContent = t('darkMode');
+        voiceGenderLabel.textContent = t('voiceGenderLabel');
+        voiceMaleBtn.textContent = t('voiceMale');
+        voiceFemaleBtn.textContent = t('voiceFemale');
+        addPhotoText.textContent = t('addPhoto');
+        recordVoiceText.textContent = t('recordVoice');
+        stopRecordBtn.textContent = t('stopSaveVoice');
+        closePhotoPreviewBtn.textContent = t('close');
         vaultSettingDesc.textContent = t('vaultSettingDesc');
         pinSettingLabel.textContent = t('pinLabel');
         updateVaultButtonUI();
@@ -1740,11 +1926,12 @@
               profile.avatar = typeof parsed.avatar === 'string' ? parsed.avatar : '';
               profile.lang = parsed.lang === 'en' ? 'en' : 'ar';
               profile.darkMode = Boolean(parsed.darkMode);
+              profile.voiceGender = parsed.voiceGender === 'female' ? 'female' : 'male';
               profile.pin = typeof parsed.pin === 'string' ? parsed.pin : '';
             }
           }
         } catch (e) {
-          profile = { name: '', avatar: '', lang: 'ar', darkMode: false, pin: '' };
+          profile = { name: '', avatar: '', lang: 'ar', darkMode: false, voiceGender: 'male', pin: '' };
         }
       }
       function persistProfile() {
@@ -1821,7 +2008,7 @@
           try {
             isSpeaking = true;
             updateReadButtonUI();
-            window.AndroidTTS.speak(textToRead, langCode);
+            window.AndroidTTS.speak(textToRead, langCode, profile.voiceGender || 'male');
             return;
           } catch (e) {}
         }
@@ -1830,6 +2017,7 @@
             window.speechSynthesis.cancel();
             var utter = new SpeechSynthesisUtterance(textToRead);
             utter.lang = hasArabic ? 'ar-SA' : 'en-US';
+            utter.pitch = (profile.voiceGender === 'female') ? 1.18 : 0.85;
             utter.onend = function () {
               isSpeaking = false;
               updateReadButtonUI();
@@ -1976,7 +2164,12 @@
           var color = note.color || 'slate';
           var title = (note.title || '').trim() || t('untitled');
           var isLocked = Boolean(note.locked);
-          var preview = (note.body || '').trim().split('\n')[0] || t('noText');
+          var preview = (note.body || '').trim().split('\n')[0];
+          if (!preview) {
+            if (Array.isArray(note.audios) && note.audios.length > 0) preview = t('audioNotePreview');
+            else if (Array.isArray(note.photos) && note.photos.length > 0) preview = t('photoNotePreview');
+            else preview = t('noText');
+          }
           return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active' : '') + '">' +
             '<div class="note-item-head">' +
               '<span class="note-item-title">' + (isLocked ? '🔒 ' : '') + escapeHtml(title) + '</span>' +
@@ -2035,7 +2228,25 @@
           pinBtnText.textContent = t('pin');
         }
 
+        renderNoteAttachments(note);
         updateWordCountAndTime(note);
+      }
+      function renderNoteAttachments(note) {
+        var photos = Array.isArray(note.photos) ? note.photos : [];
+        var audios = Array.isArray(note.audios) ? note.audios : [];
+        notePhotosGrid.innerHTML = photos.map(function (src, idx) {
+          return '<div class="note-photo-wrap">' +
+            '<img src="' + src + '" class="note-photo-img" data-preview-photo="' + idx + '" alt="" />' +
+            '<button type="button" class="att-remove-btn" data-remove-photo="' + idx + '" aria-label="delete">✕</button>' +
+          '</div>';
+        }).join('');
+        noteAudiosList.innerHTML = audios.map(function (item, idx) {
+          var src = typeof item === 'string' ? item : item.src;
+          return '<div class="note-audio-item">' +
+            '<audio controls src="' + src + '"></audio>' +
+            '<button type="button" class="audio-del-btn" data-remove-audio="' + idx + '">✕</button>' +
+          '</div>';
+        }).join('');
       }
       function createNewNote() {
         var newNote = {
@@ -2486,6 +2697,178 @@
           openPinModal('unlock', null);
         }
       });
+      // Note Photos (multiple)
+      notePhotoInput.addEventListener('change', function (e) {
+        var files = e.target.files;
+        if (!files || files.length === 0) return;
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        if (!Array.isArray(note.photos)) note.photos = [];
+        Array.prototype.forEach.call(files, function (file) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxDim = 800;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                else { w = Math.round(w * maxDim / h); h = maxDim; }
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              note.photos.push(canvas.toDataURL('image/jpeg', 0.78));
+              note.updatedAt = Date.now();
+              persistNotes();
+              renderNoteAttachments(note);
+              renderNotesList();
+              showToast(t('photoAdded'));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+        notePhotoInput.value = '';
+      });
+      notePhotosGrid.addEventListener('click', function (e) {
+        var remBtn = e.target.closest('[data-remove-photo]');
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note || !Array.isArray(note.photos)) return;
+        if (remBtn) {
+          var idx = parseInt(remBtn.getAttribute('data-remove-photo'), 10);
+          note.photos.splice(idx, 1);
+          note.updatedAt = Date.now();
+          persistNotes();
+          renderNoteAttachments(note);
+          renderNotesList();
+          showToast(t('photoRemoved'));
+          return;
+        }
+        var imgEl = e.target.closest('[data-preview-photo]');
+        if (imgEl) {
+          var pidx = parseInt(imgEl.getAttribute('data-preview-photo'), 10);
+          if (note.photos[pidx]) {
+            photoPreviewImg.src = note.photos[pidx];
+            photoPreviewModal.classList.add('show');
+          }
+        }
+      });
+      closePhotoPreviewBtn.addEventListener('click', function () {
+        photoPreviewModal.classList.remove('show');
+      });
+      photoPreviewModal.addEventListener('click', function (e) {
+        if (e.target === photoPreviewModal) photoPreviewModal.classList.remove('show');
+      });
+
+      // Voice Recording inside Note
+      function formatRecTime(sec) {
+        var m = ('0' + Math.floor(sec / 60)).slice(-2);
+        var s = ('0' + (sec % 60)).slice(-2);
+        return m + ':' + s;
+      }
+      function saveAudioToActiveNote(dataUrl) {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note || !dataUrl) return;
+        if (!Array.isArray(note.audios)) note.audios = [];
+        note.audios.push({ src: dataUrl, createdAt: Date.now() });
+        note.updatedAt = Date.now();
+        persistNotes();
+        renderNoteAttachments(note);
+        renderNotesList();
+        showToast(t('voiceSaved'));
+      }
+      window.onAndroidAudioRecorded = function (dataUrl) {
+        saveAudioToActiveNote(dataUrl);
+      };
+      window.onAndroidAudioError = function () {
+        isRecording = false;
+        if (recordTimer) { clearInterval(recordTimer); recordTimer = null; }
+        recordingBar.classList.remove('show');
+        showToast(t('voiceError'));
+      };
+      function startRecordingUI() {
+        isRecording = true;
+        recordSeconds = 0;
+        recordingStatusText.textContent = t('recordingPrefix') + '00:00';
+        recordingBar.classList.add('show');
+        if (recordTimer) clearInterval(recordTimer);
+        recordTimer = setInterval(function () {
+          recordSeconds += 1;
+          recordingStatusText.textContent = t('recordingPrefix') + formatRecTime(recordSeconds);
+        }, 1000);
+      }
+      function stopRecordingUI() {
+        isRecording = false;
+        if (recordTimer) { clearInterval(recordTimer); recordTimer = null; }
+        recordingBar.classList.remove('show');
+      }
+      recordVoiceBtn.addEventListener('click', function () {
+        if (isRecording) {
+          stopRecordBtn.click();
+          return;
+        }
+        if (window.AndroidRecorder) {
+          try {
+            var started = window.AndroidRecorder.startRecording();
+            if (started) startRecordingUI();
+            return;
+          } catch (e) {}
+        }
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            mediaStream = stream;
+            mediaChunks = [];
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = function (ev) {
+              if (ev.data && ev.data.size > 0) mediaChunks.push(ev.data);
+            };
+            mediaRecorder.onstop = function () {
+              var blob = new Blob(mediaChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+              var r = new FileReader();
+              r.onloadend = function () { saveAudioToActiveNote(r.result); };
+              r.readAsDataURL(blob);
+              if (mediaStream) {
+                mediaStream.getTracks().forEach(function (tr) { tr.stop(); });
+                mediaStream = null;
+              }
+            };
+            mediaRecorder.start();
+            startRecordingUI();
+          }).catch(function () {
+            showToast(t('voiceError'));
+          });
+        } else {
+          showToast(t('voiceError'));
+        }
+      });
+      stopRecordBtn.addEventListener('click', function () {
+        if (!isRecording) return;
+        stopRecordingUI();
+        if (window.AndroidRecorder) {
+          try { window.AndroidRecorder.stopRecording(); } catch (e) {}
+          return;
+        }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+      });
+      noteAudiosList.addEventListener('click', function (e) {
+        var delBtn = e.target.closest('[data-remove-audio]');
+        if (!delBtn) return;
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note || !Array.isArray(note.audios)) return;
+        var idx = parseInt(delBtn.getAttribute('data-remove-audio'), 10);
+        note.audios.splice(idx, 1);
+        note.updatedAt = Date.now();
+        persistNotes();
+        renderNoteAttachments(note);
+        renderNotesList();
+        showToast(t('audioRemoved'));
+      });
+
       readNoteBtn.addEventListener('click', function () {
         if (isSpeaking) stopReading();
         else startReadingNote();
@@ -2618,11 +3001,19 @@
           themeLightBtn.classList.add('active');
           themeDarkBtn.classList.remove('active');
         }
+        if (draftVoiceGender === 'female') {
+          voiceFemaleBtn.classList.add('active');
+          voiceMaleBtn.classList.remove('active');
+        } else {
+          voiceMaleBtn.classList.add('active');
+          voiceFemaleBtn.classList.remove('active');
+        }
       }
       function openSettingsModal() {
         draftAvatar = profile.avatar || '';
         draftLang = profile.lang || 'ar';
         draftDarkMode = Boolean(profile.darkMode);
+        draftVoiceGender = profile.voiceGender === 'female' ? 'female' : 'male';
         profileNameInput.value = profile.name || '';
         pinSettingInput.value = profile.pin || '';
         renderDraftSettingsUI();
@@ -2665,6 +3056,18 @@
       });
       themeDarkBtn.addEventListener('click', function () {
         setThemeImmediately(true);
+      });
+      voiceMaleBtn.addEventListener('click', function () {
+        draftVoiceGender = 'male';
+        profile.voiceGender = 'male';
+        persistProfile();
+        renderDraftSettingsUI();
+      });
+      voiceFemaleBtn.addEventListener('click', function () {
+        draftVoiceGender = 'female';
+        profile.voiceGender = 'female';
+        persistProfile();
+        renderDraftSettingsUI();
       });
       clearPinBtn.addEventListener('click', function () {
         pinSettingInput.value = '';
