@@ -246,15 +246,16 @@
       border: none;
       background: #f1f5f9;
       color: #64748b;
-      padding: 8px 12px;
+      padding: 8px 6px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
     .mode-tab.active {
       background: #fef3c7;
@@ -1150,6 +1151,174 @@
       background: #f8fafc;
       color: #0f172a;
     }
+    /* Expenses & Calculator View */
+    .expenses-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow-y: auto;
+      background: #f8fafc;
+    }
+    .expenses-view.show { display: flex; }
+    .expenses-container {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+    .exp-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .exp-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .exp-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .exp-field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .exp-num-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+    }
+    .exp-num-input:focus {
+      border-color: #f59e0b;
+      background: #ffffff;
+    }
+    .exp-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .exp-stat-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .exp-stat-label {
+      font-size: 11px;
+      color: #92400e;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .exp-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #b45309;
+    }
+    .calc-display {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      direction: ltr;
+      min-height: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .calc-expr {
+      font-size: 12px;
+      color: #94a3b8;
+      min-height: 16px;
+      word-break: break-all;
+    }
+    .calc-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-all;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+    .calc-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 14px 8px;
+      font-size: 17px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .calc-btn:active { opacity: 0.75; transform: scale(0.97); }
+    .calc-btn.op {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .calc-btn.clear {
+      background: #fff1f2;
+      color: #e11d48;
+    }
+    .calc-btn.eq {
+      background: #f59e0b;
+      color: #ffffff;
+      grid-column: span 2;
+    }
+    html.dark .expenses-view { background: #0f172a; }
+    html.dark .exp-card {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    html.dark .exp-card-title { color: #f1f5f9; }
+    html.dark .exp-field-label { color: #cbd5e1; }
+    html.dark .exp-num-input {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+    html.dark .exp-stat-box {
+      background: #451a03;
+      border-color: #b45309;
+    }
+    html.dark .exp-stat-label { color: #fde68a; }
+    html.dark .exp-stat-val { color: #fcd34d; }
+    html.dark .calc-btn {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    html.dark .calc-btn.op {
+      background: #451a03;
+      color: #fcd34d;
+    }
+    html.dark .calc-btn.clear {
+      background: #4c0519;
+      color: #fda4af;
+    }
     @media (min-width: 768px) {
       #toggleSidebarBtn, .close-sidebar-btn { display: none; }
       .sidebar {
@@ -1198,7 +1367,7 @@
         <span id="tabTasksText">المهام اليومية</span>
         <span id="pendingTasksBadge" class="tab-badge">0</span>
       </button>
-
+      <button id="tabExpensesBtn" type="button" class="mode-tab">المصاريف</button>
     </nav>
 
     <!-- Notes Workspace -->
@@ -1304,6 +1473,72 @@
         </div>
 
         <div id="slotsList" class="slots-list"></div>
+      </div>
+    </section>
+
+    <!-- Monthly Expenses & Calculator View -->
+    <section id="expensesView" class="expenses-view">
+      <div class="expenses-container">
+        <div class="exp-card">
+          <h2 id="expTrackerTitle" class="exp-card-title">حسبة المصاريف الشهرية</h2>
+          <div class="exp-inputs-grid">
+            <div>
+              <label id="expSalaryLabel" for="expSalaryInput" class="exp-field-label">الراتب أول الشهر</label>
+              <input id="expSalaryInput" type="number" inputmode="decimal" min="0" class="exp-num-input" placeholder="0" />
+            </div>
+            <div>
+              <label id="expRemainingLabel" for="expRemainingInput" class="exp-field-label">المتبقي معي الآن</label>
+              <input id="expRemainingInput" type="number" inputmode="decimal" min="0" class="exp-num-input" placeholder="0" />
+            </div>
+          </div>
+          <div class="exp-stats-grid">
+            <div class="exp-stat-box">
+              <div id="expSpentAmountLabel" class="exp-stat-label">المبلغ المصروف</div>
+              <div id="expSpentAmountVal" class="exp-stat-val">0</div>
+            </div>
+            <div class="exp-stat-box">
+              <div id="expSpentPctLabel" class="exp-stat-label">نسبة الصرف</div>
+              <div id="expSpentPctVal" class="exp-stat-val">0%</div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="expProgressBar" class="progress-fill"></div>
+          </div>
+          <div id="expSummaryText" class="slot-count-info" style="text-align:center;">أدخل راتبك والمبلغ المتبقي لحساب مصروفك الشهري.</div>
+        </div>
+
+        <div class="exp-card">
+          <h2 id="calcCardTitle" class="exp-card-title">الآلة الحاسبة</h2>
+          <div class="calc-display">
+            <div id="calcExprEl" class="calc-expr"></div>
+            <div id="calcValEl" class="calc-val">0</div>
+          </div>
+          <div id="calcGrid" class="calc-grid">
+            <button type="button" class="calc-btn clear" data-calc="C">C</button>
+            <button type="button" class="calc-btn op" data-calc="BS">⌫</button>
+            <button type="button" class="calc-btn op" data-calc="%">%</button>
+            <button type="button" class="calc-btn op" data-calc="/">÷</button>
+
+            <button type="button" class="calc-btn" data-calc="7">7</button>
+            <button type="button" class="calc-btn" data-calc="8">8</button>
+            <button type="button" class="calc-btn" data-calc="9">9</button>
+            <button type="button" class="calc-btn op" data-calc="*">×</button>
+
+            <button type="button" class="calc-btn" data-calc="4">4</button>
+            <button type="button" class="calc-btn" data-calc="5">5</button>
+            <button type="button" class="calc-btn" data-calc="6">6</button>
+            <button type="button" class="calc-btn op" data-calc="-">-</button>
+
+            <button type="button" class="calc-btn" data-calc="1">1</button>
+            <button type="button" class="calc-btn" data-calc="2">2</button>
+            <button type="button" class="calc-btn" data-calc="3">3</button>
+            <button type="button" class="calc-btn op" data-calc="+">+</button>
+
+            <button type="button" class="calc-btn" data-calc="0">0</button>
+            <button type="button" class="calc-btn" data-calc=".">.</button>
+            <button type="button" class="calc-btn eq" data-calc="=">=</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -1430,6 +1665,7 @@
       var STORAGE_KEY = 'arabic_notes_app_v1';
       var SLOTS_STORAGE_KEY = 'arabic_daily_slots_v1';
       var PROFILE_STORAGE_KEY = 'arabic_notes_profile_v1';
+      var EXPENSES_STORAGE_KEY = 'arabic_expenses_v1';
       var DEFAULT_SLOTS = 10;
       var MAX_SLOTS = 20;
 
@@ -1442,6 +1678,17 @@
           newNoteShort: 'جديدة',
           notesTab: 'الملاحظات',
           tasksTab: 'المهام اليومية',
+          expensesTab: 'المصاريف',
+          expTrackerTitle: 'حسبة المصاريف الشهرية',
+          expSalaryLabel: 'الراتب أول الشهر',
+          expRemainingLabel: 'المتبقي معي الآن',
+          expSpentAmountLabel: 'المبلغ المصروف',
+          expSpentPctLabel: 'نسبة الصرف',
+          expEnterHint: 'أدخل راتبك والمبلغ المتبقي لحساب مصروفك الشهري.',
+          expSummaryPrefix: 'صرفت ',
+          expSummaryMid: ' من أصل ',
+          expSavedLeft: ' — المتبقي ',
+          calcCardTitle: 'الآلة الحاسبة',
           searchPlaceholder: 'ابحث في الملاحظات...',
           close: 'إغلاق',
           noNotes: 'لا توجد ملاحظات.',
@@ -1562,6 +1809,17 @@
           newNoteShort: 'New',
           notesTab: 'Notes',
           tasksTab: 'Daily Tasks',
+          expensesTab: 'Expenses',
+          expTrackerTitle: 'Monthly Expenses Tracker',
+          expSalaryLabel: 'Starting Salary',
+          expRemainingLabel: 'Money Left Now',
+          expSpentAmountLabel: 'Amount Spent',
+          expSpentPctLabel: 'Spent %',
+          expEnterHint: 'Enter your salary and remaining money to calculate monthly spending.',
+          expSummaryPrefix: 'Spent ',
+          expSummaryMid: ' of ',
+          expSavedLeft: ' — Remaining ',
+          calcCardTitle: 'Calculator',
           searchPlaceholder: 'Search notes...',
           close: 'Close',
           noNotes: 'No notes found.',
@@ -1715,8 +1973,26 @@
       var tabNotesBtn = document.getElementById('tabNotesBtn');
       var tabTasksBtn = document.getElementById('tabTasksBtn');
       var tabTasksText = document.getElementById('tabTasksText');
+      var tabExpensesBtn = document.getElementById('tabExpensesBtn');
       var notesWorkspace = document.getElementById('notesWorkspace');
       var tasksView = document.getElementById('tasksView');
+      var expensesView = document.getElementById('expensesView');
+
+      var expTrackerTitle = document.getElementById('expTrackerTitle');
+      var expSalaryLabel = document.getElementById('expSalaryLabel');
+      var expRemainingLabel = document.getElementById('expRemainingLabel');
+      var expSalaryInput = document.getElementById('expSalaryInput');
+      var expRemainingInput = document.getElementById('expRemainingInput');
+      var expSpentAmountLabel = document.getElementById('expSpentAmountLabel');
+      var expSpentAmountVal = document.getElementById('expSpentAmountVal');
+      var expSpentPctLabel = document.getElementById('expSpentPctLabel');
+      var expSpentPctVal = document.getElementById('expSpentPctVal');
+      var expProgressBar = document.getElementById('expProgressBar');
+      var expSummaryText = document.getElementById('expSummaryText');
+      var calcCardTitle = document.getElementById('calcCardTitle');
+      var calcExprEl = document.getElementById('calcExprEl');
+      var calcValEl = document.getElementById('calcValEl');
+      var calcGrid = document.getElementById('calcGrid');
       var pendingTasksBadge = document.getElementById('pendingTasksBadge');
 
       var sidebar = document.getElementById('sidebar');
@@ -1856,6 +2132,14 @@
         newBtnText.textContent = t('newNoteShort');
         tabNotesBtn.textContent = t('notesTab');
         tabTasksText.textContent = t('tasksTab');
+        tabExpensesBtn.textContent = t('expensesTab');
+        expTrackerTitle.textContent = t('expTrackerTitle');
+        expSalaryLabel.textContent = t('expSalaryLabel');
+        expRemainingLabel.textContent = t('expRemainingLabel');
+        expSpentAmountLabel.textContent = t('expSpentAmountLabel');
+        expSpentPctLabel.textContent = t('expSpentPctLabel');
+        calcCardTitle.textContent = t('calcCardTitle');
+        updateExpensesUI();
         searchInput.placeholder = t('searchPlaceholder');
         closeSidebarMobileBtn.textContent = t('close');
         colorsLabel.textContent = t('colorLabel');
@@ -2038,25 +2322,35 @@
       }
       function switchMode(mode) {
         stopReading();
+        tabNotesBtn.classList.remove('active');
+        tabTasksBtn.classList.remove('active');
+        tabExpensesBtn.classList.remove('active');
+        notesWorkspace.classList.add('hidden-view');
+        tasksView.classList.remove('show');
+        expensesView.classList.remove('show');
+
         if (mode === 'tasks') {
           tabTasksBtn.classList.add('active');
-          tabNotesBtn.classList.remove('active');
-          notesWorkspace.classList.add('hidden-view');
           tasksView.classList.add('show');
+          toggleSidebarBtn.style.visibility = 'hidden';
+          newNoteHeaderBtn.style.display = 'none';
+          closeSidebar();
+        } else if (mode === 'expenses') {
+          tabExpensesBtn.classList.add('active');
+          expensesView.classList.add('show');
           toggleSidebarBtn.style.visibility = 'hidden';
           newNoteHeaderBtn.style.display = 'none';
           closeSidebar();
         } else {
           tabNotesBtn.classList.add('active');
-          tabTasksBtn.classList.remove('active');
           notesWorkspace.classList.remove('hidden-view');
-          tasksView.classList.remove('show');
           toggleSidebarBtn.style.visibility = 'visible';
           newNoteHeaderBtn.style.display = 'inline-flex';
         }
       }
       tabNotesBtn.addEventListener('click', function () { switchMode('notes'); });
       tabTasksBtn.addEventListener('click', function () { switchMode('tasks'); });
+      tabExpensesBtn.addEventListener('click', function () { switchMode('expenses'); });
 
       // Vault & Notes Logic
       function updateVaultButtonUI() {
@@ -3128,8 +3422,150 @@
         showToast(profile.name ? (t('hello') + profile.name + '!') : t('settingsSaved'));
       });
 
+      // Monthly Expenses & Calculator Logic
+      var expState = { salary: '', remaining: '' };
+      function loadExpenses() {
+        try {
+          var raw = localStorage.getItem(EXPENSES_STORAGE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              expState.salary = p.salary !== undefined ? String(p.salary) : '';
+              expState.remaining = p.remaining !== undefined ? String(p.remaining) : '';
+            }
+          }
+        } catch (e) {}
+        expSalaryInput.value = expState.salary;
+        expRemainingInput.value = expState.remaining;
+      }
+      function persistExpenses() {
+        try {
+          localStorage.setItem(EXPENSES_STORAGE_KEY, JSON.stringify(expState));
+        } catch (e) {}
+      }
+      function fmtNum(n) {
+        return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, '');
+      }
+      function updateExpensesUI() {
+        var sal = parseFloat(expState.salary);
+        var rem = parseFloat(expState.remaining);
+        if (isNaN(sal) || sal <= 0) {
+          expSpentAmountVal.textContent = '0';
+          expSpentPctVal.textContent = '0%';
+          expProgressBar.style.width = '0%';
+          expProgressBar.style.background = '#10b981';
+          expSummaryText.textContent = t('expEnterHint');
+          return;
+        }
+        if (isNaN(rem)) rem = sal;
+        var spent = Math.max(0, sal - rem);
+        var pct = Math.min(100, Math.max(0, Math.round((spent / sal) * 100)));
+        expSpentAmountVal.textContent = fmtNum(spent);
+        expSpentPctVal.textContent = pct + '%';
+        expProgressBar.style.width = pct + '%';
+        if (pct >= 80) expProgressBar.style.background = '#e11d48';
+        else if (pct >= 50) expProgressBar.style.background = '#f59e0b';
+        else expProgressBar.style.background = '#10b981';
+        expSummaryText.textContent = t('expSummaryPrefix') + fmtNum(spent) + t('expSummaryMid') + fmtNum(sal) + ' (' + pct + '%)' + t('expSavedLeft') + fmtNum(rem);
+      }
+      expSalaryInput.addEventListener('input', function () {
+        expState.salary = expSalaryInput.value;
+        persistExpenses();
+        updateExpensesUI();
+      });
+      expRemainingInput.addEventListener('input', function () {
+        expState.remaining = expRemainingInput.value;
+        persistExpenses();
+        updateExpensesUI();
+      });
+
+      // Safe Calculator Engine (no eval)
+      var calcState = { cur: '0', prev: null, op: null, resetNext: false };
+      function computeCalc(a, b, op) {
+        if (op === '+') return a + b;
+        if (op === '-') return a - b;
+        if (op === '*') return a * b;
+        if (op === '/') return b === 0 ? 0 : a / b;
+        return b;
+      }
+      function renderCalc() {
+        calcValEl.textContent = calcState.cur;
+        calcExprEl.textContent = (calcState.prev !== null && calcState.op)
+          ? (fmtNum(calcState.prev) + ' ' + calcState.op.replace('*', '×').replace('/', '÷'))
+          : '';
+      }
+      calcGrid.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-calc]');
+        if (!btn) return;
+        var key = btn.getAttribute('data-calc');
+        if (key === 'C') {
+          calcState = { cur: '0', prev: null, op: null, resetNext: false };
+          renderCalc();
+          return;
+        }
+        if (key === 'BS') {
+          if (calcState.resetNext) {
+            calcState.cur = '0';
+            calcState.resetNext = false;
+          } else {
+            calcState.cur = calcState.cur.length > 1 ? calcState.cur.slice(0, -1) : '0';
+          }
+          renderCalc();
+          return;
+        }
+        if (key === '%') {
+          var v = parseFloat(calcState.cur) || 0;
+          calcState.cur = fmtNum(v / 100);
+          renderCalc();
+          return;
+        }
+        if (key === '+' || key === '-' || key === '*' || key === '/') {
+          var curNum = parseFloat(calcState.cur) || 0;
+          if (calcState.prev !== null && calcState.op && !calcState.resetNext) {
+            calcState.prev = computeCalc(calcState.prev, curNum, calcState.op);
+            calcState.cur = fmtNum(calcState.prev);
+          } else {
+            calcState.prev = curNum;
+          }
+          calcState.op = key;
+          calcState.resetNext = true;
+          renderCalc();
+          return;
+        }
+        if (key === '=') {
+          if (calcState.prev !== null && calcState.op) {
+            var rhs = parseFloat(calcState.cur) || 0;
+            var res = computeCalc(calcState.prev, rhs, calcState.op);
+            calcState.cur = fmtNum(res);
+            calcState.prev = null;
+            calcState.op = null;
+            calcState.resetNext = true;
+            renderCalc();
+          }
+          return;
+        }
+        if (key === '.') {
+          if (calcState.resetNext) {
+            calcState.cur = '0.';
+            calcState.resetNext = false;
+          } else if (calcState.cur.indexOf('.') === -1) {
+            calcState.cur += '.';
+          }
+          renderCalc();
+          return;
+        }
+        if (calcState.resetNext || calcState.cur === '0') {
+          calcState.cur = key;
+          calcState.resetNext = false;
+        } else if (calcState.cur.length < 15) {
+          calcState.cur += key;
+        }
+        renderCalc();
+      });
+
       loadProfile();
       applyTheme();
+      loadExpenses();
       applyLanguage();
       loadNotes();
       loadSlots();
