@@ -817,7 +817,7 @@
             <div id="tasksProgressBar" class="progress-fill"></div>
           </div>
           <div class="tasks-toolbar">
-            <span id="slotCountInfo" class="slot-count-info">15 خانة يومية</span>
+            <span id="slotCountInfo" class="slot-count-info">10 خانات يومية</span>
             <div class="toolbar-btns">
               <button id="addSlotBtn" type="button" class="small-btn primary">+ إضافة خانة</button>
               <button id="resetDoneBtn" type="button" class="small-btn danger">إلغاء تحديد الكل</button>
@@ -858,7 +858,7 @@
     (function () {
       var STORAGE_KEY = 'arabic_notes_app_v1';
       var SLOTS_STORAGE_KEY = 'arabic_daily_slots_v1';
-      var DEFAULT_SLOTS = 15;
+      var DEFAULT_SLOTS = 10;
       var MAX_SLOTS = 20;
 
       var DOT_COLORS = {
@@ -876,6 +876,8 @@
       var saveTimeout = null;
       var toastTimeout = null;
       var alarmInterval = null;
+      var alarmSoundTimer = null;
+      var alarmAudioCtx = null;
       var lastTriggeredMinute = '';
 
       var tabNotesBtn = document.getElementById('tabNotesBtn');
@@ -1131,6 +1133,14 @@
           }
         } catch (e) { slots = []; }
 
+        while (slots.length > DEFAULT_SLOTS) {
+          var lastSlot = slots[slots.length - 1];
+          if (!lastSlot.text && !lastSlot.time && !lastSlot.alarmOn && !lastSlot.done) {
+            slots.pop();
+          } else {
+            break;
+          }
+        }
         if (slots.length === 0) {
           for (var i = 0; i < DEFAULT_SLOTS; i++) {
             slots.push({ text: '', time: '', alarmOn: false, done: false });
@@ -1184,7 +1194,7 @@
             '<div class="slot-top">' +
               '<span class="slot-num">' + (idx + 1) + '</span>' +
               '<button type="button" class="slot-check" data-slot-check="' + idx + '" aria-label="إنجاز">' + (s.done ? '✓' : '') + '</button>' +
-              '<input type="text" class="slot-input" data-slot-text="' + idx + '" value="' + escapeHtml(s.text || '') + '" placeholder="اكتب مهمة (مثلاً: رياضة)..." />' +
+              '<input type="text" class="slot-input" data-slot-text="' + idx + '" value="' + escapeHtml(s.text || '') + '" placeholder="' + (idx === 0 ? 'اكتب مهمة (مثلاً: رياضة)...' : 'اكتب مهمة...') + '" />' +
               (hasText ? '<button type="button" class="slot-clear-btn" data-slot-clear="' + idx + '" aria-label="مسح">✕</button>' : '') +
             '</div>' +
             '<div class="slot-controls" style="display:' + (hasText || s.time ? 'flex' : 'none') + ';">' +
@@ -1200,25 +1210,51 @@
         }).join('');
       }
 
-      // In-app fallback chime if app is open at alarm time
-      function playChime() {
+      // In-app fallback alarm sound if app is open at alarm time (loops up to 30s until dismissed)
+      function playChimeOnce() {
         try {
           var AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          var ctx = new AudioCtx();
-          [0, 0.25, 0.5].forEach(function (offset) {
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = 880;
-            gain.gain.setValueAtTime(0.25, ctx.currentTime + offset);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.2);
+          if (!alarmAudioCtx) alarmAudioCtx = new AudioCtx();
+          if (alarmAudioCtx.state === 'suspended') alarmAudioCtx.resume();
+          var notes = [
+            { t: 0, f: 880 },
+            { t: 0.22, f: 1046.5 },
+            { t: 0.44, f: 880 },
+            { t: 0.66, f: 1174.66 }
+          ];
+          notes.forEach(function (n) {
+            var osc = alarmAudioCtx.createOscillator();
+            var gain = alarmAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = n.f;
+            gain.gain.setValueAtTime(0.32, alarmAudioCtx.currentTime + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.001, alarmAudioCtx.currentTime + n.t + 0.2);
             osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(ctx.currentTime + offset);
-            osc.stop(ctx.currentTime + offset + 0.2);
+            gain.connect(alarmAudioCtx.destination);
+            osc.start(alarmAudioCtx.currentTime + n.t);
+            osc.stop(alarmAudioCtx.currentTime + n.t + 0.2);
           });
         } catch (e) {}
+      }
+      function stopAlarmSound() {
+        if (alarmSoundTimer) {
+          clearInterval(alarmSoundTimer);
+          alarmSoundTimer = null;
+        }
+      }
+      function startAlarmSound() {
+        stopAlarmSound();
+        var cycles = 0;
+        playChimeOnce();
+        alarmSoundTimer = setInterval(function () {
+          cycles += 1;
+          if (cycles >= 25 || !alarmModal.classList.contains('show')) {
+            stopAlarmSound();
+            return;
+          }
+          playChimeOnce();
+        }, 1200);
       }
       function checkInAppAlarms() {
         var now = new Date();
@@ -1234,7 +1270,7 @@
           lastTriggeredMinute = currentHM;
           alarmModalTaskName.textContent = matching.map(function (m) { return m.text; }).join(' • ');
           alarmModal.classList.add('show');
-          playChime();
+          startAlarmSound();
         }
       }
 
@@ -1332,6 +1368,7 @@
       });
 
       dismissAlarmBtn.addEventListener('click', function () {
+        stopAlarmSound();
         alarmModal.classList.remove('show');
       });
 
