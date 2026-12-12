@@ -19,6 +19,7 @@
       height: 100vh;
       height: 100dvh;
     }
+    /* Header */
     .header {
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
@@ -94,6 +95,8 @@
       cursor: pointer;
     }
     .new-btn:active { background: #d97706; }
+
+    /* Workspace */
     .workspace {
       flex: 1;
       display: flex;
@@ -108,6 +111,8 @@
       z-index: 25;
     }
     .backdrop.show { display: block; }
+
+    /* Sidebar */
     .sidebar {
       position: fixed;
       top: 0;
@@ -124,6 +129,7 @@
       transition: transform 0.2s ease;
     }
     .sidebar.open { transform: translateX(0); }
+
     .search-box {
       padding: 12px;
       border-bottom: 1px solid #f1f5f9;
@@ -256,6 +262,8 @@
       border-radius: 999px;
       display: inline-block;
     }
+
+    /* Main Editor */
     .main {
       flex: 1;
       display: flex;
@@ -370,16 +378,21 @@
       font-size: 11px;
       color: #94a3b8;
     }
+
+    /* Color themes */
     .c-slate-border { border-right-color: #cbd5e1; }
     .c-amber-border { border-right-color: #fbbf24; }
     .c-emerald-border { border-right-color: #34d399; }
     .c-sky-border { border-right-color: #38bdf8; }
     .c-rose-border { border-right-color: #fb7185; }
+
     .c-slate-bg { background: #ffffff; }
     .c-amber-bg { background: #fffdf5; }
     .c-emerald-bg { background: #f6fef9; }
     .c-sky-bg { background: #f5faff; }
     .c-rose-bg { background: #fff6f7; }
+
+    /* Modal & Toast */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -436,6 +449,7 @@
       z-index: 60;
     }
     .toast.show { display: block; }
+
     @media (min-width: 768px) {
       #toggleSidebarBtn, .close-sidebar-btn { display: none; }
       .sidebar {
@@ -470,6 +484,7 @@
         </div>
         <h1 class="app-title">مفكرتي</h1>
       </div>
+
       <div class="header-left">
         <span id="saveStatus" class="save-badge">تم الحفظ</span>
         <button id="newNoteHeaderBtn" type="button" class="new-btn">
@@ -478,8 +493,10 @@
         </button>
       </div>
     </header>
+
     <div class="workspace">
       <div id="sidebarBackdrop" class="backdrop"></div>
+
       <aside id="sidebar" class="sidebar">
         <div class="search-box">
           <div class="search-wrap">
@@ -496,6 +513,7 @@
         </div>
         <div id="notesList" class="notes-list"></div>
       </aside>
+
       <main class="main">
         <div id="editorContainer" class="editor-card c-slate-bg">
           <div class="toolbar">
@@ -507,6 +525,7 @@
               <button type="button" data-color="sky" class="color-btn" style="background:#7dd3fc"></button>
               <button type="button" data-color="rose" class="color-btn" style="background:#fda4af"></button>
             </div>
+
             <div class="actions-group">
               <button id="pinNoteBtn" type="button" class="action-btn">
                 <span>★</span>
@@ -516,15 +535,18 @@
               <button id="deleteNoteBtn" type="button" class="action-btn danger">حذف</button>
             </div>
           </div>
+
           <div id="noteEditorFields" class="editor-fields">
             <input id="noteTitleInput" type="text" class="title-input" placeholder="عنوان الملاحظة..." />
             <textarea id="noteBodyInput" class="body-input" placeholder="ابدأ الكتابة هنا... يتم الحفظ تلقائياً."></textarea>
           </div>
+
           <div id="emptyEditorState" class="empty-state">
             <h2 style="font-size:17px;margin-bottom:6px;">لا توجد ملاحظة محددة</h2>
             <p style="font-size:13px;color:#64748b;margin-bottom:16px;">اختر ملاحظة من القائمة أو أنشئ ملاحظة جديدة.</p>
             <button id="emptyNewNoteBtn" type="button" class="new-btn">+ ملاحظة جديدة</button>
           </div>
+
           <div id="editorFooter" class="editor-footer">
             <span id="wordCharCount">0 كلمة · 0 حرف</span>
             <span id="lastUpdatedLabel">الآن</span>
@@ -533,6 +555,7 @@
       </main>
     </div>
   </div>
+
   <div id="deleteModal" class="modal-overlay">
     <div class="modal-box">
       <h3 class="modal-title">حذف الملاحظة؟</h3>
@@ -543,7 +566,9 @@
       </div>
     </div>
   </div>
+
   <div id="toast" class="toast"></div>
+
   <script>
     (function () {
       var STORAGE_KEY = 'arabic_notes_app_v1';
@@ -554,6 +579,7 @@
         sky: '#38bdf8',
         rose: '#fb7185'
       };
+
       var notes = [];
       var activeNoteId = null;
       var pendingDeleteId = null;
@@ -572,6 +598,7 @@
       var notesCountLabel = document.getElementById('notesCountLabel');
       var notesList = document.getElementById('notesList');
       var saveStatus = document.getElementById('saveStatus');
+
       var editorContainer = document.getElementById('editorContainer');
       var noteEditorFields = document.getElementById('noteEditorFields');
       var emptyEditorState = document.getElementById('emptyEditorState');
@@ -580,11 +607,13 @@
       var noteBodyInput = document.getElementById('noteBodyInput');
       var wordCharCount = document.getElementById('wordCharCount');
       var lastUpdatedLabel = document.getElementById('lastUpdatedLabel');
+
       var pinNoteBtn = document.getElementById('pinNoteBtn');
       var pinBtnText = document.getElementById('pinBtnText');
       var copyNoteBtn = document.getElementById('copyNoteBtn');
       var deleteNoteBtn = document.getElementById('deleteNoteBtn');
       var colorButtons = document.querySelectorAll('.color-btn');
+
       var deleteModal = document.getElementById('deleteModal');
       var cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
       var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
@@ -593,11 +622,13 @@
       function generateId() {
         return 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       }
+
       function escapeHtml(str) {
         var div = document.createElement('div');
         div.textContent = str;
         return div.innerHTML;
       }
+
       function loadNotes() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
@@ -605,7 +636,10 @@
             var parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) notes = parsed;
           }
-        } catch (e) { notes = []; }
+        } catch (e) {
+          notes = [];
+        }
+
         if (notes.length === 0) {
           notes = [{
             id: generateId(),
@@ -620,19 +654,24 @@
         var sorted = getSortedFilteredNotes();
         activeNoteId = sorted.length > 0 ? sorted[0].id : null;
       }
+
       function persistNotes() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
           saveStatus.textContent = 'تم الحفظ';
           saveStatus.className = 'save-badge';
-        } catch (e) { saveStatus.textContent = 'تعذّر الحفظ'; }
+        } catch (e) {
+          saveStatus.textContent = 'تعذّر الحفظ';
+        }
       }
+
       function scheduleSave() {
         saveStatus.textContent = 'جارٍ الحفظ...';
         saveStatus.className = 'save-badge saving';
         if (saveTimeout) clearTimeout(saveTimeout);
         saveTimeout = setTimeout(persistNotes, 250);
       }
+
       function getSortedFilteredNotes() {
         var q = searchQuery.trim().toLowerCase();
         return notes
@@ -646,7 +685,258 @@
             return (b.updatedAt || 0) - (a.updatedAt || 0);
           });
       }
+
       function formatDate(ts) {
         if (!ts) return '';
         try {
-          return new Intl.DateTimeForma
+          return new Intl.DateTimeFormat('ar-EG', {
+            month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          }).format(new Date(ts));
+        } catch (e) {
+          return new Date(ts).toLocaleString();
+        }
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+
+      function openSidebar() {
+        sidebar.classList.add('open');
+        sidebarBackdrop.classList.add('show');
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove('open');
+        sidebarBackdrop.classList.remove('show');
+      }
+
+      function renderNotesList() {
+        var list = getSortedFilteredNotes();
+        notesCountLabel.textContent = list.length + (list.length === 1 ? ' ملاحظة' : ' ملاحظات');
+
+        if (list.length === 0) {
+          notesList.innerHTML = '<div style="text-align:center;padding:32px;font-size:13px;color:#94a3b8;">لا توجد ملاحظات.</div>';
+          return;
+        }
+
+        notesList.innerHTML = list.map(function (note) {
+          var isActive = note.id === activeNoteId;
+          var color = note.color || 'slate';
+          var title = (note.title || '').trim() || 'بدون عنوان';
+          var preview = (note.body || '').trim().split('\n')[0] || 'لا يوجد نص...';
+          return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active' : '') + '">' +
+            '<div class="note-item-head">' +
+              '<span class="note-item-title">' + escapeHtml(title) + '</span>' +
+              '<div class="note-item-actions">' +
+                (note.pinned ? '<span class="pin-star">★</span>' : '') +
+                '<button type="button" data-delete-id="' + escapeHtml(note.id) + '" class="list-delete-btn" aria-label="حذف">✕</button>' +
+              '</div>' +
+            '</div>' +
+            '<p class="note-item-preview">' + escapeHtml(preview) + '</p>' +
+            '<div class="note-item-foot">' +
+              '<span>' + escapeHtml(formatDate(note.updatedAt)) + '</span>' +
+              '<span class="color-dot" style="background:' + (DOT_COLORS[color] || DOT_COLORS.slate) + '"></span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function updateWordCountAndTime(note) {
+        var text = (note.body || '').trim();
+        var words = text ? text.split(/\s+/).length : 0;
+        var chars = (note.body || '').length;
+        wordCharCount.textContent = words + ' كلمة · ' + chars + ' حرف';
+        lastUpdatedLabel.textContent = 'آخر تعديل: ' + formatDate(note.updatedAt);
+      }
+
+      function renderEditor() {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) {
+          noteEditorFields.style.display = 'none';
+          editorFooter.style.display = 'none';
+          emptyEditorState.classList.add('show');
+          return;
+        }
+        noteEditorFields.style.display = 'flex';
+        editorFooter.style.display = 'flex';
+        emptyEditorState.classList.remove('show');
+
+        noteTitleInput.value = note.title || '';
+        noteBodyInput.value = note.body || '';
+
+        var color = note.color || 'slate';
+        editorContainer.className = 'editor-card c-' + color + '-bg';
+
+        colorButtons.forEach(function (btn) {
+          if (btn.dataset.color === color) btn.classList.add('selected');
+          else btn.classList.remove('selected');
+        });
+
+        if (note.pinned) {
+          pinNoteBtn.classList.add('pinned');
+          pinBtnText.textContent = 'مثبتة';
+        } else {
+          pinNoteBtn.classList.remove('pinned');
+          pinBtnText.textContent = 'تثبيت';
+        }
+
+        updateWordCountAndTime(note);
+      }
+
+      function createNewNote() {
+        var newNote = {
+          id: generateId(),
+          title: '',
+          body: '',
+          color: 'slate',
+          pinned: false,
+          updatedAt: Date.now()
+        };
+        notes.unshift(newNote);
+        activeNoteId = newNote.id;
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('show');
+        persistNotes();
+        renderNotesList();
+        renderEditor();
+        closeSidebar();
+        noteTitleInput.focus();
+      }
+
+      function handleEditorInput() {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        note.title = noteTitleInput.value;
+        note.body = noteBodyInput.value;
+        note.updatedAt = Date.now();
+        updateWordCountAndTime(note);
+        renderNotesList();
+        scheduleSave();
+      }
+
+      toggleSidebarBtn.addEventListener('click', openSidebar);
+      closeSidebarMobileBtn.addEventListener('click', closeSidebar);
+      sidebarBackdrop.addEventListener('click', closeSidebar);
+      newNoteHeaderBtn.addEventListener('click', createNewNote);
+      emptyNewNoteBtn.addEventListener('click', createNewNote);
+      noteTitleInput.addEventListener('input', handleEditorInput);
+      noteBodyInput.addEventListener('input', handleEditorInput);
+
+      searchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        if (searchQuery.length > 0) clearSearchBtn.classList.add('show');
+        else clearSearchBtn.classList.remove('show');
+        renderNotesList();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('show');
+        renderNotesList();
+      });
+
+      notesList.addEventListener('click', function (e) {
+        var delBtn = e.target.closest('.list-delete-btn');
+        if (delBtn) {
+          e.stopPropagation();
+          pendingDeleteId = delBtn.dataset.deleteId;
+          deleteModal.classList.add('show');
+          return;
+        }
+        var item = e.target.closest('.note-item');
+        if (!item) return;
+        activeNoteId = item.dataset.noteId;
+        renderNotesList();
+        renderEditor();
+        closeSidebar();
+      });
+
+      colorButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var note = notes.find(function (n) { return n.id === activeNoteId; });
+          if (!note) return;
+          note.color = btn.dataset.color;
+          note.updatedAt = Date.now();
+          persistNotes();
+          renderNotesList();
+          renderEditor();
+        });
+      });
+
+      pinNoteBtn.addEventListener('click', function () {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        note.pinned = !note.pinned;
+        persistNotes();
+        renderNotesList();
+        renderEditor();
+        showToast(note.pinned ? 'تم تثبيت الملاحظة' : 'تم إلغاء التثبيت');
+      });
+
+      copyNoteBtn.addEventListener('click', function () {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        var textToCopy = [note.title, note.body].filter(Boolean).join('\n\n');
+        if (!textToCopy.trim()) { showToast('الملاحظة فارغة'); return; }
+        var temp = document.createElement('textarea');
+        temp.value = textToCopy;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ الملاحظة');
+        } catch (e) {
+          showToast('تعذّر النسخ');
+        }
+        document.body.removeChild(temp);
+      });
+
+      deleteNoteBtn.addEventListener('click', function () {
+        if (!activeNoteId) return;
+        pendingDeleteId = activeNoteId;
+        deleteModal.classList.add('show');
+      });
+
+      cancelDeleteBtn.addEventListener('click', function () {
+        pendingDeleteId = null;
+        deleteModal.classList.remove('show');
+      });
+
+      deleteModal.addEventListener('click', function (e) {
+        if (e.target === deleteModal) {
+          pendingDeleteId = null;
+          deleteModal.classList.remove('show');
+        }
+      });
+
+      confirmDeleteBtn.addEventListener('click', function () {
+        var targetId = pendingDeleteId || activeNoteId;
+        if (!targetId) return;
+        notes = notes.filter(function (n) { return n.id !== targetId; });
+        if (activeNoteId === targetId) {
+          var remaining = getSortedFilteredNotes();
+          activeNoteId = remaining.length > 0 ? remaining[0].id : null;
+        }
+        pendingDeleteId = null;
+        deleteModal.classList.remove('show');
+        persistNotes();
+        renderNotesList();
+        renderEditor();
+        showToast('تم حذف الملاحظة');
+      });
+
+      loadNotes();
+      renderNotesList();
+      renderEditor();
+    })();
+  </script>
+</body>
+</html>
