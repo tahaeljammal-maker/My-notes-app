@@ -513,6 +513,66 @@
       background: #e11d48;
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
     }
+    .media-dock {
+      position: absolute;
+      bottom: 44px;
+      right: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      z-index: 15;
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .dock-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      transition: transform 0.12s ease;
+    }
+    .dock-item:active .dock-circle {
+      transform: scale(0.92);
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    .dock-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+    }
+    html.dark .media-dock {
+      background: #1e293b;
+      border-color: #334155;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .dock-circle {
+      background: #334155;
+      border-color: #475569;
+    }
+    html.dark .dock-label {
+      color: #cbd5e1;
+    }
     .recording-bar {
       display: none;
       align-items: center;
@@ -531,7 +591,7 @@
       flex-direction: column;
       gap: 10px;
       margin-top: 12px;
-      padding-bottom: 66px;
+      padding-bottom: 84px;
     }
     .note-photos-grid {
       display: grid;
@@ -1319,6 +1379,123 @@
       background: #4c0519;
       color: #fda4af;
     }
+    .debt-summary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .debt-sum-box {
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .debt-sum-box.for-me {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .debt-sum-box.on-me {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+    }
+    .debt-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .debt-form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .debt-text-input {
+      flex: 2;
+      min-width: 120px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+    .debt-amt-input {
+      flex: 1;
+      min-width: 85px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+    .debt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .debt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .debt-item.paid {
+      opacity: 0.6;
+    }
+    .debt-item.paid .debt-person {
+      text-decoration: line-through;
+    }
+    .debt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .debt-person {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .debt-meta {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .debt-meta.for-me { color: #059669; }
+    .debt-meta.on-me { color: #e11d48; }
+    .debt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    html.dark .debt-sum-box.for-me {
+      background: #064e3b;
+      border-color: #047857;
+      color: #6ee7b7;
+    }
+    html.dark .debt-sum-box.on-me {
+      background: #4c0519;
+      border-color: #9f1239;
+      color: #fda4af;
+    }
+    html.dark .debt-text-input,
+    html.dark .debt-amt-input,
+    html.dark .debt-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    html.dark .debt-person { color: #f1f5f9; }
     @media (min-width: 768px) {
       #toggleSidebarBtn, .close-sidebar-btn { display: none; }
       .sidebar {
@@ -1410,15 +1587,7 @@
                 <span id="pinBtnText">تثبيت</span>
               </button>
 
-              <label id="addPhotoLabel" for="notePhotoInput" class="action-btn" style="cursor:pointer;">
-                <span>🖼️</span>
-                <span id="addPhotoText">صورة</span>
-              </label>
-              <input id="notePhotoInput" type="file" accept="image/*" multiple style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;" />
-              <button id="recordVoiceBtn" type="button" class="action-btn">
-                <span>🎙️</span>
-                <span id="recordVoiceText">تسجيل</span>
-              </button>
+
               <button id="copyNoteBtn" type="button" class="action-btn">نسخ</button>
               <button id="deleteNoteBtn" type="button" class="action-btn danger">حذف</button>
             </div>
@@ -1434,6 +1603,21 @@
               <div id="notePhotosGrid" class="note-photos-grid"></div>
               <div id="noteAudiosList" class="note-audios-list"></div>
             </div>
+          </div>
+          <div id="mediaDockBar" class="media-dock">
+            <button id="recordVoiceBtn" type="button" class="dock-item" aria-label="تسجيل صوتي">
+              <span class="dock-circle">🎙️</span>
+              <span id="recordVoiceText" class="dock-label">تسجيل صوتي</span>
+            </button>
+            <label id="addPhotoLabel" for="notePhotoInput" class="dock-item" aria-label="صورة">
+              <span class="dock-circle">🖼️</span>
+              <span id="addPhotoText" class="dock-label">صورة</span>
+            </label>
+            <input id="notePhotoInput" type="file" accept="image/*" multiple style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;" />
+            <button id="dictateVoiceBtn" type="button" class="dock-item" aria-label="إملاء">
+              <span class="dock-circle">🗣️</span>
+              <span id="dictateVoiceText" class="dock-label">إملاء</span>
+            </button>
           </div>
           <button id="readNoteBtn" type="button" class="read-fab" aria-label="قراءة الملاحظة">
             <span id="readBtnIcon">🔊</span>
@@ -1505,6 +1689,34 @@
             <div id="expProgressBar" class="progress-fill"></div>
           </div>
           <div id="expSummaryText" class="slot-count-info" style="text-align:center;">أدخل راتبك والمبلغ المتبقي لحساب مصروفك الشهري.</div>
+        </div>
+
+        <div class="exp-card">
+          <h2 id="debtCardTitle" class="exp-card-title">دفتر الديون والحسابات</h2>
+          <div class="debt-summary-row">
+            <div class="debt-sum-box for-me">
+              <span id="debtForMeTotalLabel">لي عند الناس: </span>
+              <span id="debtForMeTotalVal">0</span>
+            </div>
+            <div class="debt-sum-box on-me">
+              <span id="debtOnMeTotalLabel">عليّ للناس: </span>
+              <span id="debtOnMeTotalVal">0</span>
+            </div>
+          </div>
+          <div class="debt-form">
+            <div class="debt-form-row">
+              <input id="debtPersonInput" type="text" class="debt-text-input" placeholder="اسم الشخص..." />
+              <input id="debtAmountInput" type="number" inputmode="decimal" min="0" class="debt-amt-input" placeholder="المبلغ" />
+            </div>
+            <div class="debt-form-row" style="justify-content:space-between;align-items:center;">
+              <div class="lang-pills">
+                <button id="debtTypeForMeBtn" type="button" class="lang-pill active">لي عنده</button>
+                <button id="debtTypeOnMeBtn" type="button" class="lang-pill">عليّ له</button>
+              </div>
+              <button id="addDebtBtn" type="button" class="new-btn">+ إضافة</button>
+            </div>
+          </div>
+          <div id="debtList" class="debt-list"></div>
         </div>
 
         <div class="exp-card">
@@ -1666,6 +1878,7 @@
       var SLOTS_STORAGE_KEY = 'arabic_daily_slots_v1';
       var PROFILE_STORAGE_KEY = 'arabic_notes_profile_v1';
       var EXPENSES_STORAGE_KEY = 'arabic_expenses_v1';
+      var DEBTS_STORAGE_KEY = 'arabic_debts_v1';
       var DEFAULT_SLOTS = 10;
       var MAX_SLOTS = 20;
 
@@ -1689,6 +1902,21 @@
           expSummaryMid: ' من أصل ',
           expSavedLeft: ' — المتبقي ',
           calcCardTitle: 'الآلة الحاسبة',
+          dictateBtn: 'إملاء',
+          dictateUnavailable: 'الإملاء الصوتي غير متوفر هنا',
+          dictateAdded: 'تمت إضافة الكلام إلى الملاحظة',
+          debtCardTitle: 'دفتر الديون والحسابات',
+          debtForMeTotal: 'لي عند الناس: ',
+          debtOnMeTotal: 'عليّ للناس: ',
+          debtPersonPh: 'اسم الشخص...',
+          debtAmtPh: 'المبلغ',
+          debtTypeForMe: 'لي عنده',
+          debtTypeOnMe: 'عليّ له',
+          debtAddBtn: '+ إضافة',
+          debtEmpty: 'لا توجد ديون مسجلة.',
+          debtPaidBtn: 'تم السداد',
+          debtUnpaidBtn: 'غير مسدد',
+          debtEnterFields: 'اكتب اسم الشخص والمبلغ أولاً',
           searchPlaceholder: 'ابحث في الملاحظات...',
           close: 'إغلاق',
           noNotes: 'لا توجد ملاحظات.',
@@ -1748,7 +1976,7 @@
           voiceMale: '👨 شاب',
           voiceFemale: '👩 بنت',
           addPhoto: 'صورة',
-          recordVoice: 'تسجيل',
+          recordVoice: 'تسجيل صوتي',
           stopSaveVoice: '⏹️ إيقاف وحفظ',
           recordingPrefix: '🔴 جارٍ التسجيل... ',
           voiceSaved: 'تم حفظ التسجيل الصوتي',
@@ -1820,6 +2048,21 @@
           expSummaryMid: ' of ',
           expSavedLeft: ' — Remaining ',
           calcCardTitle: 'Calculator',
+          dictateBtn: 'Dictate',
+          dictateUnavailable: 'Voice dictation is not available here',
+          dictateAdded: 'Spoken text added to note',
+          debtCardTitle: 'Debts Tracker',
+          debtForMeTotal: 'Owed to me: ',
+          debtOnMeTotal: 'I owe: ',
+          debtPersonPh: 'Person name...',
+          debtAmtPh: 'Amount',
+          debtTypeForMe: 'Owed to me',
+          debtTypeOnMe: 'I owe',
+          debtAddBtn: '+ Add',
+          debtEmpty: 'No debts recorded.',
+          debtPaidBtn: 'Paid',
+          debtUnpaidBtn: 'Unpaid',
+          debtEnterFields: 'Enter person name and amount first',
           searchPlaceholder: 'Search notes...',
           close: 'Close',
           noNotes: 'No notes found.',
@@ -1989,6 +2232,19 @@
       var expSpentPctVal = document.getElementById('expSpentPctVal');
       var expProgressBar = document.getElementById('expProgressBar');
       var expSummaryText = document.getElementById('expSummaryText');
+      var dictateVoiceBtn = document.getElementById('dictateVoiceBtn');
+      var dictateVoiceText = document.getElementById('dictateVoiceText');
+      var debtCardTitle = document.getElementById('debtCardTitle');
+      var debtForMeTotalLabel = document.getElementById('debtForMeTotalLabel');
+      var debtForMeTotalVal = document.getElementById('debtForMeTotalVal');
+      var debtOnMeTotalLabel = document.getElementById('debtOnMeTotalLabel');
+      var debtOnMeTotalVal = document.getElementById('debtOnMeTotalVal');
+      var debtPersonInput = document.getElementById('debtPersonInput');
+      var debtAmountInput = document.getElementById('debtAmountInput');
+      var debtTypeForMeBtn = document.getElementById('debtTypeForMeBtn');
+      var debtTypeOnMeBtn = document.getElementById('debtTypeOnMeBtn');
+      var addDebtBtn = document.getElementById('addDebtBtn');
+      var debtList = document.getElementById('debtList');
       var calcCardTitle = document.getElementById('calcCardTitle');
       var calcExprEl = document.getElementById('calcExprEl');
       var calcValEl = document.getElementById('calcValEl');
@@ -2028,6 +2284,7 @@
       var longPressTriggered = false;
       var copyNoteBtn = document.getElementById('copyNoteBtn');
       var deleteNoteBtn = document.getElementById('deleteNoteBtn');
+      var mediaDockBar = document.getElementById('mediaDockBar');
       var readNoteBtn = document.getElementById('readNoteBtn');
       var readBtnIcon = document.getElementById('readBtnIcon');
       var readBtnText = document.getElementById('readBtnText');
@@ -2138,8 +2395,18 @@
         expRemainingLabel.textContent = t('expRemainingLabel');
         expSpentAmountLabel.textContent = t('expSpentAmountLabel');
         expSpentPctLabel.textContent = t('expSpentPctLabel');
+        dictateVoiceText.textContent = t('dictateBtn');
+        debtCardTitle.textContent = t('debtCardTitle');
+        debtForMeTotalLabel.textContent = t('debtForMeTotal');
+        debtOnMeTotalLabel.textContent = t('debtOnMeTotal');
+        debtPersonInput.placeholder = t('debtPersonPh');
+        debtAmountInput.placeholder = t('debtAmtPh');
+        debtTypeForMeBtn.textContent = t('debtTypeForMe');
+        debtTypeOnMeBtn.textContent = t('debtTypeOnMe');
+        addDebtBtn.textContent = t('debtAddBtn');
         calcCardTitle.textContent = t('calcCardTitle');
         updateExpensesUI();
+        renderDebts();
         searchInput.placeholder = t('searchPlaceholder');
         closeSidebarMobileBtn.textContent = t('close');
         colorsLabel.textContent = t('colorLabel');
@@ -2498,6 +2765,7 @@
             noteEditorFields.style.display = 'none';
             editorFooter.style.display = 'none';
             readNoteBtn.style.display = 'none';
+            mediaDockBar.style.display = 'none';
             emptyEditorState.classList.add('show');
             return;
           }
@@ -2505,6 +2773,7 @@
         noteEditorFields.style.display = 'flex';
         editorFooter.style.display = 'flex';
         readNoteBtn.style.display = 'inline-flex';
+        mediaDockBar.style.display = 'inline-flex';
         emptyEditorState.classList.remove('show');
         noteTitleInput.value = note.title || '';
         noteBodyInput.value = note.body || '';
@@ -3163,6 +3432,50 @@
         showToast(t('audioRemoved'));
       });
 
+      // Voice Dictation (Speech-to-Text)
+      function appendDictatedText(spoken) {
+        var clean = (spoken || '').trim();
+        if (!clean) return;
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        var cur = noteBodyInput.value || '';
+        noteBodyInput.value = cur ? (cur + (cur.endsWith('\n') || cur.endsWith(' ') ? '' : ' ') + clean) : clean;
+        handleEditorInput();
+        showToast(t('dictateAdded'));
+      }
+      window.onAndroidSpeechResult = function (text) {
+        appendDictatedText(text);
+      };
+      window.onAndroidSpeechError = function () {
+        showToast(t('dictateUnavailable'));
+      };
+      dictateVoiceBtn.addEventListener('click', function () {
+        var langCode = profile.lang === 'en' ? 'en-US' : 'ar-LB';
+        if (window.AndroidSpeech) {
+          try {
+            window.AndroidSpeech.startDictation(langCode);
+            return;
+          } catch (e) {}
+        }
+        var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            var rec = new SpeechRec();
+            rec.lang = langCode;
+            rec.interimResults = false;
+            rec.onresult = function (ev) {
+              if (ev.results && ev.results[0] && ev.results[0][0]) {
+                appendDictatedText(ev.results[0][0].transcript);
+              }
+            };
+            rec.onerror = function () { showToast(t('dictateUnavailable')); };
+            rec.start();
+            return;
+          } catch (e) {}
+        }
+        showToast(t('dictateUnavailable'));
+      });
+
       readNoteBtn.addEventListener('click', function () {
         if (isSpeaking) stopReading();
         else startReadingNote();
@@ -3563,9 +3876,103 @@
         renderCalc();
       });
 
+      // Debt Tracker Logic
+      var debts = [];
+      var selectedDebtType = 'for_me';
+      function loadDebts() {
+        try {
+          var raw = localStorage.getItem(DEBTS_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) debts = parsed;
+          }
+        } catch (e) { debts = []; }
+      }
+      function persistDebts() {
+        try {
+          localStorage.setItem(DEBTS_STORAGE_KEY, JSON.stringify(debts));
+        } catch (e) {}
+      }
+      function renderDebts() {
+        var forMeSum = 0;
+        var onMeSum = 0;
+        debts.forEach(function (d) {
+          if (d.paid) return;
+          var amt = parseFloat(d.amount) || 0;
+          if (d.type === 'on_me') onMeSum += amt;
+          else forMeSum += amt;
+        });
+        debtForMeTotalVal.textContent = fmtNum(forMeSum);
+        debtOnMeTotalVal.textContent = fmtNum(onMeSum);
+
+        if (debts.length === 0) {
+          debtList.innerHTML = '<div style="text-align:center;padding:12px;font-size:12px;color:#94a3b8;">' + escapeHtml(t('debtEmpty')) + '</div>';
+          return;
+        }
+        debtList.innerHTML = debts.map(function (d, idx) {
+          var isOnMe = d.type === 'on_me';
+          var typeLabel = isOnMe ? t('debtTypeOnMe') : t('debtTypeForMe');
+          return '<div class="debt-item ' + (d.paid ? 'paid' : '') + '">' +
+            '<div class="debt-info">' +
+              '<span class="debt-person">' + escapeHtml(d.person) + '</span>' +
+              '<span class="debt-meta ' + (isOnMe ? 'on-me' : 'for-me') + '">' + escapeHtml(typeLabel) + ': ' + fmtNum(parseFloat(d.amount) || 0) + '</span>' +
+            '</div>' +
+            '<div class="debt-actions">' +
+              '<button type="button" class="small-btn ' + (d.paid ? 'primary' : '') + '" data-debt-toggle="' + idx + '">' +
+                escapeHtml(d.paid ? ('✓ ' + t('debtPaidBtn')) : t('debtPaidBtn')) +
+              '</button>' +
+              '<button type="button" class="small-btn danger" data-debt-del="' + idx + '">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+      debtTypeForMeBtn.addEventListener('click', function () {
+        selectedDebtType = 'for_me';
+        debtTypeForMeBtn.classList.add('active');
+        debtTypeOnMeBtn.classList.remove('active');
+      });
+      debtTypeOnMeBtn.addEventListener('click', function () {
+        selectedDebtType = 'on_me';
+        debtTypeOnMeBtn.classList.add('active');
+        debtTypeForMeBtn.classList.remove('active');
+      });
+      addDebtBtn.addEventListener('click', function () {
+        var person = debtPersonInput.value.trim();
+        var amt = parseFloat(debtAmountInput.value);
+        if (!person || isNaN(amt) || amt <= 0) {
+          showToast(t('debtEnterFields'));
+          return;
+        }
+        debts.unshift({ id: generateId('debt_'), person: person, amount: amt, type: selectedDebtType, paid: false });
+        debtPersonInput.value = '';
+        debtAmountInput.value = '';
+        persistDebts();
+        renderDebts();
+      });
+      debtList.addEventListener('click', function (e) {
+        var tog = e.target.closest('[data-debt-toggle]');
+        if (tog) {
+          var ti = parseInt(tog.getAttribute('data-debt-toggle'), 10);
+          if (debts[ti]) {
+            debts[ti].paid = !debts[ti].paid;
+            persistDebts();
+            renderDebts();
+          }
+          return;
+        }
+        var del = e.target.closest('[data-debt-del]');
+        if (del) {
+          var di = parseInt(del.getAttribute('data-debt-del'), 10);
+          debts.splice(di, 1);
+          persistDebts();
+          renderDebts();
+        }
+      });
+
       loadProfile();
       applyTheme();
       loadExpenses();
+      loadDebts();
       applyLanguage();
       loadNotes();
       loadSlots();
