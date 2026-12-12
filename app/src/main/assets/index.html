@@ -1219,7 +1219,94 @@
       overflow-y: auto;
       background: #f8fafc;
     }
-    .expenses-view.show { display: flex; }
+    .expenses-view.show { display: flex; position: relative; }
+    .exp-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .exp-subbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .exp-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 35;
+    }
+    .exp-drawer-backdrop.show { display: block; }
+    .exp-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 260px;
+      max-width: 80vw;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      z-index: 40;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 8px;
+    }
+    .exp-drawer.open { transform: translateX(0); }
+    .exp-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 4px;
+    }
+    .exp-drawer-item {
+      width: 100%;
+      text-align: start;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .exp-drawer-item.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    html.dark .exp-subbar,
+    html.dark .exp-drawer {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    html.dark .exp-subbar-title { color: #f1f5f9; }
+    html.dark .exp-drawer-head { border-color: #334155; }
+    html.dark .exp-drawer-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    html.dark .exp-drawer-item.active {
+      background: #451a03;
+      border-color: #f59e0b;
+      color: #fcd34d;
+    }
     .expenses-container {
       max-width: 760px;
       width: 100%;
@@ -1662,7 +1749,24 @@
 
     <!-- Monthly Expenses & Calculator View -->
     <section id="expensesView" class="expenses-view">
-      <div class="expenses-container">
+      <div id="expDrawerBackdrop" class="exp-drawer-backdrop"></div>
+      <aside id="expDrawer" class="exp-drawer">
+        <div class="exp-drawer-head">
+          <span id="expDrawerTitle" class="exp-subbar-title">قائمة المصاريف</span>
+          <button id="closeExpDrawerBtn" type="button" class="close-sidebar-btn">إغلاق</button>
+        </div>
+        <button id="expMenuMainBtn" type="button" class="exp-drawer-item active">💰 حسبة المصاريف والآلة الحاسبة</button>
+        <button id="expMenuDebtsBtn" type="button" class="exp-drawer-item">📒 دفتر الديون والحسابات</button>
+      </aside>
+      <div class="exp-subbar">
+        <span id="expActiveSectionTitle" class="exp-subbar-title">حسبة المصاريف الشهرية</span>
+        <button id="toggleExpDrawerBtn" type="button" class="icon-btn" aria-label="قائمة المصاريف">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+      <div id="expMainSection" class="expenses-container">
         <div class="exp-card">
           <h2 id="expTrackerTitle" class="exp-card-title">حسبة المصاريف الشهرية</h2>
           <div class="exp-inputs-grid">
@@ -1691,6 +1795,8 @@
           <div id="expSummaryText" class="slot-count-info" style="text-align:center;">أدخل راتبك والمبلغ المتبقي لحساب مصروفك الشهري.</div>
         </div>
 
+      </div>
+      <div id="expDebtsSection" class="expenses-container" style="display:none;">
         <div class="exp-card">
           <h2 id="debtCardTitle" class="exp-card-title">دفتر الديون والحسابات</h2>
           <div class="debt-summary-row">
@@ -1718,7 +1824,8 @@
           </div>
           <div id="debtList" class="debt-list"></div>
         </div>
-
+      </div>
+      <div id="expCalcWrap" class="expenses-container" style="padding-top:0;">
         <div class="exp-card">
           <h2 id="calcCardTitle" class="exp-card-title">الآلة الحاسبة</h2>
           <div class="calc-display">
@@ -1917,6 +2024,9 @@
           debtPaidBtn: 'تم السداد',
           debtUnpaidBtn: 'غير مسدد',
           debtEnterFields: 'اكتب اسم الشخص والمبلغ أولاً',
+          expDrawerTitle: 'قائمة المصاريف',
+          expMenuMain: '💰 حسبة المصاريف والآلة الحاسبة',
+          expMenuDebts: '📒 دفتر الديون والحسابات',
           searchPlaceholder: 'ابحث في الملاحظات...',
           close: 'إغلاق',
           noNotes: 'لا توجد ملاحظات.',
@@ -2063,6 +2173,9 @@
           debtPaidBtn: 'Paid',
           debtUnpaidBtn: 'Unpaid',
           debtEnterFields: 'Enter person name and amount first',
+          expDrawerTitle: 'Expenses Menu',
+          expMenuMain: '💰 Monthly Tracker & Calculator',
+          expMenuDebts: '📒 Debts Tracker',
           searchPlaceholder: 'Search notes...',
           close: 'Close',
           noNotes: 'No notes found.',
@@ -2245,6 +2358,18 @@
       var debtTypeOnMeBtn = document.getElementById('debtTypeOnMeBtn');
       var addDebtBtn = document.getElementById('addDebtBtn');
       var debtList = document.getElementById('debtList');
+      var expDrawerBackdrop = document.getElementById('expDrawerBackdrop');
+      var expDrawer = document.getElementById('expDrawer');
+      var expDrawerTitle = document.getElementById('expDrawerTitle');
+      var closeExpDrawerBtn = document.getElementById('closeExpDrawerBtn');
+      var toggleExpDrawerBtn = document.getElementById('toggleExpDrawerBtn');
+      var expActiveSectionTitle = document.getElementById('expActiveSectionTitle');
+      var expMenuMainBtn = document.getElementById('expMenuMainBtn');
+      var expMenuDebtsBtn = document.getElementById('expMenuDebtsBtn');
+      var expMainSection = document.getElementById('expMainSection');
+      var expDebtsSection = document.getElementById('expDebtsSection');
+      var expCalcWrap = document.getElementById('expCalcWrap');
+      var activeExpSection = 'main';
       var calcCardTitle = document.getElementById('calcCardTitle');
       var calcExprEl = document.getElementById('calcExprEl');
       var calcValEl = document.getElementById('calcValEl');
@@ -2404,6 +2529,11 @@
         debtTypeForMeBtn.textContent = t('debtTypeForMe');
         debtTypeOnMeBtn.textContent = t('debtTypeOnMe');
         addDebtBtn.textContent = t('debtAddBtn');
+        expDrawerTitle.textContent = t('expDrawerTitle');
+        closeExpDrawerBtn.textContent = t('close');
+        expMenuMainBtn.textContent = t('expMenuMain');
+        expMenuDebtsBtn.textContent = t('expMenuDebts');
+        expActiveSectionTitle.textContent = activeExpSection === 'debts' ? t('debtCardTitle') : t('expTrackerTitle');
         calcCardTitle.textContent = t('calcCardTitle');
         updateExpensesUI();
         renderDebts();
@@ -3949,6 +4079,39 @@
         persistDebts();
         renderDebts();
       });
+      function openExpDrawer() {
+        expDrawer.classList.add('open');
+        expDrawerBackdrop.classList.add('show');
+      }
+      function closeExpDrawer() {
+        expDrawer.classList.remove('open');
+        expDrawerBackdrop.classList.remove('show');
+      }
+      function switchExpSection(sec) {
+        activeExpSection = sec;
+        if (sec === 'debts') {
+          expMainSection.style.display = 'none';
+          expCalcWrap.style.display = 'none';
+          expDebtsSection.style.display = 'flex';
+          expMenuDebtsBtn.classList.add('active');
+          expMenuMainBtn.classList.remove('active');
+          expActiveSectionTitle.textContent = t('debtCardTitle');
+        } else {
+          expMainSection.style.display = 'flex';
+          expCalcWrap.style.display = 'flex';
+          expDebtsSection.style.display = 'none';
+          expMenuMainBtn.classList.add('active');
+          expMenuDebtsBtn.classList.remove('active');
+          expActiveSectionTitle.textContent = t('expTrackerTitle');
+        }
+        closeExpDrawer();
+      }
+      toggleExpDrawerBtn.addEventListener('click', openExpDrawer);
+      closeExpDrawerBtn.addEventListener('click', closeExpDrawer);
+      expDrawerBackdrop.addEventListener('click', closeExpDrawer);
+      expMenuMainBtn.addEventListener('click', function () { switchExpSection('main'); });
+      expMenuDebtsBtn.addEventListener('click', function () { switchExpSection('debts'); });
+
       debtList.addEventListener('click', function (e) {
         var tog = e.target.closest('[data-debt-toggle]');
         if (tog) {
