@@ -46,16 +46,6 @@
       justify-content: center;
     }
     .icon-btn:active { background: #f1f5f9; }
-    .logo-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: #f59e0b;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
     .app-title {
       font-size: 18px;
       font-weight: 700;
@@ -94,6 +84,153 @@
       cursor: pointer;
     }
     .new-btn:active { background: #d97706; }
+    .profile-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2px solid #fcd34d;
+      background: #fef3c7;
+      color: #b45309;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .profile-btn:active { transform: scale(0.96); }
+    .profile-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Settings & Profile Modal */
+    .settings-modal-box {
+      max-width: 390px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .profile-modal-avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .profile-modal-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      border: 3px solid #fcd34d;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .profile-photo-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .profile-field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .profile-name-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      color: #0f172a;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .profile-name-input:focus { border-color: #f59e0b; }
+    .settings-divider {
+      border-top: 1px solid #e2e8f0;
+      margin: 12px 0;
+      padding-top: 12px;
+    }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .settings-row-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .lang-pills {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-pill {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-pill.active {
+      background: #ffffff;
+      color: #b45309;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .toggle-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-pill.on {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .pin-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .pin-input {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-align: center;
+      outline: none;
+    }
+    .pin-input:focus { border-color: #f59e0b; }
+    .profile-hint {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
 
     /* Mode Switcher Bar */
     .mode-bar {
@@ -152,15 +289,15 @@
       position: fixed;
       top: 0;
       bottom: 0;
-      right: 0;
+      left: 0;
       width: 290px;
       max-width: 85vw;
       background: #ffffff;
-      border-left: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
       display: flex;
       flex-direction: column;
       z-index: 30;
-      transform: translateX(100%);
+      transform: translateX(-100%);
       transition: transform 0.2s ease;
     }
     .sidebar.open { transform: translateX(0); }
@@ -193,6 +330,10 @@
       color: #94a3b8;
       pointer-events: none;
     }
+    html[dir="ltr"] .search-icon {
+      right: auto;
+      left: 10px;
+    }
     .clear-search {
       position: absolute;
       left: 8px;
@@ -202,6 +343,10 @@
       cursor: pointer;
       display: none;
       padding: 2px;
+    }
+    html[dir="ltr"] .clear-search {
+      left: auto;
+      right: 8px;
     }
     .clear-search.show { display: inline-flex; }
     .sidebar-meta {
@@ -231,17 +376,21 @@
     }
     .note-item {
       width: 100%;
-      text-align: right;
+      text-align: start;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid #f1f5f9;
-      border-right-width: 4px;
+      border-inline-start-width: 4px;
       background: #ffffff;
       cursor: pointer;
     }
     .note-item.active {
       background: #fffbeb;
       border-color: #fcd34d;
+    }
+    .note-item.is-hidden-item {
+      opacity: 0.68;
+      border-style: dashed;
     }
     .note-item-head {
       display: flex;
@@ -253,7 +402,7 @@
     .note-item-title {
       font-size: 14px;
       font-weight: 600;
-      color: #0f172a;
+      color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -261,20 +410,26 @@
     .note-item-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       flex-shrink: 0;
     }
     .pin-star { color: #f59e0b; font-size: 12px; }
+    .mini-tag {
+      font-size: 10px;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
     .list-delete-btn {
       background: none;
       border: none;
-      padding: 4px;
-      border-radius: 6px;
       color: #94a3b8;
       cursor: pointer;
-      display: inline-flex;
+      padding: 2px 4px;
+      font-size: 13px;
     }
-    .list-delete-btn:active { color: #e11d48; background: #ffe4e6; }
+    .list-delete-btn:active { color: #e11d48; }
     .note-item-preview {
       font-size: 12px;
       color: #64748b;
@@ -285,14 +440,14 @@
     }
     .note-item-foot {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       font-size: 11px;
       color: #94a3b8;
     }
     .color-dot {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
       display: inline-block;
     }
@@ -308,60 +463,58 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: #ffffff;
     }
     .toolbar {
-      padding: 8px 12px;
+      padding: 10px 14px;
       border-bottom: 1px solid #f1f5f9;
-      background: rgba(248, 250, 252, 0.8);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .colors-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .colors-label { font-size: 12px; color: #64748b; }
     .color-btn {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
       border: 2px solid transparent;
       cursor: pointer;
     }
     .color-btn.selected {
-      outline: 2px solid #334155;
-      outline-offset: 1px;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #64748b;
     }
     .actions-group {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .action-btn {
-      background: transparent;
-      border: none;
-      padding: 6px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 500;
+      background: #f1f5f9;
       color: #475569;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      cursor: pointer;
     }
-    .action-btn.pinned {
-      color: #d97706;
+    .action-btn.pinned, .action-btn.active-flag {
       background: #fef3c7;
+      color: #b45309;
     }
     .action-btn.danger {
-      color: #e11d48;
       background: #fff1f2;
+      color: #e11d48;
     }
     .editor-fields {
       flex: 1;
@@ -372,29 +525,29 @@
     }
     .title-input {
       width: 100%;
-      font-size: 20px;
-      font-weight: 700;
-      color: #0f172a;
-      background: transparent;
       border: none;
       outline: none;
+      background: transparent;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
       margin-bottom: 12px;
     }
     .body-input {
       width: 100%;
       flex: 1;
-      resize: none;
-      font-size: 16px;
-      line-height: 1.65;
-      color: #334155;
-      background: transparent;
       border: none;
       outline: none;
-      min-height: 200px;
+      resize: none;
+      background: transparent;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #334155;
+      min-height: 180px;
     }
     .empty-state {
-      display: none;
       flex: 1;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -410,11 +563,11 @@
       font-size: 11px;
       color: #94a3b8;
     }
-    .c-slate-border { border-right-color: #cbd5e1; }
-    .c-amber-border { border-right-color: #fbbf24; }
-    .c-emerald-border { border-right-color: #34d399; }
-    .c-sky-border { border-right-color: #38bdf8; }
-    .c-rose-border { border-right-color: #fb7185; }
+    .c-slate-border { border-inline-start-color: #cbd5e1; }
+    .c-amber-border { border-inline-start-color: #fbbf24; }
+    .c-emerald-border { border-inline-start-color: #34d399; }
+    .c-sky-border { border-inline-start-color: #38bdf8; }
+    .c-rose-border { border-inline-start-color: #fb7185; }
     .c-slate-bg { background: #ffffff; }
     .c-amber-bg { background: #fffdf5; }
     .c-emerald-bg { background: #f6fef9; }
@@ -526,6 +679,10 @@
       background: #f8fafc;
       opacity: 0.72;
     }
+    .slot-card.is-hidden-slot {
+      border-style: dashed;
+      opacity: 0.7;
+    }
     .slot-card.has-alarm {
       border-color: #fcd34d;
       background: #fffdf7;
@@ -596,7 +753,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-right: 28px;
+      padding-inline-start: 28px;
+      flex-wrap: wrap;
     }
     .time-wrap {
       display: flex;
@@ -620,6 +778,25 @@
     .slot-time:focus {
       border-color: #f59e0b;
       background: #ffffff;
+    }
+    .slot-right-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slot-hide-btn {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #64748b;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .slot-hide-btn.on {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
     }
     .alarm-toggle {
       border: 1px solid #e2e8f0;
@@ -661,7 +838,7 @@
       box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
     }
     .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-    .modal-desc { font-size: 13px; color: #475569; margin-bottom: 18px; line-height: 1.5; }
+    .modal-desc { font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.5; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
     .btn-cancel {
       background: #f1f5f9;
@@ -695,6 +872,7 @@
       padding: 8px 16px;
       border-radius: 999px;
       z-index: 60;
+      white-space: nowrap;
     }
     .toast.show { display: block; }
     @media (min-width: 768px) {
@@ -719,23 +897,21 @@
   <div class="app-shell">
     <header class="header">
       <div class="header-right">
-        <button id="toggleSidebarBtn" type="button" class="icon-btn" aria-label="قائمة الملاحظات">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+        <button id="profileBtn" type="button" class="profile-btn" aria-label="الحساب والإعدادات">
+          <img id="headerAvatarImg" class="profile-avatar-img" alt="" />
         </button>
-        <div class="logo-box">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-          </svg>
-        </div>
-        <h1 class="app-title">مفكرتي</h1>
+        <h1 id="appTitleEl" class="app-title">مفكرتي</h1>
       </div>
       <div class="header-left">
         <span id="saveStatus" class="save-badge">تم الحفظ</span>
         <button id="newNoteHeaderBtn" type="button" class="new-btn">
           <span>+</span>
-          <span>جديدة</span>
+          <span id="newBtnText">جديدة</span>
+        </button>
+        <button id="toggleSidebarBtn" type="button" class="icon-btn" aria-label="قائمة الملاحظات">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </header>
@@ -744,7 +920,7 @@
     <nav class="mode-bar">
       <button id="tabNotesBtn" type="button" class="mode-tab active">الملاحظات</button>
       <button id="tabTasksBtn" type="button" class="mode-tab">
-        <span>المهام اليومية</span>
+        <span id="tabTasksText">المهام اليومية</span>
         <span id="pendingTasksBadge" class="tab-badge">0</span>
       </button>
     </nav>
@@ -772,7 +948,7 @@
         <div id="editorContainer" class="editor-card c-slate-bg">
           <div class="toolbar">
             <div class="colors-group">
-              <span class="colors-label">اللون:</span>
+              <span id="colorsLabel" class="colors-label">اللون:</span>
               <button type="button" data-color="slate" class="color-btn" style="background:#cbd5e1"></button>
               <button type="button" data-color="amber" class="color-btn" style="background:#fcd34d"></button>
               <button type="button" data-color="emerald" class="color-btn" style="background:#6ee7b7"></button>
@@ -784,6 +960,13 @@
                 <span>★</span>
                 <span id="pinBtnText">تثبيت</span>
               </button>
+              <button id="lockNoteBtn" type="button" class="action-btn">
+                <span id="lockBtnIcon">🔓</span>
+                <span id="lockBtnText">قفل</span>
+              </button>
+              <button id="hideNoteBtn" type="button" class="action-btn">
+                <span id="hideBtnText">إخفاء</span>
+              </button>
               <button id="copyNoteBtn" type="button" class="action-btn">نسخ</button>
               <button id="deleteNoteBtn" type="button" class="action-btn danger">حذف</button>
             </div>
@@ -793,8 +976,8 @@
             <textarea id="noteBodyInput" class="body-input" placeholder="ابدأ الكتابة هنا... يتم الحفظ تلقائياً."></textarea>
           </div>
           <div id="emptyEditorState" class="empty-state">
-            <h2 style="font-size:17px;margin-bottom:6px;">لا توجد ملاحظة محددة</h2>
-            <p style="font-size:13px;color:#64748b;margin-bottom:16px;">اختر ملاحظة من القائمة أو أنشئ ملاحظة جديدة.</p>
+            <h2 id="emptyEditorTitle" style="font-size:17px;margin-bottom:6px;">لا توجد ملاحظة محددة</h2>
+            <p id="emptyEditorDesc" style="font-size:13px;color:#64748b;margin-bottom:16px;">اختر ملاحظة من القائمة أو أنشئ ملاحظة جديدة.</p>
             <button id="emptyNewNoteBtn" type="button" class="new-btn">+ ملاحظة جديدة</button>
           </div>
           <div id="editorFooter" class="editor-footer">
@@ -833,8 +1016,8 @@
   <!-- Delete Note Modal -->
   <div id="deleteModal" class="modal-overlay">
     <div class="modal-box">
-      <h3 class="modal-title">حذف الملاحظة؟</h3>
-      <p class="modal-desc">هل أنت متأكد من حذف هذه الملاحظة؟ لا يمكن التراجع عن هذا الإجراء.</p>
+      <h3 id="deleteModalTitle" class="modal-title">حذف الملاحظة؟</h3>
+      <p id="deleteModalDesc" class="modal-desc">هل أنت متأكد من حذف هذه الملاحظة؟ لا يمكن التراجع عن هذا الإجراء.</p>
       <div class="modal-actions">
         <button id="cancelDeleteBtn" type="button" class="btn-cancel">إلغاء</button>
         <button id="confirmDeleteBtn" type="button" class="btn-confirm">نعم، احذف</button>
@@ -846,9 +1029,69 @@
   <div id="alarmModal" class="modal-overlay">
     <div class="modal-box" style="text-align:center;">
       <div style="font-size:32px;margin-bottom:8px;">⏰</div>
-      <h3 class="modal-title">حان وقت المهمة!</h3>
+      <h3 id="alarmModalTitle" class="modal-title">حان وقت المهمة!</h3>
       <p id="alarmModalTaskName" class="modal-desc" style="font-size:15px;font-weight:700;color:#0f172a;"></p>
       <button id="dismissAlarmBtn" type="button" class="new-btn" style="width:100%;justify-content:center;">إيقاف المنبه</button>
+    </div>
+  </div>
+
+  <!-- Account & Settings Modal -->
+  <div id="profileModal" class="modal-overlay">
+    <div class="modal-box settings-modal-box">
+      <h3 id="settingsModalTitle" class="modal-title" style="text-align:center;margin-bottom:12px;">الحساب والإعدادات</h3>
+      <div class="profile-modal-avatar-wrap">
+        <div class="profile-modal-avatar">
+          <img id="modalAvatarImg" class="profile-avatar-img" alt="" />
+        </div>
+        <div class="profile-photo-actions">
+          <button id="pickAvatarBtn" type="button" class="small-btn primary">اختيار صورة من المعرض</button>
+          <button id="resetAvatarBtn" type="button" class="small-btn">الصورة الافتراضية</button>
+          <input id="avatarFileInput" type="file" accept="image/*" style="display:none;" />
+        </div>
+      </div>
+
+      <label id="profileNameLabel" for="profileNameInput" class="profile-field-label">الاسم</label>
+      <input id="profileNameInput" type="text" class="profile-name-input" placeholder="اكتب اسمك (مثلاً: طه)..." maxlength="40" />
+
+      <div class="settings-divider">
+        <div class="settings-row">
+          <span id="langSettingLabel" class="settings-row-label">اللغة</span>
+          <div class="lang-pills">
+            <button id="langArBtn" type="button" class="lang-pill active">العربية</button>
+            <button id="langEnBtn" type="button" class="lang-pill">English</button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <span id="showHiddenLabel" class="settings-row-label">إظهار الملاحظات والمهام المخفية</span>
+          <button id="showHiddenToggleBtn" type="button" class="toggle-pill">مغلق</button>
+        </div>
+
+        <label id="pinSettingLabel" for="pinSettingInput" class="profile-field-label">رمز قفل الملاحظات (4 أرقام)</label>
+        <div class="pin-row" style="margin-bottom:10px;">
+          <input id="pinSettingInput" type="password" inputmode="numeric" maxlength="4" class="pin-input" placeholder="••••" />
+          <button id="clearPinBtn" type="button" class="small-btn danger">مسح الرمز</button>
+        </div>
+      </div>
+
+      <p id="profileHintText" class="profile-hint">حساب محلي على جهازك فقط — بدون إنترنت أو بريد إلكتروني.</p>
+      <div class="modal-actions">
+        <button id="cancelProfileBtn" type="button" class="btn-cancel">إلغاء</button>
+        <button id="saveProfileBtn" type="button" class="new-btn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unlock Note PIN Modal -->
+  <div id="pinModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="pinModalTitle" class="modal-title">🔒 ملاحظة مقفولة</h3>
+      <p id="pinModalDesc" class="modal-desc">أدخل رمز القفل لفتح هذه الملاحظة.</p>
+      <input id="pinCheckInput" type="password" inputmode="numeric" maxlength="4" class="pin-input" style="width:100%;margin-bottom:14px;" placeholder="••••" />
+      <div class="modal-actions">
+        <button id="cancelPinBtn" type="button" class="btn-cancel">إلغاء</button>
+        <button id="confirmPinBtn" type="button" class="new-btn">فتح</button>
+      </div>
     </div>
   </div>
 
@@ -856,10 +1099,203 @@
 
   <script>
     (function () {
+      var DEFAULT_AVATAR = "data:image/jpeg;base64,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";
       var STORAGE_KEY = 'arabic_notes_app_v1';
       var SLOTS_STORAGE_KEY = 'arabic_daily_slots_v1';
+      var PROFILE_STORAGE_KEY = 'arabic_notes_profile_v1';
       var DEFAULT_SLOTS = 10;
       var MAX_SLOTS = 20;
+
+      var I18N = {
+        ar: {
+          appTitle: 'مفكرتي',
+          saved: 'تم الحفظ',
+          saving: 'جارٍ الحفظ...',
+          saveError: 'تعذّر الحفظ',
+          newNoteShort: 'جديدة',
+          notesTab: 'الملاحظات',
+          tasksTab: 'المهام اليومية',
+          searchPlaceholder: 'ابحث في الملاحظات...',
+          close: 'إغلاق',
+          noNotes: 'لا توجد ملاحظات.',
+          oneNote: 'ملاحظة',
+          manyNotes: 'ملاحظات',
+          untitled: 'بدون عنوان',
+          noText: 'لا يوجد نص...',
+          lockedPreview: '🔒 ملاحظة مقفولة',
+          hiddenTag: 'مخفي',
+          colorLabel: 'اللون:',
+          pin: 'تثبيت',
+          pinned: 'مثبتة',
+          lock: 'قفل',
+          locked: 'مقفولة',
+          hide: 'إخفاء',
+          unhide: 'إظهار',
+          copy: 'نسخ',
+          delete: 'حذف',
+          titlePlaceholder: 'عنوان الملاحظة...',
+          bodyPlaceholder: 'ابدأ الكتابة هنا... يتم الحفظ تلقائياً.',
+          emptyTitle: 'لا توجد ملاحظة محددة',
+          emptyDesc: 'اختر ملاحظة من القائمة أو أنشئ ملاحظة جديدة.',
+          emptyBtn: '+ ملاحظة جديدة',
+          words: 'كلمة',
+          chars: 'حرف',
+          lastUpdated: 'آخر تعديل: ',
+          now: 'الآن',
+          doneTasks: 'المهام المنجزة: ',
+          of: ' من ',
+          dailySlots: ' خانات يومية',
+          addSlot: '+ إضافة خانة',
+          resetDone: 'إلغاء تحديد الكل',
+          firstTaskPh: 'اكتب مهمة (مثلاً: رياضة)...',
+          otherTaskPh: 'اكتب مهمة...',
+          timeLabel: 'الوقت:',
+          alarmOn: '🔔 المنبه مفعّل',
+          alarmOff: '🔕 تفعيل المنبه',
+          deleteTitle: 'حذف الملاحظة؟',
+          deleteDesc: 'هل أنت متأكد من حذف هذه الملاحظة؟ لا يمكن التراجع عن هذا الإجراء.',
+          cancel: 'إلغاء',
+          confirmDelete: 'نعم، احذف',
+          alarmTitle: 'حان وقت المهمة!',
+          dismissAlarm: 'إيقاف المنبه',
+          settingsTitle: 'الحساب والإعدادات',
+          pickAvatar: 'اختيار صورة من المعرض',
+          resetAvatar: 'الصورة الافتراضية',
+          nameLabel: 'الاسم',
+          namePh: 'اكتب اسمك (مثلاً: طه)...',
+          langLabel: 'اللغة',
+          showHiddenLabel: 'إظهار الملاحظات والمهام المخفية',
+          on: 'مفعّل',
+          off: 'مغلق',
+          pinLabel: 'رمز قفل الملاحظات (4 أرقام)',
+          clearPin: 'مسح الرمز',
+          profileHint: 'حساب محلي على جهازك فقط — بدون إنترنت أو بريد إلكتروني.',
+          save: 'حفظ',
+          pinModalTitle: '🔒 ملاحظة مقفولة',
+          pinModalDesc: 'أدخل رمز القفل لفتح هذه الملاحظة.',
+          unlock: 'فتح',
+          wrongPin: 'رمز القفل غير صحيح',
+          needPinFirst: 'أضف رمز قفل (4 أرقام) من الإعدادات أولاً',
+          noteLocked: 'تم قفل الملاحظة',
+          noteUnlocked: 'تم فتح قفل الملاحظة',
+          noteHidden: 'تم إخفاء الملاحظة (تظهر من الإعدادات)',
+          noteShown: 'تم إظهار الملاحظة',
+          taskHidden: 'تم إخفاء المهمة',
+          taskShown: 'تم إظهار المهمة',
+          noteCopied: 'تم نسخ الملاحظة',
+          noteEmpty: 'الملاحظة فارغة',
+          copyError: 'تعذّر النسخ',
+          noteDeleted: 'تم حذف الملاحظة',
+          notePinned: 'تم تثبيت الملاحظة',
+          noteUnpinned: 'تم إلغاء التثبيت',
+          maxSlots: 'وصلت للحد الأقصى (20 خانة)',
+          dayReset: 'تم تجهيز القائمة ليوم جديد',
+          writeTaskFirst: 'اكتب مهمة في هذه الخانة أولاً',
+          chooseTimeFirst: 'اختر الوقت أولاً',
+          alarmSet: 'تم ضبط المنبه على ',
+          alarmStopped: 'تم إيقاف المنبه',
+          pinCleared: 'تم مسح رمز القفل',
+          settingsSaved: 'تم حفظ الإعدادات',
+          hello: 'أهلاً ',
+          welcomeDefaultTitle: 'أهلاً بك في مفكرتك!',
+          welcomeDefaultBody: 'اكتب ملاحظاتك هنا وسيتم حفظها تلقائياً على جهازك بدون الحاجة للإنترنت.',
+          welcomeNamedBody: 'ما يدور في عقلك اكتبه في المفكرة... يتم حفظ ملاحظاتك تلقائياً على جهازك بدون الحاجة للإنترنت.'
+        },
+        en: {
+          appTitle: 'My Notes',
+          saved: 'Saved',
+          saving: 'Saving...',
+          saveError: 'Save failed',
+          newNoteShort: 'New',
+          notesTab: 'Notes',
+          tasksTab: 'Daily Tasks',
+          searchPlaceholder: 'Search notes...',
+          close: 'Close',
+          noNotes: 'No notes found.',
+          oneNote: 'note',
+          manyNotes: 'notes',
+          untitled: 'Untitled',
+          noText: 'No text...',
+          lockedPreview: '🔒 Locked note',
+          hiddenTag: 'Hidden',
+          colorLabel: 'Color:',
+          pin: 'Pin',
+          pinned: 'Pinned',
+          lock: 'Lock',
+          locked: 'Locked',
+          hide: 'Hide',
+          unhide: 'Unhide',
+          copy: 'Copy',
+          delete: 'Delete',
+          titlePlaceholder: 'Note title...',
+          bodyPlaceholder: 'Start writing here... auto-saved locally.',
+          emptyTitle: 'No note selected',
+          emptyDesc: 'Pick a note from the list or create a new one.',
+          emptyBtn: '+ New Note',
+          words: 'words',
+          chars: 'chars',
+          lastUpdated: 'Updated: ',
+          now: 'Now',
+          doneTasks: 'Completed: ',
+          of: ' of ',
+          dailySlots: ' daily slots',
+          addSlot: '+ Add Slot',
+          resetDone: 'Reset All',
+          firstTaskPh: 'Write a task (e.g. Workout)...',
+          otherTaskPh: 'Write a task...',
+          timeLabel: 'Time:',
+          alarmOn: '🔔 Alarm On',
+          alarmOff: '🔕 Set Alarm',
+          deleteTitle: 'Delete note?',
+          deleteDesc: 'Are you sure you want to delete this note? This cannot be undone.',
+          cancel: 'Cancel',
+          confirmDelete: 'Yes, delete',
+          alarmTitle: 'Task Reminder!',
+          dismissAlarm: 'Stop Alarm',
+          settingsTitle: 'Account & Settings',
+          pickAvatar: 'Choose from Gallery',
+          resetAvatar: 'Default Photo',
+          nameLabel: 'Name',
+          namePh: 'Enter your name...',
+          langLabel: 'Language',
+          showHiddenLabel: 'Show hidden notes & tasks',
+          on: 'On',
+          off: 'Off',
+          pinLabel: 'Notes Lock PIN (4 digits)',
+          clearPin: 'Clear PIN',
+          profileHint: 'Offline local account on your device only — no internet or email needed.',
+          save: 'Save',
+          pinModalTitle: '🔒 Locked Note',
+          pinModalDesc: 'Enter your PIN to open this note.',
+          unlock: 'Unlock',
+          wrongPin: 'Incorrect PIN',
+          needPinFirst: 'Set a 4-digit PIN in Settings first',
+          noteLocked: 'Note locked',
+          noteUnlocked: 'Note unlocked',
+          noteHidden: 'Note hidden (manage in Settings)',
+          noteShown: 'Note unhidden',
+          taskHidden: 'Task hidden',
+          taskShown: 'Task unhidden',
+          noteCopied: 'Note copied',
+          noteEmpty: 'Note is empty',
+          copyError: 'Copy failed',
+          noteDeleted: 'Note deleted',
+          notePinned: 'Note pinned',
+          noteUnpinned: 'Note unpinned',
+          maxSlots: 'Maximum 20 slots reached',
+          dayReset: 'List reset for a new day',
+          writeTaskFirst: 'Write a task first',
+          chooseTimeFirst: 'Choose a time first',
+          alarmSet: 'Alarm set for ',
+          alarmStopped: 'Alarm stopped',
+          pinCleared: 'PIN cleared',
+          settingsSaved: 'Settings saved',
+          hello: 'Hello ',
+          welcomeDefaultTitle: 'Welcome to My Notes!',
+          welcomeDefaultBody: 'Write your notes here and they will auto-save offline on your device.',
+          welcomeNamedBody: 'Write what is on your mind in your notebook... everything saves offline automatically.'
+        }
+      };
 
       var DOT_COLORS = {
         slate: '#94a3b8',
@@ -870,6 +1306,13 @@
       };
       var notes = [];
       var slots = [];
+      var profile = { name: '', avatar: '', lang: 'ar', showHidden: false, pin: '' };
+      var draftAvatar = '';
+      var draftLang = 'ar';
+      var draftShowHidden = false;
+      var unlockedNoteIds = {};
+      var pendingUnlockNoteId = null;
+
       var activeNoteId = null;
       var pendingDeleteId = null;
       var searchQuery = '';
@@ -880,8 +1323,11 @@
       var alarmAudioCtx = null;
       var lastTriggeredMinute = '';
 
+      var appTitleEl = document.getElementById('appTitleEl');
+      var newBtnText = document.getElementById('newBtnText');
       var tabNotesBtn = document.getElementById('tabNotesBtn');
       var tabTasksBtn = document.getElementById('tabTasksBtn');
+      var tabTasksText = document.getElementById('tabTasksText');
       var notesWorkspace = document.getElementById('notesWorkspace');
       var tasksView = document.getElementById('tasksView');
       var pendingTasksBadge = document.getElementById('pendingTasksBadge');
@@ -900,17 +1346,27 @@
       var editorContainer = document.getElementById('editorContainer');
       var noteEditorFields = document.getElementById('noteEditorFields');
       var emptyEditorState = document.getElementById('emptyEditorState');
+      var emptyEditorTitle = document.getElementById('emptyEditorTitle');
+      var emptyEditorDesc = document.getElementById('emptyEditorDesc');
       var editorFooter = document.getElementById('editorFooter');
       var noteTitleInput = document.getElementById('noteTitleInput');
       var noteBodyInput = document.getElementById('noteBodyInput');
       var wordCharCount = document.getElementById('wordCharCount');
       var lastUpdatedLabel = document.getElementById('lastUpdatedLabel');
+      var colorsLabel = document.getElementById('colorsLabel');
       var pinNoteBtn = document.getElementById('pinNoteBtn');
       var pinBtnText = document.getElementById('pinBtnText');
+      var lockNoteBtn = document.getElementById('lockNoteBtn');
+      var lockBtnIcon = document.getElementById('lockBtnIcon');
+      var lockBtnText = document.getElementById('lockBtnText');
+      var hideNoteBtn = document.getElementById('hideNoteBtn');
+      var hideBtnText = document.getElementById('hideBtnText');
       var copyNoteBtn = document.getElementById('copyNoteBtn');
       var deleteNoteBtn = document.getElementById('deleteNoteBtn');
       var colorButtons = document.querySelectorAll('.color-btn');
       var deleteModal = document.getElementById('deleteModal');
+      var deleteModalTitle = document.getElementById('deleteModalTitle');
+      var deleteModalDesc = document.getElementById('deleteModalDesc');
       var cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
       var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
       var toast = document.getElementById('toast');
@@ -924,9 +1380,43 @@
       var resetDoneBtn = document.getElementById('resetDoneBtn');
 
       var alarmModal = document.getElementById('alarmModal');
+      var alarmModalTitle = document.getElementById('alarmModalTitle');
       var alarmModalTaskName = document.getElementById('alarmModalTaskName');
       var dismissAlarmBtn = document.getElementById('dismissAlarmBtn');
 
+      var profileBtn = document.getElementById('profileBtn');
+      var headerAvatarImg = document.getElementById('headerAvatarImg');
+      var profileModal = document.getElementById('profileModal');
+      var settingsModalTitle = document.getElementById('settingsModalTitle');
+      var modalAvatarImg = document.getElementById('modalAvatarImg');
+      var pickAvatarBtn = document.getElementById('pickAvatarBtn');
+      var resetAvatarBtn = document.getElementById('resetAvatarBtn');
+      var avatarFileInput = document.getElementById('avatarFileInput');
+      var profileNameLabel = document.getElementById('profileNameLabel');
+      var profileNameInput = document.getElementById('profileNameInput');
+      var langSettingLabel = document.getElementById('langSettingLabel');
+      var langArBtn = document.getElementById('langArBtn');
+      var langEnBtn = document.getElementById('langEnBtn');
+      var showHiddenLabel = document.getElementById('showHiddenLabel');
+      var showHiddenToggleBtn = document.getElementById('showHiddenToggleBtn');
+      var pinSettingLabel = document.getElementById('pinSettingLabel');
+      var pinSettingInput = document.getElementById('pinSettingInput');
+      var clearPinBtn = document.getElementById('clearPinBtn');
+      var profileHintText = document.getElementById('profileHintText');
+      var cancelProfileBtn = document.getElementById('cancelProfileBtn');
+      var saveProfileBtn = document.getElementById('saveProfileBtn');
+
+      var pinModal = document.getElementById('pinModal');
+      var pinModalTitle = document.getElementById('pinModalTitle');
+      var pinModalDesc = document.getElementById('pinModalDesc');
+      var pinCheckInput = document.getElementById('pinCheckInput');
+      var cancelPinBtn = document.getElementById('cancelPinBtn');
+      var confirmPinBtn = document.getElementById('confirmPinBtn');
+
+      function t(key) {
+        var dict = I18N[profile.lang === 'en' ? 'en' : 'ar'];
+        return dict[key] !== undefined ? dict[key] : key;
+      }
       function generateId(prefix) {
         return (prefix || 'id_') + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       }
@@ -940,6 +1430,115 @@
         toast.classList.add('show');
         if (toastTimeout) clearTimeout(toastTimeout);
         toastTimeout = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+
+      // Language & Profile UI
+      function applyLanguage() {
+        var isEn = profile.lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'ar';
+        document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+        document.title = t('appTitle');
+        appTitleEl.textContent = t('appTitle');
+        saveStatus.textContent = t('saved');
+        newBtnText.textContent = t('newNoteShort');
+        tabNotesBtn.textContent = t('notesTab');
+        tabTasksText.textContent = t('tasksTab');
+        searchInput.placeholder = t('searchPlaceholder');
+        closeSidebarMobileBtn.textContent = t('close');
+        colorsLabel.textContent = t('colorLabel');
+        copyNoteBtn.textContent = t('copy');
+        deleteNoteBtn.textContent = t('delete');
+        noteTitleInput.placeholder = t('titlePlaceholder');
+        noteBodyInput.placeholder = t('bodyPlaceholder');
+        emptyNewNoteBtn.textContent = t('emptyBtn');
+        addSlotBtn.textContent = t('addSlot');
+        resetDoneBtn.textContent = t('resetDone');
+        deleteModalTitle.textContent = t('deleteTitle');
+        deleteModalDesc.textContent = t('deleteDesc');
+        cancelDeleteBtn.textContent = t('cancel');
+        confirmDeleteBtn.textContent = t('confirmDelete');
+        alarmModalTitle.textContent = t('alarmTitle');
+        dismissAlarmBtn.textContent = t('dismissAlarm');
+        settingsModalTitle.textContent = t('settingsTitle');
+        pickAvatarBtn.textContent = t('pickAvatar');
+        resetAvatarBtn.textContent = t('resetAvatar');
+        profileNameLabel.textContent = t('nameLabel');
+        profileNameInput.placeholder = t('namePh');
+        langSettingLabel.textContent = t('langLabel');
+        showHiddenLabel.textContent = t('showHiddenLabel');
+        pinSettingLabel.textContent = t('pinLabel');
+        clearPinBtn.textContent = t('clearPin');
+        profileHintText.textContent = t('profileHint');
+        cancelProfileBtn.textContent = t('cancel');
+        saveProfileBtn.textContent = t('save');
+        pinModalTitle.textContent = t('pinModalTitle');
+        pinModalDesc.textContent = t('pinModalDesc');
+        cancelPinBtn.textContent = t('cancel');
+        confirmPinBtn.textContent = t('unlock');
+      }
+
+      function getWelcomeText(name) {
+        var clean = (name || '').trim();
+        if (clean) {
+          return {
+            title: t('hello') + clean + '!',
+            body: t('welcomeNamedBody')
+          };
+        }
+        return {
+          title: t('welcomeDefaultTitle'),
+          body: t('welcomeDefaultBody')
+        };
+      }
+
+      function loadProfile() {
+        try {
+          var raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              profile.name = typeof parsed.name === 'string' ? parsed.name : '';
+              profile.avatar = typeof parsed.avatar === 'string' ? parsed.avatar : '';
+              profile.lang = parsed.lang === 'en' ? 'en' : 'ar';
+              profile.showHidden = Boolean(parsed.showHidden);
+              profile.pin = typeof parsed.pin === 'string' ? parsed.pin : '';
+            }
+          }
+        } catch (e) {
+          profile = { name: '', avatar: '', lang: 'ar', showHidden: false, pin: '' };
+        }
+      }
+      function persistProfile() {
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+        } catch (e) {
+          showToast(t('saveError'));
+        }
+      }
+      function renderProfileUI() {
+        headerAvatarImg.src = profile.avatar || DEFAULT_AVATAR;
+        var cleanName = (profile.name || '').trim();
+        if (cleanName) {
+          emptyEditorTitle.textContent = t('hello') + cleanName + '!';
+          emptyEditorDesc.textContent = t('welcomeNamedBody');
+        } else {
+          emptyEditorTitle.textContent = t('emptyTitle');
+          emptyEditorDesc.textContent = t('emptyDesc');
+        }
+      }
+      function updateWelcomeNoteForProfile() {
+        var welcome = getWelcomeText(profile.name);
+        var target = notes.find(function (n) {
+          return n.isWelcome || n.title === 'أهلاً بك في مفكرتك!' || n.title === 'Welcome to My Notes!' ||
+            (n.body && (n.body.indexOf('بدون الحاجة للإنترنت') !== -1 || n.body.indexOf('auto-save offline') !== -1));
+        });
+        if (target) {
+          target.isWelcome = true;
+          target.title = welcome.title;
+          target.body = welcome.body;
+          target.updatedAt = Date.now();
+          persistNotes();
+        }
       }
 
       // Mode Switching
@@ -965,6 +1564,11 @@
       tabTasksBtn.addEventListener('click', function () { switchMode('tasks'); });
 
       // Notes Logic
+      function isNoteAccessible(note) {
+        if (!note) return false;
+        if (!note.locked || !profile.pin) return true;
+        return Boolean(unlockedNoteIds[note.id]);
+      }
       function loadNotes() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
@@ -974,12 +1578,16 @@
           }
         } catch (e) { notes = []; }
         if (notes.length === 0) {
+          var welcome = getWelcomeText(profile.name);
           notes = [{
             id: generateId('note_'),
-            title: 'أهلاً بك في مفكرتك!',
-            body: 'اكتب ملاحظاتك هنا وسيتم حفظها تلقائياً على جهازك بدون الحاجة للإنترنت.',
+            isWelcome: true,
+            title: welcome.title,
+            body: welcome.body,
             color: 'amber',
             pinned: true,
+            hidden: false,
+            locked: false,
             updatedAt: Date.now()
           }];
           persistNotes();
@@ -990,12 +1598,12 @@
       function persistNotes() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-          saveStatus.textContent = 'تم الحفظ';
+          saveStatus.textContent = t('saved');
           saveStatus.className = 'save-badge';
-        } catch (e) { saveStatus.textContent = 'تعذّر الحفظ'; }
+        } catch (e) { saveStatus.textContent = t('saveError'); }
       }
       function scheduleSave() {
-        saveStatus.textContent = 'جارٍ الحفظ...';
+        saveStatus.textContent = t('saving');
         saveStatus.className = 'save-badge saving';
         if (saveTimeout) clearTimeout(saveTimeout);
         saveTimeout = setTimeout(persistNotes, 250);
@@ -1004,7 +1612,11 @@
         var q = searchQuery.trim().toLowerCase();
         return notes
           .filter(function (n) {
+            if (n.hidden && !profile.showHidden) return false;
             if (!q) return true;
+            if (n.locked && profile.pin && !unlockedNoteIds[n.id]) {
+              return (n.title || '').toLowerCase().indexOf(q) !== -1;
+            }
             return (n.title || '').toLowerCase().indexOf(q) !== -1 ||
                    (n.body || '').toLowerCase().indexOf(q) !== -1;
           })
@@ -1016,7 +1628,7 @@
       function formatDate(ts) {
         if (!ts) return '';
         try {
-          return new Intl.DateTimeFormat('ar-EG', {
+          return new Intl.DateTimeFormat(profile.lang === 'en' ? 'en-US' : 'ar-EG', {
             month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
           }).format(new Date(ts));
         } catch (e) { return new Date(ts).toLocaleString(); }
@@ -1031,20 +1643,24 @@
       }
       function renderNotesList() {
         var list = getSortedFilteredNotes();
-        notesCountLabel.textContent = list.length + (list.length === 1 ? ' ملاحظة' : ' ملاحظات');
+        notesCountLabel.textContent = list.length + ' ' + (list.length === 1 ? t('oneNote') : t('manyNotes'));
         if (list.length === 0) {
-          notesList.innerHTML = '<div style="text-align:center;padding:32px;font-size:13px;color:#94a3b8;">لا توجد ملاحظات.</div>';
+          notesList.innerHTML = '<div style="text-align:center;padding:32px;font-size:13px;color:#94a3b8;">' + escapeHtml(t('noNotes')) + '</div>';
           return;
         }
         notesList.innerHTML = list.map(function (note) {
           var isActive = note.id === activeNoteId;
           var color = note.color || 'slate';
-          var title = (note.title || '').trim() || 'بدون عنوان';
-          var preview = (note.body || '').trim().split('\n')[0] || 'لا يوجد نص...';
-          return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active' : '') + '">' +
+          var title = (note.title || '').trim() || t('untitled');
+          var isLocked = Boolean(note.locked && profile.pin);
+          var preview = isLocked && !unlockedNoteIds[note.id]
+            ? t('lockedPreview')
+            : ((note.body || '').trim().split('\n')[0] || t('noText'));
+          return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active ' : '') + (note.hidden ? 'is-hidden-item' : '') + '">' +
             '<div class="note-item-head">' +
-              '<span class="note-item-title">' + escapeHtml(title) + '</span>' +
+              '<span class="note-item-title">' + (isLocked ? '🔒 ' : '') + escapeHtml(title) + '</span>' +
               '<div class="note-item-actions">' +
+                (note.hidden ? '<span class="mini-tag">' + escapeHtml(t('hiddenTag')) + '</span>' : '') +
                 (note.pinned ? '<span class="pin-star">★</span>' : '') +
                 '<button type="button" data-delete-id="' + escapeHtml(note.id) + '" class="list-delete-btn" aria-label="حذف">✕</button>' +
               '</div>' +
@@ -1061,12 +1677,12 @@
         var text = (note.body || '').trim();
         var words = text ? text.split(/\s+/).length : 0;
         var chars = (note.body || '').length;
-        wordCharCount.textContent = words + ' كلمة · ' + chars + ' حرف';
-        lastUpdatedLabel.textContent = 'آخر تعديل: ' + formatDate(note.updatedAt);
+        wordCharCount.textContent = words + ' ' + t('words') + ' · ' + chars + ' ' + t('chars');
+        lastUpdatedLabel.textContent = t('lastUpdated') + formatDate(note.updatedAt);
       }
       function renderEditor() {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
-        if (!note) {
+        if (!note || (note.hidden && !profile.showHidden) || !isNoteAccessible(note)) {
           noteEditorFields.style.display = 'none';
           editorFooter.style.display = 'none';
           emptyEditorState.classList.add('show');
@@ -1085,10 +1701,26 @@
         });
         if (note.pinned) {
           pinNoteBtn.classList.add('pinned');
-          pinBtnText.textContent = 'مثبتة';
+          pinBtnText.textContent = t('pinned');
         } else {
           pinNoteBtn.classList.remove('pinned');
-          pinBtnText.textContent = 'تثبيت';
+          pinBtnText.textContent = t('pin');
+        }
+        if (note.locked) {
+          lockNoteBtn.classList.add('active-flag');
+          lockBtnIcon.textContent = '🔒';
+          lockBtnText.textContent = t('locked');
+        } else {
+          lockNoteBtn.classList.remove('active-flag');
+          lockBtnIcon.textContent = '🔓';
+          lockBtnText.textContent = t('lock');
+        }
+        if (note.hidden) {
+          hideNoteBtn.classList.add('active-flag');
+          hideBtnText.textContent = t('unhide');
+        } else {
+          hideNoteBtn.classList.remove('active-flag');
+          hideBtnText.textContent = t('hide');
         }
         updateWordCountAndTime(note);
       }
@@ -1099,6 +1731,8 @@
           body: '',
           color: 'slate',
           pinned: false,
+          hidden: false,
+          locked: false,
           updatedAt: Date.now()
         };
         notes.unshift(newNote);
@@ -1135,7 +1769,7 @@
 
         while (slots.length > DEFAULT_SLOTS) {
           var lastSlot = slots[slots.length - 1];
-          if (!lastSlot.text && !lastSlot.time && !lastSlot.alarmOn && !lastSlot.done) {
+          if (!lastSlot.text && !lastSlot.time && !lastSlot.alarmOn && !lastSlot.done && !lastSlot.hidden) {
             slots.pop();
           } else {
             break;
@@ -1143,7 +1777,7 @@
         }
         if (slots.length === 0) {
           for (var i = 0; i < DEFAULT_SLOTS; i++) {
-            slots.push({ text: '', time: '', alarmOn: false, done: false });
+            slots.push({ text: '', time: '', alarmOn: false, done: false, hidden: false });
           }
           persistSlots();
         }
@@ -1151,9 +1785,9 @@
       function persistSlots() {
         try {
           localStorage.setItem(SLOTS_STORAGE_KEY, JSON.stringify(slots));
-          saveStatus.textContent = 'تم الحفظ';
+          saveStatus.textContent = t('saved');
           saveStatus.className = 'save-badge';
-        } catch (e) { saveStatus.textContent = 'تعذّر الحفظ'; }
+        } catch (e) { saveStatus.textContent = t('saveError'); }
       }
       function syncNativeAlarm(index) {
         var s = slots[index];
@@ -1174,56 +1808,68 @@
         }
       }
       function updateTaskStats() {
-        var filled = slots.filter(function (s) { return (s.text || '').trim() !== ''; });
+        var visibleSlots = slots.filter(function (s) { return !s.hidden || profile.showHidden; });
+        var filled = visibleSlots.filter(function (s) { return (s.text || '').trim() !== ''; });
         var total = filled.length;
         var doneCount = filled.filter(function (s) { return s.done; }).length;
         var pendingCount = total - doneCount;
         var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
 
         pendingTasksBadge.textContent = pendingCount;
-        tasksProgressText.textContent = 'المهام المنجزة: ' + doneCount + ' من ' + total;
+        tasksProgressText.textContent = t('doneTasks') + doneCount + t('of') + total;
         tasksPercentText.textContent = pct + '%';
         tasksProgressBar.style.width = pct + '%';
-        slotCountInfo.textContent = slots.length + ' خانة يومية';
+        slotCountInfo.textContent = visibleSlots.length + t('dailySlots');
       }
       function renderSlots() {
         updateTaskStats();
-        slotsList.innerHTML = slots.map(function (s, idx) {
+        var visibleEntries = [];
+        slots.forEach(function (s, idx) {
+          if (!s.hidden || profile.showHidden) visibleEntries.push({ s: s, idx: idx });
+        });
+        slotsList.innerHTML = visibleEntries.map(function (entry, visPos) {
+          var s = entry.s;
+          var idx = entry.idx;
           var hasText = (s.text || '').trim() !== '';
-          return '<div class="slot-card ' + (s.done ? 'done ' : '') + (s.alarmOn ? 'has-alarm' : '') + '" data-slot="' + idx + '">' +
+          return '<div class="slot-card ' + (s.done ? 'done ' : '') + (s.alarmOn ? 'has-alarm ' : '') + (s.hidden ? 'is-hidden-slot' : '') + '" data-slot="' + idx + '">' +
             '<div class="slot-top">' +
-              '<span class="slot-num">' + (idx + 1) + '</span>' +
-              '<button type="button" class="slot-check" data-slot-check="' + idx + '" aria-label="إنجاز">' + (s.done ? '✓' : '') + '</button>' +
-              '<input type="text" class="slot-input" data-slot-text="' + idx + '" value="' + escapeHtml(s.text || '') + '" placeholder="' + (idx === 0 ? 'اكتب مهمة (مثلاً: رياضة)...' : 'اكتب مهمة...') + '" />' +
-              (hasText ? '<button type="button" class="slot-clear-btn" data-slot-clear="' + idx + '" aria-label="مسح">✕</button>' : '') +
+              '<span class="slot-num">' + (visPos + 1) + '</span>' +
+              '<button type="button" class="slot-check" data-slot-check="' + idx + '" aria-label="done">' + (s.done ? '✓' : '') + '</button>' +
+              '<input type="text" class="slot-input" data-slot-text="' + idx + '" value="' + escapeHtml(s.text || '') + '" placeholder="' + escapeHtml(idx === 0 ? t('firstTaskPh') : t('otherTaskPh')) + '" />' +
+              (hasText ? '<button type="button" class="slot-clear-btn" data-slot-clear="' + idx + '" aria-label="clear">✕</button>' : '') +
             '</div>' +
             '<div class="slot-controls" style="display:' + (hasText || s.time ? 'flex' : 'none') + ';">' +
               '<div class="time-wrap">' +
-                '<span class="time-label">الوقت:</span>' +
+                '<span class="time-label">' + escapeHtml(t('timeLabel')) + '</span>' +
                 '<input type="time" class="slot-time" data-slot-time="' + idx + '" value="' + escapeHtml(s.time || '') + '" />' +
               '</div>' +
-              '<button type="button" class="alarm-toggle ' + (s.alarmOn ? 'on' : '') + '" data-slot-alarm="' + idx + '">' +
-                (s.alarmOn ? '🔔 المنبه مفعّل' : '🔕 تفعيل المنبه') +
-              '</button>' +
+              '<div class="slot-right-btns">' +
+                '<button type="button" class="slot-hide-btn ' + (s.hidden ? 'on' : '') + '" data-slot-hide="' + idx + '">' +
+                  (s.hidden ? ('👁️ ' + escapeHtml(t('unhide'))) : ('👁️ ' + escapeHtml(t('hide')))) +
+                '</button>' +
+                '<button type="button" class="alarm-toggle ' + (s.alarmOn ? 'on' : '') + '" data-slot-alarm="' + idx + '">' +
+                  escapeHtml(s.alarmOn ? t('alarmOn') : t('alarmOff')) +
+                '</button>' +
+              '</div>' +
             '</div>' +
           '</div>';
         }).join('');
       }
 
-      // In-app fallback alarm sound if app is open at alarm time (loops up to 30s until dismissed)
+      // In-app fallback alarm sound (loops up to 30s until dismissed)
       function playChimeOnce() {
         try {
           var AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           if (!alarmAudioCtx) alarmAudioCtx = new AudioCtx();
           if (alarmAudioCtx.state === 'suspended') alarmAudioCtx.resume();
-          var notes = [
+          var notesArr = [
             { t: 0, f: 880 },
             { t: 0.22, f: 1046.5 },
             { t: 0.44, f: 880 },
             { t: 0.66, f: 1174.66 }
           ];
-          notes.forEach(function (n) {
+          notesArr.forEach(function (n) {
             var osc = alarmAudioCtx.createOscillator();
             var gain = alarmAudioCtx.createGain();
             osc.type = 'triangle';
@@ -1301,7 +1947,7 @@
           if (slots[ti].time && !slots[ti].alarmOn && (slots[ti].text || '').trim() !== '') {
             slots[ti].alarmOn = true;
             renderSlots();
-            showToast('تم ضبط المنبه على ' + slots[ti].time);
+            showToast(t('alarmSet') + slots[ti].time);
           } else {
             persistSlots();
           }
@@ -1314,7 +1960,7 @@
         if (checkBtn) {
           var ci = parseInt(checkBtn.getAttribute('data-slot-check'), 10);
           if (!(slots[ci].text || '').trim()) {
-            showToast('اكتب مهمة في هذه الخانة أولاً');
+            showToast(t('writeTaskFirst'));
             return;
           }
           slots[ci].done = !slots[ci].done;
@@ -1322,28 +1968,37 @@
           renderSlots();
           return;
         }
+        var hideBtn = e.target.closest('[data-slot-hide]');
+        if (hideBtn) {
+          var hi = parseInt(hideBtn.getAttribute('data-slot-hide'), 10);
+          slots[hi].hidden = !slots[hi].hidden;
+          persistSlots();
+          renderSlots();
+          showToast(slots[hi].hidden ? t('taskHidden') : t('taskShown'));
+          return;
+        }
         var alarmBtn = e.target.closest('[data-slot-alarm]');
         if (alarmBtn) {
           var ai = parseInt(alarmBtn.getAttribute('data-slot-alarm'), 10);
           if (!(slots[ai].text || '').trim()) {
-            showToast('اكتب اسم المهمة أولاً');
+            showToast(t('writeTaskFirst'));
             return;
           }
           if (!slots[ai].time) {
-            showToast('اختر الوقت أولاً');
+            showToast(t('chooseTimeFirst'));
             return;
           }
           slots[ai].alarmOn = !slots[ai].alarmOn;
           persistSlots();
           syncNativeAlarm(ai);
           renderSlots();
-          showToast(slots[ai].alarmOn ? ('تم تفعيل المنبه للساعة ' + slots[ai].time) : 'تم إيقاف المنبه');
+          showToast(slots[ai].alarmOn ? (t('alarmSet') + slots[ai].time) : t('alarmStopped'));
           return;
         }
         var clearBtn = e.target.closest('[data-slot-clear]');
         if (clearBtn) {
           var li = parseInt(clearBtn.getAttribute('data-slot-clear'), 10);
-          slots[li] = { text: '', time: '', alarmOn: false, done: false };
+          slots[li] = { text: '', time: '', alarmOn: false, done: false, hidden: false };
           syncNativeAlarm(li);
           persistSlots();
           renderSlots();
@@ -1352,10 +2007,10 @@
 
       addSlotBtn.addEventListener('click', function () {
         if (slots.length >= MAX_SLOTS) {
-          showToast('وصلت للحد الأقصى (' + MAX_SLOTS + ' خانة)');
+          showToast(t('maxSlots'));
           return;
         }
-        slots.push({ text: '', time: '', alarmOn: false, done: false });
+        slots.push({ text: '', time: '', alarmOn: false, done: false, hidden: false });
         persistSlots();
         renderSlots();
       });
@@ -1364,7 +2019,7 @@
         slots.forEach(function (s) { s.done = false; });
         persistSlots();
         renderSlots();
-        showToast('تم تجهيز القائمة ليوم جديد');
+        showToast(t('dayReset'));
       });
 
       dismissAlarmBtn.addEventListener('click', function () {
@@ -1402,7 +2057,16 @@
         }
         var item = e.target.closest('.note-item');
         if (!item) return;
-        activeNoteId = item.dataset.noteId;
+        var clickedId = item.dataset.noteId;
+        var targetNote = notes.find(function (n) { return n.id === clickedId; });
+        if (targetNote && targetNote.locked && profile.pin && !unlockedNoteIds[targetNote.id]) {
+          pendingUnlockNoteId = targetNote.id;
+          pinCheckInput.value = '';
+          pinModal.classList.add('show');
+          pinCheckInput.focus();
+          return;
+        }
+        activeNoteId = clickedId;
         renderNotesList();
         renderEditor();
         closeSidebar();
@@ -1425,13 +2089,47 @@
         persistNotes();
         renderNotesList();
         renderEditor();
-        showToast(note.pinned ? 'تم تثبيت الملاحظة' : 'تم إلغاء التثبيت');
+        showToast(note.pinned ? t('notePinned') : t('noteUnpinned'));
+      });
+      lockNoteBtn.addEventListener('click', function () {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        if (!profile.pin) {
+          showToast(t('needPinFirst'));
+          openSettingsModal();
+          pinSettingInput.focus();
+          return;
+        }
+        note.locked = !note.locked;
+        if (note.locked) {
+          delete unlockedNoteIds[note.id];
+          showToast(t('noteLocked'));
+        } else {
+          unlockedNoteIds[note.id] = true;
+          showToast(t('noteUnlocked'));
+        }
+        persistNotes();
+        renderNotesList();
+        renderEditor();
+      });
+      hideNoteBtn.addEventListener('click', function () {
+        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        if (!note) return;
+        note.hidden = !note.hidden;
+        persistNotes();
+        if (note.hidden && !profile.showHidden) {
+          var remaining = getSortedFilteredNotes();
+          activeNoteId = remaining.length > 0 ? remaining[0].id : null;
+        }
+        renderNotesList();
+        renderEditor();
+        showToast(note.hidden ? t('noteHidden') : t('noteShown'));
       });
       copyNoteBtn.addEventListener('click', function () {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
         if (!note) return;
         var textToCopy = [note.title, note.body].filter(Boolean).join('\n\n');
-        if (!textToCopy.trim()) { showToast('الملاحظة فارغة'); return; }
+        if (!textToCopy.trim()) { showToast(t('noteEmpty')); return; }
         var temp = document.createElement('textarea');
         temp.value = textToCopy;
         temp.style.position = 'fixed';
@@ -1440,8 +2138,8 @@
         temp.select();
         try {
           document.execCommand('copy');
-          showToast('تم نسخ الملاحظة');
-        } catch (e) { showToast('تعذّر النسخ'); }
+          showToast(t('noteCopied'));
+        } catch (e) { showToast(t('copyError')); }
         document.body.removeChild(temp);
       });
       deleteNoteBtn.addEventListener('click', function () {
@@ -1472,11 +2170,145 @@
         persistNotes();
         renderNotesList();
         renderEditor();
-        showToast('تم حذف الملاحظة');
+        showToast(t('noteDeleted'));
       });
 
+      // PIN Unlock Modal Events
+      cancelPinBtn.addEventListener('click', function () {
+        pendingUnlockNoteId = null;
+        pinModal.classList.remove('show');
+      });
+      pinModal.addEventListener('click', function (e) {
+        if (e.target === pinModal) {
+          pendingUnlockNoteId = null;
+          pinModal.classList.remove('show');
+        }
+      });
+      confirmPinBtn.addEventListener('click', function () {
+        if (pinCheckInput.value.trim() === profile.pin) {
+          if (pendingUnlockNoteId) {
+            unlockedNoteIds[pendingUnlockNoteId] = true;
+            activeNoteId = pendingUnlockNoteId;
+          }
+          pendingUnlockNoteId = null;
+          pinModal.classList.remove('show');
+          renderNotesList();
+          renderEditor();
+          closeSidebar();
+        } else {
+          showToast(t('wrongPin'));
+          pinCheckInput.value = '';
+          pinCheckInput.focus();
+        }
+      });
+
+      // Settings & Profile Modal Events
+      function renderDraftSettingsUI() {
+        modalAvatarImg.src = draftAvatar || DEFAULT_AVATAR;
+        if (draftLang === 'en') {
+          langEnBtn.classList.add('active');
+          langArBtn.classList.remove('active');
+        } else {
+          langArBtn.classList.add('active');
+          langEnBtn.classList.remove('active');
+        }
+        showHiddenToggleBtn.textContent = draftShowHidden ? t('on') : t('off');
+        if (draftShowHidden) showHiddenToggleBtn.classList.add('on');
+        else showHiddenToggleBtn.classList.remove('on');
+      }
+      function openSettingsModal() {
+        draftAvatar = profile.avatar || '';
+        draftLang = profile.lang || 'ar';
+        draftShowHidden = Boolean(profile.showHidden);
+        profileNameInput.value = profile.name || '';
+        pinSettingInput.value = profile.pin || '';
+        renderDraftSettingsUI();
+        profileModal.classList.add('show');
+      }
+      profileBtn.addEventListener('click', openSettingsModal);
+      cancelProfileBtn.addEventListener('click', function () {
+        profileModal.classList.remove('show');
+      });
+      profileModal.addEventListener('click', function (e) {
+        if (e.target === profileModal) profileModal.classList.remove('show');
+      });
+      langArBtn.addEventListener('click', function () {
+        draftLang = 'ar';
+        renderDraftSettingsUI();
+      });
+      langEnBtn.addEventListener('click', function () {
+        draftLang = 'en';
+        renderDraftSettingsUI();
+      });
+      showHiddenToggleBtn.addEventListener('click', function () {
+        draftShowHidden = !draftShowHidden;
+        renderDraftSettingsUI();
+      });
+      clearPinBtn.addEventListener('click', function () {
+        pinSettingInput.value = '';
+        showToast(t('pinCleared'));
+      });
+      pickAvatarBtn.addEventListener('click', function () {
+        avatarFileInput.value = '';
+        avatarFileInput.click();
+      });
+      resetAvatarBtn.addEventListener('click', function () {
+        draftAvatar = '';
+        renderDraftSettingsUI();
+      });
+      avatarFileInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var size = 160;
+            var canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            var ctx = canvas.getContext('2d');
+            var minSide = Math.min(img.width, img.height);
+            var sx = (img.width - minSide) / 2;
+            var sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            draftAvatar = canvas.toDataURL('image/jpeg', 0.82);
+            renderDraftSettingsUI();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      saveProfileBtn.addEventListener('click', function () {
+        profile.name = profileNameInput.value.trim();
+        profile.avatar = draftAvatar;
+        profile.lang = draftLang;
+        profile.showHidden = draftShowHidden;
+        profile.pin = pinSettingInput.value.trim();
+        if (!profile.pin) {
+          notes.forEach(function (n) { n.locked = false; });
+          unlockedNoteIds = {};
+        }
+        persistProfile();
+        applyLanguage();
+        renderProfileUI();
+        updateWelcomeNoteForProfile();
+        var visible = getSortedFilteredNotes();
+        if (!visible.some(function (n) { return n.id === activeNoteId; })) {
+          activeNoteId = visible.length > 0 ? visible[0].id : null;
+        }
+        renderNotesList();
+        renderEditor();
+        renderSlots();
+        profileModal.classList.remove('show');
+        showToast(profile.name ? (t('hello') + profile.name + '!') : t('settingsSaved'));
+      });
+
+      loadProfile();
+      applyLanguage();
       loadNotes();
       loadSlots();
+      renderProfileUI();
       renderNotesList();
       renderEditor();
       renderSlots();
