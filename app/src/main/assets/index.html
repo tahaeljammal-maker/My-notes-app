@@ -19,7 +19,6 @@
       height: 100vh;
       height: 100dvh;
     }
-    /* Header */
     .header {
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
@@ -96,13 +95,51 @@
     }
     .new-btn:active { background: #d97706; }
 
-    /* Workspace */
+    /* Mode Switcher Bar */
+    .mode-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .mode-tab {
+      flex: 1;
+      border: none;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mode-tab.active {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .tab-badge {
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Notes Workspace */
     .workspace {
       flex: 1;
       display: flex;
       overflow: hidden;
       position: relative;
     }
+    .workspace.hidden-view { display: none; }
     .backdrop {
       display: none;
       position: fixed;
@@ -111,8 +148,6 @@
       z-index: 25;
     }
     .backdrop.show { display: block; }
-
-    /* Sidebar */
     .sidebar {
       position: fixed;
       top: 0;
@@ -129,7 +164,6 @@
       transition: transform 0.2s ease;
     }
     .sidebar.open { transform: translateX(0); }
-
     .search-box {
       padding: 12px;
       border-bottom: 1px solid #f1f5f9;
@@ -262,8 +296,6 @@
       border-radius: 999px;
       display: inline-block;
     }
-
-    /* Main Editor */
     .main {
       flex: 1;
       display: flex;
@@ -378,19 +410,235 @@
       font-size: 11px;
       color: #94a3b8;
     }
-
-    /* Color themes */
     .c-slate-border { border-right-color: #cbd5e1; }
     .c-amber-border { border-right-color: #fbbf24; }
     .c-emerald-border { border-right-color: #34d399; }
     .c-sky-border { border-right-color: #38bdf8; }
     .c-rose-border { border-right-color: #fb7185; }
-
     .c-slate-bg { background: #ffffff; }
     .c-amber-bg { background: #fffdf5; }
     .c-emerald-bg { background: #f6fef9; }
     .c-sky-bg { background: #f5faff; }
     .c-rose-bg { background: #fff6f7; }
+
+    /* Daily Tasks Slots View */
+    .tasks-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .tasks-view.show { display: flex; }
+    .tasks-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      overflow: hidden;
+      gap: 10px;
+    }
+    .tasks-header-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .progress-track {
+      height: 7px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #10b981;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .tasks-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slot-count-info {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .toolbar-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .small-btn {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .small-btn.primary {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .small-btn.danger {
+      background: #fff1f2;
+      color: #e11d48;
+    }
+    .slots-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 16px;
+    }
+    .slot-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slot-card.done {
+      background: #f8fafc;
+      opacity: 0.72;
+    }
+    .slot-card.has-alarm {
+      border-color: #fcd34d;
+      background: #fffdf7;
+    }
+    .slot-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slot-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .slot-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .slot-card.done .slot-check {
+      background: #10b981;
+      border-color: #10b981;
+    }
+    .slot-input {
+      flex: 1;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      outline: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0f172a;
+      background: transparent;
+      padding: 4px 2px;
+      min-width: 0;
+    }
+    .slot-input:focus {
+      border-bottom-color: #f59e0b;
+    }
+    .slot-card.done .slot-input {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .slot-clear-btn {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 14px;
+      padding: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .slot-clear-btn:active { color: #e11d48; }
+    .slot-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-right: 28px;
+    }
+    .time-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .time-label {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .slot-time {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      outline: none;
+    }
+    .slot-time:focus {
+      border-color: #f59e0b;
+      background: #ffffff;
+    }
+    .alarm-toggle {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #64748b;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .alarm-toggle.on {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
 
     /* Modal & Toast */
     .modal-overlay {
@@ -449,7 +697,6 @@
       z-index: 60;
     }
     .toast.show { display: block; }
-
     @media (min-width: 768px) {
       #toggleSidebarBtn, .close-sidebar-btn { display: none; }
       .sidebar {
@@ -484,7 +731,6 @@
         </div>
         <h1 class="app-title">مفكرتي</h1>
       </div>
-
       <div class="header-left">
         <span id="saveStatus" class="save-badge">تم الحفظ</span>
         <button id="newNoteHeaderBtn" type="button" class="new-btn">
@@ -494,9 +740,18 @@
       </div>
     </header>
 
-    <div class="workspace">
-      <div id="sidebarBackdrop" class="backdrop"></div>
+    <!-- Mode Tabs: Notes vs Daily Tasks -->
+    <nav class="mode-bar">
+      <button id="tabNotesBtn" type="button" class="mode-tab active">الملاحظات</button>
+      <button id="tabTasksBtn" type="button" class="mode-tab">
+        <span>المهام اليومية</span>
+        <span id="pendingTasksBadge" class="tab-badge">0</span>
+      </button>
+    </nav>
 
+    <!-- Notes Workspace -->
+    <div id="notesWorkspace" class="workspace">
+      <div id="sidebarBackdrop" class="backdrop"></div>
       <aside id="sidebar" class="sidebar">
         <div class="search-box">
           <div class="search-wrap">
@@ -513,7 +768,6 @@
         </div>
         <div id="notesList" class="notes-list"></div>
       </aside>
-
       <main class="main">
         <div id="editorContainer" class="editor-card c-slate-bg">
           <div class="toolbar">
@@ -525,7 +779,6 @@
               <button type="button" data-color="sky" class="color-btn" style="background:#7dd3fc"></button>
               <button type="button" data-color="rose" class="color-btn" style="background:#fda4af"></button>
             </div>
-
             <div class="actions-group">
               <button id="pinNoteBtn" type="button" class="action-btn">
                 <span>★</span>
@@ -535,18 +788,15 @@
               <button id="deleteNoteBtn" type="button" class="action-btn danger">حذف</button>
             </div>
           </div>
-
           <div id="noteEditorFields" class="editor-fields">
             <input id="noteTitleInput" type="text" class="title-input" placeholder="عنوان الملاحظة..." />
             <textarea id="noteBodyInput" class="body-input" placeholder="ابدأ الكتابة هنا... يتم الحفظ تلقائياً."></textarea>
           </div>
-
           <div id="emptyEditorState" class="empty-state">
             <h2 style="font-size:17px;margin-bottom:6px;">لا توجد ملاحظة محددة</h2>
             <p style="font-size:13px;color:#64748b;margin-bottom:16px;">اختر ملاحظة من القائمة أو أنشئ ملاحظة جديدة.</p>
             <button id="emptyNewNoteBtn" type="button" class="new-btn">+ ملاحظة جديدة</button>
           </div>
-
           <div id="editorFooter" class="editor-footer">
             <span id="wordCharCount">0 كلمة · 0 حرف</span>
             <span id="lastUpdatedLabel">الآن</span>
@@ -554,8 +804,33 @@
         </div>
       </main>
     </div>
+
+    <!-- Daily Tasks Slots View -->
+    <section id="tasksView" class="tasks-view">
+      <div class="tasks-container">
+        <div class="tasks-header-card">
+          <div class="progress-head">
+            <span id="tasksProgressText">المهام المنجزة: 0 من 0</span>
+            <span id="tasksPercentText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="tasksProgressBar" class="progress-fill"></div>
+          </div>
+          <div class="tasks-toolbar">
+            <span id="slotCountInfo" class="slot-count-info">15 خانة يومية</span>
+            <div class="toolbar-btns">
+              <button id="addSlotBtn" type="button" class="small-btn primary">+ إضافة خانة</button>
+              <button id="resetDoneBtn" type="button" class="small-btn danger">إلغاء تحديد الكل</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="slotsList" class="slots-list"></div>
+      </div>
+    </section>
   </div>
 
+  <!-- Delete Note Modal -->
   <div id="deleteModal" class="modal-overlay">
     <div class="modal-box">
       <h3 class="modal-title">حذف الملاحظة؟</h3>
@@ -567,11 +842,25 @@
     </div>
   </div>
 
+  <!-- In-App Alarm Modal -->
+  <div id="alarmModal" class="modal-overlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:32px;margin-bottom:8px;">⏰</div>
+      <h3 class="modal-title">حان وقت المهمة!</h3>
+      <p id="alarmModalTaskName" class="modal-desc" style="font-size:15px;font-weight:700;color:#0f172a;"></p>
+      <button id="dismissAlarmBtn" type="button" class="new-btn" style="width:100%;justify-content:center;">إيقاف المنبه</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
     (function () {
       var STORAGE_KEY = 'arabic_notes_app_v1';
+      var SLOTS_STORAGE_KEY = 'arabic_daily_slots_v1';
+      var DEFAULT_SLOTS = 15;
+      var MAX_SLOTS = 20;
+
       var DOT_COLORS = {
         slate: '#94a3b8',
         amber: '#fbbf24',
@@ -579,13 +868,21 @@
         sky: '#38bdf8',
         rose: '#fb7185'
       };
-
       var notes = [];
+      var slots = [];
       var activeNoteId = null;
       var pendingDeleteId = null;
       var searchQuery = '';
       var saveTimeout = null;
       var toastTimeout = null;
+      var alarmInterval = null;
+      var lastTriggeredMinute = '';
+
+      var tabNotesBtn = document.getElementById('tabNotesBtn');
+      var tabTasksBtn = document.getElementById('tabTasksBtn');
+      var notesWorkspace = document.getElementById('notesWorkspace');
+      var tasksView = document.getElementById('tasksView');
+      var pendingTasksBadge = document.getElementById('pendingTasksBadge');
 
       var sidebar = document.getElementById('sidebar');
       var sidebarBackdrop = document.getElementById('sidebarBackdrop');
@@ -598,7 +895,6 @@
       var notesCountLabel = document.getElementById('notesCountLabel');
       var notesList = document.getElementById('notesList');
       var saveStatus = document.getElementById('saveStatus');
-
       var editorContainer = document.getElementById('editorContainer');
       var noteEditorFields = document.getElementById('noteEditorFields');
       var emptyEditorState = document.getElementById('emptyEditorState');
@@ -607,28 +903,66 @@
       var noteBodyInput = document.getElementById('noteBodyInput');
       var wordCharCount = document.getElementById('wordCharCount');
       var lastUpdatedLabel = document.getElementById('lastUpdatedLabel');
-
       var pinNoteBtn = document.getElementById('pinNoteBtn');
       var pinBtnText = document.getElementById('pinBtnText');
       var copyNoteBtn = document.getElementById('copyNoteBtn');
       var deleteNoteBtn = document.getElementById('deleteNoteBtn');
       var colorButtons = document.querySelectorAll('.color-btn');
-
       var deleteModal = document.getElementById('deleteModal');
       var cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
       var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
       var toast = document.getElementById('toast');
 
-      function generateId() {
-        return 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-      }
+      var slotsList = document.getElementById('slotsList');
+      var tasksProgressText = document.getElementById('tasksProgressText');
+      var tasksPercentText = document.getElementById('tasksPercentText');
+      var tasksProgressBar = document.getElementById('tasksProgressBar');
+      var slotCountInfo = document.getElementById('slotCountInfo');
+      var addSlotBtn = document.getElementById('addSlotBtn');
+      var resetDoneBtn = document.getElementById('resetDoneBtn');
 
+      var alarmModal = document.getElementById('alarmModal');
+      var alarmModalTaskName = document.getElementById('alarmModalTaskName');
+      var dismissAlarmBtn = document.getElementById('dismissAlarmBtn');
+
+      function generateId(prefix) {
+        return (prefix || 'id_') + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      }
       function escapeHtml(str) {
         var div = document.createElement('div');
         div.textContent = str;
         return div.innerHTML;
       }
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
 
+      // Mode Switching
+      function switchMode(mode) {
+        if (mode === 'tasks') {
+          tabTasksBtn.classList.add('active');
+          tabNotesBtn.classList.remove('active');
+          notesWorkspace.classList.add('hidden-view');
+          tasksView.classList.add('show');
+          toggleSidebarBtn.style.visibility = 'hidden';
+          newNoteHeaderBtn.style.display = 'none';
+          closeSidebar();
+        } else {
+          tabNotesBtn.classList.add('active');
+          tabTasksBtn.classList.remove('active');
+          notesWorkspace.classList.remove('hidden-view');
+          tasksView.classList.remove('show');
+          toggleSidebarBtn.style.visibility = 'visible';
+          newNoteHeaderBtn.style.display = 'inline-flex';
+        }
+      }
+      tabNotesBtn.addEventListener('click', function () { switchMode('notes'); });
+      tabTasksBtn.addEventListener('click', function () { switchMode('tasks'); });
+
+      // Notes Logic
       function loadNotes() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
@@ -636,13 +970,10 @@
             var parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) notes = parsed;
           }
-        } catch (e) {
-          notes = [];
-        }
-
+        } catch (e) { notes = []; }
         if (notes.length === 0) {
           notes = [{
-            id: generateId(),
+            id: generateId('note_'),
             title: 'أهلاً بك في مفكرتك!',
             body: 'اكتب ملاحظاتك هنا وسيتم حفظها تلقائياً على جهازك بدون الحاجة للإنترنت.',
             color: 'amber',
@@ -654,24 +985,19 @@
         var sorted = getSortedFilteredNotes();
         activeNoteId = sorted.length > 0 ? sorted[0].id : null;
       }
-
       function persistNotes() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
           saveStatus.textContent = 'تم الحفظ';
           saveStatus.className = 'save-badge';
-        } catch (e) {
-          saveStatus.textContent = 'تعذّر الحفظ';
-        }
+        } catch (e) { saveStatus.textContent = 'تعذّر الحفظ'; }
       }
-
       function scheduleSave() {
         saveStatus.textContent = 'جارٍ الحفظ...';
         saveStatus.className = 'save-badge saving';
         if (saveTimeout) clearTimeout(saveTimeout);
         saveTimeout = setTimeout(persistNotes, 250);
       }
-
       function getSortedFilteredNotes() {
         var q = searchQuery.trim().toLowerCase();
         return notes
@@ -685,44 +1011,29 @@
             return (b.updatedAt || 0) - (a.updatedAt || 0);
           });
       }
-
       function formatDate(ts) {
         if (!ts) return '';
         try {
           return new Intl.DateTimeFormat('ar-EG', {
             month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
           }).format(new Date(ts));
-        } catch (e) {
-          return new Date(ts).toLocaleString();
-        }
+        } catch (e) { return new Date(ts).toLocaleString(); }
       }
-
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(function () { toast.classList.remove('show'); }, 2200);
-      }
-
       function openSidebar() {
         sidebar.classList.add('open');
         sidebarBackdrop.classList.add('show');
       }
-
       function closeSidebar() {
         sidebar.classList.remove('open');
         sidebarBackdrop.classList.remove('show');
       }
-
       function renderNotesList() {
         var list = getSortedFilteredNotes();
         notesCountLabel.textContent = list.length + (list.length === 1 ? ' ملاحظة' : ' ملاحظات');
-
         if (list.length === 0) {
           notesList.innerHTML = '<div style="text-align:center;padding:32px;font-size:13px;color:#94a3b8;">لا توجد ملاحظات.</div>';
           return;
         }
-
         notesList.innerHTML = list.map(function (note) {
           var isActive = note.id === activeNoteId;
           var color = note.color || 'slate';
@@ -744,7 +1055,6 @@
           '</div>';
         }).join('');
       }
-
       function updateWordCountAndTime(note) {
         var text = (note.body || '').trim();
         var words = text ? text.split(/\s+/).length : 0;
@@ -752,7 +1062,6 @@
         wordCharCount.textContent = words + ' كلمة · ' + chars + ' حرف';
         lastUpdatedLabel.textContent = 'آخر تعديل: ' + formatDate(note.updatedAt);
       }
-
       function renderEditor() {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
         if (!note) {
@@ -764,18 +1073,14 @@
         noteEditorFields.style.display = 'flex';
         editorFooter.style.display = 'flex';
         emptyEditorState.classList.remove('show');
-
         noteTitleInput.value = note.title || '';
         noteBodyInput.value = note.body || '';
-
         var color = note.color || 'slate';
         editorContainer.className = 'editor-card c-' + color + '-bg';
-
         colorButtons.forEach(function (btn) {
           if (btn.dataset.color === color) btn.classList.add('selected');
           else btn.classList.remove('selected');
         });
-
         if (note.pinned) {
           pinNoteBtn.classList.add('pinned');
           pinBtnText.textContent = 'مثبتة';
@@ -783,13 +1088,11 @@
           pinNoteBtn.classList.remove('pinned');
           pinBtnText.textContent = 'تثبيت';
         }
-
         updateWordCountAndTime(note);
       }
-
       function createNewNote() {
         var newNote = {
-          id: generateId(),
+          id: generateId('note_'),
           title: '',
           body: '',
           color: 'slate',
@@ -807,7 +1110,6 @@
         closeSidebar();
         noteTitleInput.focus();
       }
-
       function handleEditorInput() {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
         if (!note) return;
@@ -819,6 +1121,221 @@
         scheduleSave();
       }
 
+      // Daily Slots & Native Alarm Bridge
+      function loadSlots() {
+        try {
+          var raw = localStorage.getItem(SLOTS_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) slots = parsed;
+          }
+        } catch (e) { slots = []; }
+
+        if (slots.length === 0) {
+          for (var i = 0; i < DEFAULT_SLOTS; i++) {
+            slots.push({ text: '', time: '', alarmOn: false, done: false });
+          }
+          persistSlots();
+        }
+      }
+      function persistSlots() {
+        try {
+          localStorage.setItem(SLOTS_STORAGE_KEY, JSON.stringify(slots));
+          saveStatus.textContent = 'تم الحفظ';
+          saveStatus.className = 'save-badge';
+        } catch (e) { saveStatus.textContent = 'تعذّر الحفظ'; }
+      }
+      function syncNativeAlarm(index) {
+        var s = slots[index];
+        if (!s) return;
+        if (window.AndroidAlarm) {
+          try {
+            if (s.alarmOn && s.time && s.text.trim()) {
+              var parts = s.time.split(':');
+              var h = parseInt(parts[0], 10);
+              var m = parseInt(parts[1], 10);
+              if (!isNaN(h) && !isNaN(m)) {
+                window.AndroidAlarm.scheduleAlarm(index, s.text.trim(), h, m);
+              }
+            } else {
+              window.AndroidAlarm.cancelAlarm(index);
+            }
+          } catch (e) {}
+        }
+      }
+      function updateTaskStats() {
+        var filled = slots.filter(function (s) { return (s.text || '').trim() !== ''; });
+        var total = filled.length;
+        var doneCount = filled.filter(function (s) { return s.done; }).length;
+        var pendingCount = total - doneCount;
+        var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        pendingTasksBadge.textContent = pendingCount;
+        tasksProgressText.textContent = 'المهام المنجزة: ' + doneCount + ' من ' + total;
+        tasksPercentText.textContent = pct + '%';
+        tasksProgressBar.style.width = pct + '%';
+        slotCountInfo.textContent = slots.length + ' خانة يومية';
+      }
+      function renderSlots() {
+        updateTaskStats();
+        slotsList.innerHTML = slots.map(function (s, idx) {
+          var hasText = (s.text || '').trim() !== '';
+          return '<div class="slot-card ' + (s.done ? 'done ' : '') + (s.alarmOn ? 'has-alarm' : '') + '" data-slot="' + idx + '">' +
+            '<div class="slot-top">' +
+              '<span class="slot-num">' + (idx + 1) + '</span>' +
+              '<button type="button" class="slot-check" data-slot-check="' + idx + '" aria-label="إنجاز">' + (s.done ? '✓' : '') + '</button>' +
+              '<input type="text" class="slot-input" data-slot-text="' + idx + '" value="' + escapeHtml(s.text || '') + '" placeholder="اكتب مهمة (مثلاً: رياضة)..." />' +
+              (hasText ? '<button type="button" class="slot-clear-btn" data-slot-clear="' + idx + '" aria-label="مسح">✕</button>' : '') +
+            '</div>' +
+            '<div class="slot-controls" style="display:' + (hasText || s.time ? 'flex' : 'none') + ';">' +
+              '<div class="time-wrap">' +
+                '<span class="time-label">الوقت:</span>' +
+                '<input type="time" class="slot-time" data-slot-time="' + idx + '" value="' + escapeHtml(s.time || '') + '" />' +
+              '</div>' +
+              '<button type="button" class="alarm-toggle ' + (s.alarmOn ? 'on' : '') + '" data-slot-alarm="' + idx + '">' +
+                (s.alarmOn ? '🔔 المنبه مفعّل' : '🔕 تفعيل المنبه') +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // In-app fallback chime if app is open at alarm time
+      function playChime() {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          [0, 0.25, 0.5].forEach(function (offset) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.25, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.2);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + offset);
+            osc.stop(ctx.currentTime + offset + 0.2);
+          });
+        } catch (e) {}
+      }
+      function checkInAppAlarms() {
+        var now = new Date();
+        var hh = ('0' + now.getHours()).slice(-2);
+        var mm = ('0' + now.getMinutes()).slice(-2);
+        var currentHM = hh + ':' + mm;
+        if (currentHM === lastTriggeredMinute) return;
+
+        var matching = slots.filter(function (s) {
+          return s.alarmOn && !s.done && s.time === currentHM && (s.text || '').trim() !== '';
+        });
+        if (matching.length > 0) {
+          lastTriggeredMinute = currentHM;
+          alarmModalTaskName.textContent = matching.map(function (m) { return m.text; }).join(' • ');
+          alarmModal.classList.add('show');
+          playChime();
+        }
+      }
+
+      // Events for Slots
+      slotsList.addEventListener('input', function (e) {
+        var textIdx = e.target.getAttribute('data-slot-text');
+        if (textIdx !== null) {
+          var i = parseInt(textIdx, 10);
+          var hadControls = (slots[i].text || '').trim() !== '' || slots[i].time !== '';
+          slots[i].text = e.target.value;
+          var hasNow = slots[i].text.trim() !== '' || slots[i].time !== '';
+          persistSlots();
+          updateTaskStats();
+          if (hadControls !== hasNow) {
+            var card = slotsList.querySelector('[data-slot="' + i + '"]');
+            if (card) {
+              var ctrl = card.querySelector('.slot-controls');
+              if (ctrl) ctrl.style.display = hasNow ? 'flex' : 'none';
+            }
+          }
+          if (slots[i].alarmOn) syncNativeAlarm(i);
+          return;
+        }
+        var timeIdx = e.target.getAttribute('data-slot-time');
+        if (timeIdx !== null) {
+          var ti = parseInt(timeIdx, 10);
+          slots[ti].time = e.target.value;
+          if (slots[ti].time && !slots[ti].alarmOn && (slots[ti].text || '').trim() !== '') {
+            slots[ti].alarmOn = true;
+            renderSlots();
+            showToast('تم ضبط المنبه على ' + slots[ti].time);
+          } else {
+            persistSlots();
+          }
+          syncNativeAlarm(ti);
+        }
+      });
+
+      slotsList.addEventListener('click', function (e) {
+        var checkBtn = e.target.closest('[data-slot-check]');
+        if (checkBtn) {
+          var ci = parseInt(checkBtn.getAttribute('data-slot-check'), 10);
+          if (!(slots[ci].text || '').trim()) {
+            showToast('اكتب مهمة في هذه الخانة أولاً');
+            return;
+          }
+          slots[ci].done = !slots[ci].done;
+          persistSlots();
+          renderSlots();
+          return;
+        }
+        var alarmBtn = e.target.closest('[data-slot-alarm]');
+        if (alarmBtn) {
+          var ai = parseInt(alarmBtn.getAttribute('data-slot-alarm'), 10);
+          if (!(slots[ai].text || '').trim()) {
+            showToast('اكتب اسم المهمة أولاً');
+            return;
+          }
+          if (!slots[ai].time) {
+            showToast('اختر الوقت أولاً');
+            return;
+          }
+          slots[ai].alarmOn = !slots[ai].alarmOn;
+          persistSlots();
+          syncNativeAlarm(ai);
+          renderSlots();
+          showToast(slots[ai].alarmOn ? ('تم تفعيل المنبه للساعة ' + slots[ai].time) : 'تم إيقاف المنبه');
+          return;
+        }
+        var clearBtn = e.target.closest('[data-slot-clear]');
+        if (clearBtn) {
+          var li = parseInt(clearBtn.getAttribute('data-slot-clear'), 10);
+          slots[li] = { text: '', time: '', alarmOn: false, done: false };
+          syncNativeAlarm(li);
+          persistSlots();
+          renderSlots();
+        }
+      });
+
+      addSlotBtn.addEventListener('click', function () {
+        if (slots.length >= MAX_SLOTS) {
+          showToast('وصلت للحد الأقصى (' + MAX_SLOTS + ' خانة)');
+          return;
+        }
+        slots.push({ text: '', time: '', alarmOn: false, done: false });
+        persistSlots();
+        renderSlots();
+      });
+
+      resetDoneBtn.addEventListener('click', function () {
+        slots.forEach(function (s) { s.done = false; });
+        persistSlots();
+        renderSlots();
+        showToast('تم تجهيز القائمة ليوم جديد');
+      });
+
+      dismissAlarmBtn.addEventListener('click', function () {
+        alarmModal.classList.remove('show');
+      });
+
+      // Notes Event Listeners
       toggleSidebarBtn.addEventListener('click', openSidebar);
       closeSidebarMobileBtn.addEventListener('click', closeSidebar);
       sidebarBackdrop.addEventListener('click', closeSidebar);
@@ -826,21 +1343,18 @@
       emptyNewNoteBtn.addEventListener('click', createNewNote);
       noteTitleInput.addEventListener('input', handleEditorInput);
       noteBodyInput.addEventListener('input', handleEditorInput);
-
       searchInput.addEventListener('input', function (e) {
         searchQuery = e.target.value;
         if (searchQuery.length > 0) clearSearchBtn.classList.add('show');
         else clearSearchBtn.classList.remove('show');
         renderNotesList();
       });
-
       clearSearchBtn.addEventListener('click', function () {
         searchQuery = '';
         searchInput.value = '';
         clearSearchBtn.classList.remove('show');
         renderNotesList();
       });
-
       notesList.addEventListener('click', function (e) {
         var delBtn = e.target.closest('.list-delete-btn');
         if (delBtn) {
@@ -856,7 +1370,6 @@
         renderEditor();
         closeSidebar();
       });
-
       colorButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var note = notes.find(function (n) { return n.id === activeNoteId; });
@@ -868,7 +1381,6 @@
           renderEditor();
         });
       });
-
       pinNoteBtn.addEventListener('click', function () {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
         if (!note) return;
@@ -878,7 +1390,6 @@
         renderEditor();
         showToast(note.pinned ? 'تم تثبيت الملاحظة' : 'تم إلغاء التثبيت');
       });
-
       copyNoteBtn.addEventListener('click', function () {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
         if (!note) return;
@@ -893,30 +1404,24 @@
         try {
           document.execCommand('copy');
           showToast('تم نسخ الملاحظة');
-        } catch (e) {
-          showToast('تعذّر النسخ');
-        }
+        } catch (e) { showToast('تعذّر النسخ'); }
         document.body.removeChild(temp);
       });
-
       deleteNoteBtn.addEventListener('click', function () {
         if (!activeNoteId) return;
         pendingDeleteId = activeNoteId;
         deleteModal.classList.add('show');
       });
-
       cancelDeleteBtn.addEventListener('click', function () {
         pendingDeleteId = null;
         deleteModal.classList.remove('show');
       });
-
       deleteModal.addEventListener('click', function (e) {
         if (e.target === deleteModal) {
           pendingDeleteId = null;
           deleteModal.classList.remove('show');
         }
       });
-
       confirmDeleteBtn.addEventListener('click', function () {
         var targetId = pendingDeleteId || activeNoteId;
         if (!targetId) return;
@@ -934,8 +1439,11 @@
       });
 
       loadNotes();
+      loadSlots();
       renderNotesList();
       renderEditor();
+      renderSlots();
+      alarmInterval = setInterval(checkInAppAlarms, 10000);
     })();
   </script>
 </body>
