@@ -8,11 +8,13 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.util.Base64
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -24,6 +26,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import java.io.File
 import java.util.Calendar
 import java.util.Locale
 
@@ -33,12 +36,24 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
     private var tts: TextToSpeech? = null
     private var ttsReady = false
+    private var mediaRecorder: MediaRecorder? = null
+    private var audioFile: File? = null
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        val uri = if (result.resultCode == Activity.RESULT_OK) result.data?.data else null
-        fileChooserCallback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
+        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
+            val clip = result.data?.clipData
+            if (clip != null && clip.itemCount > 0) {
+                val uris = Array(clip.itemCount) { i -> clip.getItemAt(i).uri }
+                fileChooserCallback?.onReceiveValue(uris)
+            } else {
+                val uri = result.data?.data
+                fileChooserCallback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
+            }
+        } else {
+            fileChooserCallback?.onReceiveValue(null)
+        }
         fileChooserCallback = null
     }
 
@@ -94,7 +109,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     inner class TTSBridge {
         @JavascriptInterface
-        fun speak(text: String, langCode: String) {
+        fun speak(text: String, langCode: String, voiceGender: String) {
             runOnUiThread {
                 if (!ttsReady || tts == null) {
                     webView.evaluateJavascript("window.onAndroidTTSEnd && window.onAndroidTTSEnd()", null)
@@ -102,6 +117,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 }
                 val locale = if (langCode == "ar") Locale("ar") else Locale.US
                 tts?.language = locale
+                tts?.setPitch(if (voiceGender == "female") 1.18f else 0.82f)
                 tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "note_read_1")
             }
         }
@@ -110,6 +126,71 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         fun stop() {
             runOnUiThread {
                 tts?.stop()
+            }
+        }
+    }
+
+    inner class AudioRecorderBridge {
+        @JavascriptInterface
+        fun startRecording(): Boolean {
+            if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(this@MainActivity, arrayOf(Manifest.permission.RECORD_AUDIO), 102)
+                return false
+            }
+            return try {
+                val outFile = File(cacheDir, "voice_${System.currentTimeMillis()}.m4a")
+                audioFile = outFile
+                val mr = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    MediaRecorder(this@MainActivity)
+                } else {
+                    @Suppress("DEPRECATION")
+                    MediaRecorder()
+                }
+                mr.apply {
+                    setAudioSource(MediaRecorder.AudioSource.MIC)
+                    setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                    setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                    setAudioSamplingRate(16000)
+                    setAudioEncodingBitRate(32000)
+                    setOutputFile(outFile.absolutePath)
+                    prepare()
+                    start()
+                }
+                mediaRecorder = mr
+                true
+            } catch (e: Exception) {
+                runOnUiThread {
+                    webView.evaluateJavascript("window.onAndroidAudioError && window.onAndroidAudioError()", null)
+                }
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun stopRecording() {
+            try {
+                mediaRecorder?.apply {
+                    stop()
+                    release()
+                }
+                mediaRecorder = null
+                val f = audioFile
+                if (f != null && f.exists()) {
+                    val bytes = f.readBytes()
+                    f.delete()
+                    val b64 = Base64.encodeToString(bytes, Base64.NO_WRAP)
+                    val dataUrl = "data:audio/mp4;base64,$b64"
+                    runOnUiThread {
+                        webView.evaluateJavascript("window.onAndroidAudioRecorded && window.onAndroidAudioRecorded('$dataUrl')", null)
+                    }
+                }
+            } catch (e: Exception) {
+                mediaRecorder = null
+                runOnUiThread {
+                    webView.evaluateJavascript("window.onAndroidAudioError && window.onAndroidAudioError()", null)
+                }
             }
         }
     }
@@ -160,6 +241,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         webView.addJavascriptInterface(AlarmBridge(this), "AndroidAlarm")
         webView.addJavascriptInterface(TTSBridge(), "AndroidTTS")
+        webView.addJavascriptInterface(AudioRecorderBridge(), "AndroidRecorder")
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
@@ -173,6 +255,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
                         addCategory(Intent.CATEGORY_OPENABLE)
                         type = "image/*"
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
                     }
                     fileChooserLauncher.launch(Intent.createChooser(intent, "اختر صورة"))
                     true
@@ -195,6 +278,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     override fun onDestroy() {
         tts?.stop()
         tts?.shutdown()
+        mediaRecorder?.release()
         super.onDestroy()
     }
 }
