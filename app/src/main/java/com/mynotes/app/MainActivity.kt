@@ -11,6 +11,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -23,11 +25,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import java.util.Calendar
+import java.util.Locale
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var webView: WebView
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -87,9 +92,53 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    inner class TTSBridge {
+        @JavascriptInterface
+        fun speak(text: String, langCode: String) {
+            runOnUiThread {
+                if (!ttsReady || tts == null) {
+                    webView.evaluateJavascript("window.onAndroidTTSEnd && window.onAndroidTTSEnd()", null)
+                    return@runOnUiThread
+                }
+                val locale = if (langCode == "ar") Locale("ar") else Locale.US
+                tts?.language = locale
+                tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "note_read_1")
+            }
+        }
+
+        @JavascriptInterface
+        fun stop() {
+            runOnUiThread {
+                tts?.stop()
+            }
+        }
+    }
+
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) {
+            ttsReady = true
+            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) {}
+                override fun onDone(utteranceId: String?) {
+                    runOnUiThread {
+                        webView.evaluateJavascript("window.onAndroidTTSEnd && window.onAndroidTTSEnd()", null)
+                    }
+                }
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) {
+                    runOnUiThread {
+                        webView.evaluateJavascript("window.onAndroidTTSEnd && window.onAndroidTTSEnd()", null)
+                    }
+                }
+            })
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        tts = TextToSpeech(this, this)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -110,6 +159,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.addJavascriptInterface(AlarmBridge(this), "AndroidAlarm")
+        webView.addJavascriptInterface(TTSBridge(), "AndroidTTS")
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
@@ -141,5 +191,10 @@ class MainActivity : AppCompatActivity() {
             }
         })
     }
-}
 
+    override fun onDestroy() {
+        tts?.stop()
+        tts?.shutdown()
+        super.onDestroy()
+    }
+}
