@@ -814,9 +814,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 13px;
       font-weight: 600;
       color: #334155;
+    }
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    html.dark .streak-badge {
+      background: #431407;
+      border-color: #c2410c;
+      color: #fb923c;
     }
     .progress-track {
       height: 7px;
@@ -1729,7 +1748,10 @@
         <div class="tasks-header-card">
           <div class="progress-head">
             <span id="tasksProgressText">المهام المنجزة: 0 من 0</span>
-            <span id="tasksPercentText">0%</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="tasksStreakBadge" class="streak-badge">🔥 0</span>
+              <span id="tasksPercentText">0%</span>
+            </div>
           </div>
           <div class="progress-track">
             <div id="tasksProgressBar" class="progress-fill"></div>
@@ -1986,6 +2008,7 @@
       var PROFILE_STORAGE_KEY = 'arabic_notes_profile_v1';
       var EXPENSES_STORAGE_KEY = 'arabic_expenses_v1';
       var DEBTS_STORAGE_KEY = 'arabic_debts_v1';
+      var STREAK_STORAGE_KEY = 'arabic_tasks_streak_v1';
       var DEFAULT_SLOTS = 10;
       var MAX_SLOTS = 20;
 
@@ -2128,6 +2151,9 @@
           noteUnpinned: 'تم إلغاء التثبيت',
           maxSlots: 'وصلت للحد الأقصى (20 خانة)',
           dayReset: 'تم تجهيز القائمة ليوم جديد',
+          streakDay: ' يوم',
+          streakDays: ' أيام',
+          streakToastPrefix: '🔥 ستريك الإنجاز اليومي: ',
           writeTaskFirst: 'اكتب مهمة في هذه الخانة أولاً',
           chooseTimeFirst: 'اختر الوقت أولاً',
           alarmSet: 'تم ضبط المنبه على ',
@@ -2277,6 +2303,9 @@
           noteUnpinned: 'Note unpinned',
           maxSlots: 'Maximum 20 slots reached',
           dayReset: 'List reset for a new day',
+          streakDay: ' day',
+          streakDays: ' days',
+          streakToastPrefix: '🔥 Daily Streak: ',
           writeTaskFirst: 'Write a task first',
           chooseTimeFirst: 'Choose a time first',
           alarmSet: 'Alarm set for ',
@@ -2424,6 +2453,7 @@
 
       var slotsList = document.getElementById('slotsList');
       var tasksProgressText = document.getElementById('tasksProgressText');
+      var tasksStreakBadge = document.getElementById('tasksStreakBadge');
       var tasksPercentText = document.getElementById('tasksPercentText');
       var tasksProgressBar = document.getElementById('tasksProgressBar');
       var slotCountInfo = document.getElementById('slotCountInfo');
@@ -2537,6 +2567,7 @@
         calcCardTitle.textContent = t('calcCardTitle');
         updateExpensesUI();
         renderDebts();
+        renderStreakBadge();
         searchInput.placeholder = t('searchPlaceholder');
         closeSidebarMobileBtn.textContent = t('close');
         colorsLabel.textContent = t('colorLabel');
@@ -3024,6 +3055,41 @@
           } catch (e) {}
         }
       }
+      var taskStreak = { count: 0, lastDate: '' };
+      function getLocalDateStr(offsetDays) {
+        var d = new Date();
+        if (offsetDays) d.setDate(d.getDate() + offsetDays);
+        var y = d.getFullYear();
+        var m = ('0' + (d.getMonth() + 1)).slice(-2);
+        var day = ('0' + d.getDate()).slice(-2);
+        return y + '-' + m + '-' + day;
+      }
+      function loadTaskStreak() {
+        try {
+          var raw = localStorage.getItem(STREAK_STORAGE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              taskStreak.count = parseInt(p.count, 10) || 0;
+              taskStreak.lastDate = typeof p.lastDate === 'string' ? p.lastDate : '';
+            }
+          }
+        } catch (e) {}
+        var today = getLocalDateStr(0);
+        var yesterday = getLocalDateStr(-1);
+        if (taskStreak.lastDate && taskStreak.lastDate !== today && taskStreak.lastDate !== yesterday) {
+          taskStreak.count = 0;
+          persistTaskStreak();
+        }
+      }
+      function persistTaskStreak() {
+        try { localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(taskStreak)); } catch (e) {}
+      }
+      function renderStreakBadge() {
+        var c = taskStreak.count || 0;
+        var unit = (c === 1) ? t('streakDay') : t('streakDays');
+        tasksStreakBadge.textContent = '🔥 ' + c + unit;
+      }
       function updateTaskStats() {
         var visibleSlots = slots;
         var filled = visibleSlots.filter(function (s) { return (s.text || '').trim() !== ''; });
@@ -3032,6 +3098,18 @@
         var pendingCount = total - doneCount;
         var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
 
+        if (total > 0 && doneCount === total) {
+          var today = getLocalDateStr(0);
+          var yesterday = getLocalDateStr(-1);
+          if (taskStreak.lastDate !== today) {
+            taskStreak.count = (taskStreak.lastDate === yesterday) ? (taskStreak.count + 1) : 1;
+            taskStreak.lastDate = today;
+            persistTaskStreak();
+            showToast(t('streakToastPrefix') + taskStreak.count + (taskStreak.count === 1 ? t('streakDay') : t('streakDays')));
+          }
+        }
+
+        renderStreakBadge();
         pendingTasksBadge.textContent = pendingCount;
         tasksProgressText.textContent = t('doneTasks') + doneCount + t('of') + total;
         tasksPercentText.textContent = pct + '%';
@@ -4137,6 +4215,7 @@
       loadExpenses();
       loadDebts();
       applyLanguage();
+      loadTaskStreak();
       loadNotes();
       loadSlots();
       renderProfileUI();
