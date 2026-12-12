@@ -12,6 +12,7 @@ import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Base64
@@ -26,6 +27,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import org.json.JSONObject
 import java.io.File
 import java.util.Calendar
 import java.util.Locale
@@ -55,6 +57,19 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             fileChooserCallback?.onReceiveValue(null)
         }
         fileChooserCallback = null
+    }
+
+    private val speechLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
+            val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            val spoken = matches?.firstOrNull() ?: ""
+            if (spoken.isNotEmpty()) {
+                val quoted = JSONObject.quote(spoken)
+                webView.evaluateJavascript("window.onAndroidSpeechResult && window.onAndroidSpeechResult($quoted)", null)
+            }
+        }
     }
 
     inner class AlarmBridge(private val context: Context) {
@@ -195,6 +210,24 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
     }
 
+    inner class SpeechBridge {
+        @JavascriptInterface
+        fun startDictation(langCode: String) {
+            runOnUiThread {
+                try {
+                    val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                        putExtra(RecognizerIntent.EXTRA_LANGUAGE, langCode)
+                        putExtra(RecognizerIntent.EXTRA_PROMPT, "تحدث الآن...")
+                    }
+                    speechLauncher.launch(intent)
+                } catch (e: Exception) {
+                    webView.evaluateJavascript("window.onAndroidSpeechError && window.onAndroidSpeechError()", null)
+                }
+            }
+        }
+    }
+
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
             ttsReady = true
@@ -242,6 +275,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         webView.addJavascriptInterface(AlarmBridge(this), "AndroidAlarm")
         webView.addJavascriptInterface(TTSBridge(), "AndroidTTS")
         webView.addJavascriptInterface(AudioRecorderBridge(), "AndroidRecorder")
+        webView.addJavascriptInterface(SpeechBridge(), "AndroidSpeech")
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
