@@ -260,24 +260,26 @@
       background: #fef3c7;
       color: #b45309;
     }
-    .vault-tab {
-      flex: 0 0 auto;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: #475569;
+    .sidebar-vault-btn {
+      width: 100%;
+      margin-top: 8px;
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #b45309;
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
+      display: none;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 6px;
     }
-    .vault-tab.unlocked {
+    .sidebar-vault-btn.show { display: flex; }
+    .sidebar-vault-btn.unlocked {
       background: #fef3c7;
       border-color: #f59e0b;
-      color: #b45309;
     }
     .tab-badge {
       background: #f59e0b;
@@ -939,24 +941,21 @@
     }
     html.dark .icon-btn:active { background: #334155; }
     html.dark .mode-tab,
-    html.dark .vault-tab,
     html.dark .small-btn,
     html.dark .action-btn,
     html.dark .btn-cancel,
     html.dark .lang-pills,
-    html.dark .slot-hide-btn,
     html.dark .alarm-toggle {
       background: #334155;
       border-color: #475569;
       color: #e2e8f0;
     }
     html.dark .mode-tab.active,
-    html.dark .vault-tab.unlocked,
+    html.dark .sidebar-vault-btn,
     html.dark .lang-pill.active,
     html.dark .action-btn.pinned,
     html.dark .action-btn.active-flag,
     html.dark .small-btn.primary,
-    html.dark .slot-hide-btn.on,
     html.dark .alarm-toggle.on {
       background: #451a03;
       border-color: #f59e0b;
@@ -1075,10 +1074,7 @@
         <span id="tabTasksText">المهام اليومية</span>
         <span id="pendingTasksBadge" class="tab-badge">0</span>
       </button>
-      <button id="vaultLockBtn" type="button" class="vault-tab" aria-label="القفل">
-        <span id="vaultBtnIcon">🔒</span>
-        <span id="vaultBtnText">القفل</span>
-      </button>
+
     </nav>
 
     <!-- Notes Workspace -->
@@ -1097,6 +1093,10 @@
             <span id="notesCountLabel">0 ملاحظات</span>
             <button id="closeSidebarMobileBtn" type="button" class="close-sidebar-btn">إغلاق</button>
           </div>
+          <button id="sidebarVaultBtn" type="button" class="sidebar-vault-btn">
+            <span id="vaultBtnIcon">🔒</span>
+            <span id="vaultBtnText">القفل</span>
+          </button>
         </div>
         <div id="notesList" class="notes-list"></div>
       </aside>
@@ -1116,13 +1116,7 @@
                 <span>★</span>
                 <span id="pinBtnText">تثبيت</span>
               </button>
-              <button id="lockNoteBtn" type="button" class="action-btn">
-                <span id="lockBtnIcon">🔓</span>
-                <span id="lockBtnText">قفل</span>
-              </button>
-              <button id="hideNoteBtn" type="button" class="action-btn">
-                <span id="hideBtnText">إخفاء</span>
-              </button>
+
               <button id="copyNoteBtn" type="button" class="action-btn">نسخ</button>
               <button id="deleteNoteBtn" type="button" class="action-btn danger">حذف</button>
             </div>
@@ -1226,7 +1220,7 @@
           </div>
         </div>
 
-        <p id="vaultSettingDesc" class="profile-hint" style="margin-bottom:10px;">الملاحظات المقفولة والملاحظات والمهام المخفية تظهر فقط عند فتح 🔒 القفل بكلمة المرور.</p>
+        <p id="vaultSettingDesc" class="profile-hint" style="margin-bottom:10px;">اضغط مطولاً على أي ملاحظة في القائمة لقفلها، ثم افتحها من زر 🔒 القفل داخل القائمة.</p>
 
         <label id="pinSettingLabel" for="pinSettingInput" class="profile-field-label">كلمة مرور القفل (4 أرقام)</label>
         <div class="pin-row" style="margin-bottom:10px;">
@@ -1252,6 +1246,17 @@
       <div class="modal-actions">
         <button id="cancelPinBtn" type="button" class="btn-cancel">إلغاء</button>
         <button id="confirmPinBtn" type="button" class="new-btn">فتح</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note Long-Press Action Modal -->
+  <div id="noteActionModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="noteActionTitle" class="modal-title" style="margin-bottom:12px;">خيارات الملاحظة</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="contextLockBtn" type="button" class="new-btn" style="width:100%;justify-content:center;">🔒 قفل الملاحظة</button>
+        <button id="contextCancelBtn" type="button" class="btn-cancel" style="width:100%;">إلغاء</button>
       </div>
     </div>
   </div>
@@ -1337,24 +1342,21 @@
           save: 'حفظ',
           vaultLockedBtn: 'القفل',
           vaultUnlockedBtn: 'إغلاق القفل',
-          vaultSettingDesc: 'الملاحظات المقفولة والمخفية والمهام المخفية تظهر فقط عند فتح 🔒 القفل بكلمة المرور.',
-          vaultOpened: 'تم فتح القفل — يمكنك الآن رؤية المقفول والمخفي',
-          vaultClosed: 'تم إغلاق القفل وإخفاء العناصر الخاصة',
+          vaultSettingDesc: 'اضغط مطولاً على أي ملاحظة في القائمة لقفلها، ثم افتحها من زر 🔒 القفل داخل القائمة.',
+          vaultOpened: 'تم فتح القفل — الملاحظات المقفولة ظاهرة الآن',
+          vaultClosed: 'تم إغلاق القفل',
           pinModalTitle: '🔒 فتح القفل',
-          pinModalDesc: 'أدخل كلمة المرور لعرض الملاحظات المقفولة والمخفية.',
+          pinModalDesc: 'أدخل كلمة المرور لعرض الملاحظات المقفولة.',
           pinSetupTitle: '🔒 تعيين كلمة مرور القفل',
-          pinSetupDesc: 'أدخل كلمة مرور من 4 أرقام لحماية الملاحظات والمهام المخفية.',
-          savePinBtn: 'حفظ وفتح',
+          pinSetupDesc: 'أدخل كلمة مرور من 4 أرقام لقفل الملاحظات.',
+          savePinBtn: 'حفظ',
           unlock: 'فتح',
           wrongPin: 'كلمة المرور غير صحيحة',
           pinTooShort: 'أدخل 4 أرقام على الأقل',
-          needPinFirst: 'أضف كلمة مرور للقفل أولاً',
-          noteLocked: 'تم قفل الملاحظة (تظهر في قائمة القفل 🔒)',
+          lockThisNote: '🔒 قفل الملاحظة',
+          unlockThisNote: '🔓 إلغاء قفل الملاحظة',
+          noteLocked: 'تم قفل الملاحظة — افتحها من زر 🔒 القفل في القائمة',
           noteUnlocked: 'تم إلغاء قفل الملاحظة',
-          noteHidden: 'تم إخفاء الملاحظة (تظهر عند فتح القفل 🔒)',
-          noteShown: 'تم إظهار الملاحظة',
-          taskHidden: 'تم إخفاء المهمة (تظهر عند فتح القفل 🔒)',
-          taskShown: 'تم إظهار المهمة',
           noteCopied: 'تم نسخ الملاحظة',
           noteEmpty: 'الملاحظة فارغة',
           copyError: 'تعذّر النسخ',
@@ -1443,24 +1445,21 @@
           save: 'Save',
           vaultLockedBtn: 'Lock',
           vaultUnlockedBtn: 'Close Lock',
-          vaultSettingDesc: 'Locked notes and hidden notes/tasks are only shown when you unlock 🔒 Lock with your password.',
-          vaultOpened: 'Lock opened — locked & hidden items are now visible',
-          vaultClosed: 'Lock closed — private items are hidden',
-          pinModalTitle: '🔒 Unlock Private Vault',
-          pinModalDesc: 'Enter your password to view locked and hidden items.',
+          vaultSettingDesc: 'Long-press any note in the list to lock it, then open it from the 🔒 Lock button in the menu.',
+          vaultOpened: 'Lock opened — locked notes are now visible',
+          vaultClosed: 'Lock closed',
+          pinModalTitle: '🔒 Unlock Notes',
+          pinModalDesc: 'Enter your password to view locked notes.',
           pinSetupTitle: '🔒 Set Lock Password',
-          pinSetupDesc: 'Enter a 4-digit password to protect locked and hidden items.',
-          savePinBtn: 'Save & Open',
+          pinSetupDesc: 'Enter a 4-digit password to lock notes.',
+          savePinBtn: 'Save',
           unlock: 'Unlock',
           wrongPin: 'Incorrect password',
           pinTooShort: 'Enter at least 4 digits',
-          needPinFirst: 'Set a lock password first',
-          noteLocked: 'Note locked (visible when 🔒 Lock is open)',
+          lockThisNote: '🔒 Lock Note',
+          unlockThisNote: '🔓 Unlock Note',
+          noteLocked: 'Note locked — open it from 🔒 Lock in the menu',
           noteUnlocked: 'Note unlocked',
-          noteHidden: 'Note hidden (visible when 🔒 Lock is open)',
-          noteShown: 'Note unhidden',
-          taskHidden: 'Task hidden (visible when 🔒 Lock is open)',
-          taskShown: 'Task unhidden',
           noteCopied: 'Note copied',
           noteEmpty: 'Note is empty',
           copyError: 'Copy failed',
@@ -1542,11 +1541,13 @@
       var colorsLabel = document.getElementById('colorsLabel');
       var pinNoteBtn = document.getElementById('pinNoteBtn');
       var pinBtnText = document.getElementById('pinBtnText');
-      var lockNoteBtn = document.getElementById('lockNoteBtn');
-      var lockBtnIcon = document.getElementById('lockBtnIcon');
-      var lockBtnText = document.getElementById('lockBtnText');
-      var hideNoteBtn = document.getElementById('hideNoteBtn');
-      var hideBtnText = document.getElementById('hideBtnText');
+      var noteActionModal = document.getElementById('noteActionModal');
+      var noteActionTitle = document.getElementById('noteActionTitle');
+      var contextLockBtn = document.getElementById('contextLockBtn');
+      var contextCancelBtn = document.getElementById('contextCancelBtn');
+      var contextTargetNoteId = null;
+      var longPressTimer = null;
+      var longPressTriggered = false;
       var copyNoteBtn = document.getElementById('copyNoteBtn');
       var deleteNoteBtn = document.getElementById('deleteNoteBtn');
       var colorButtons = document.querySelectorAll('.color-btn');
@@ -1586,7 +1587,7 @@
       var themeSettingLabel = document.getElementById('themeSettingLabel');
       var themeLightBtn = document.getElementById('themeLightBtn');
       var themeDarkBtn = document.getElementById('themeDarkBtn');
-      var vaultLockBtn = document.getElementById('vaultLockBtn');
+      var sidebarVaultBtn = document.getElementById('sidebarVaultBtn');
       var vaultBtnIcon = document.getElementById('vaultBtnIcon');
       var vaultBtnText = document.getElementById('vaultBtnText');
       var vaultSettingDesc = document.getElementById('vaultSettingDesc');
@@ -1760,19 +1761,26 @@
 
       // Vault & Notes Logic
       function updateVaultButtonUI() {
+        var hasLockedNotes = notes.some(function (n) { return Boolean(n.locked); });
+        if (hasLockedNotes || vaultUnlocked) {
+          sidebarVaultBtn.classList.add('show');
+        } else {
+          sidebarVaultBtn.classList.remove('show');
+        }
         if (vaultUnlocked) {
-          vaultLockBtn.classList.add('unlocked');
+          sidebarVaultBtn.classList.add('unlocked');
           vaultBtnIcon.textContent = '🔓';
           vaultBtnText.textContent = t('vaultUnlockedBtn');
         } else {
-          vaultLockBtn.classList.remove('unlocked');
+          sidebarVaultBtn.classList.remove('unlocked');
           vaultBtnIcon.textContent = '🔒';
-          vaultBtnText.textContent = t('vaultLockedBtn');
+          var lockedCount = notes.filter(function (n) { return Boolean(n.locked); }).length;
+          vaultBtnText.textContent = t('vaultLockedBtn') + (lockedCount > 0 ? ' (' + lockedCount + ')' : '');
         }
       }
       function isNoteVisibleInCurrentMode(note) {
         if (!note) return false;
-        if ((note.hidden || note.locked) && !vaultUnlocked) return false;
+        if (note.locked && !vaultUnlocked) return false;
         return true;
       }
       function loadNotes() {
@@ -1845,6 +1853,7 @@
         sidebarBackdrop.classList.remove('show');
       }
       function renderNotesList() {
+        updateVaultButtonUI();
         var list = getSortedFilteredNotes();
         notesCountLabel.textContent = list.length + ' ' + (list.length === 1 ? t('oneNote') : t('manyNotes'));
         if (list.length === 0) {
@@ -1857,11 +1866,10 @@
           var title = (note.title || '').trim() || t('untitled');
           var isLocked = Boolean(note.locked);
           var preview = (note.body || '').trim().split('\n')[0] || t('noText');
-          return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active ' : '') + (note.hidden ? 'is-hidden-item' : '') + '">' +
+          return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active' : '') + '">' +
             '<div class="note-item-head">' +
               '<span class="note-item-title">' + (isLocked ? '🔒 ' : '') + escapeHtml(title) + '</span>' +
               '<div class="note-item-actions">' +
-                (note.hidden ? '<span class="mini-tag">' + escapeHtml(t('hiddenTag')) + '</span>' : '') +
                 (note.pinned ? '<span class="pin-star">★</span>' : '') +
                 '<button type="button" data-delete-id="' + escapeHtml(note.id) + '" class="list-delete-btn" aria-label="حذف">✕</button>' +
               '</div>' +
@@ -1913,22 +1921,7 @@
           pinNoteBtn.classList.remove('pinned');
           pinBtnText.textContent = t('pin');
         }
-        if (note.locked) {
-          lockNoteBtn.classList.add('active-flag');
-          lockBtnIcon.textContent = '🔒';
-          lockBtnText.textContent = t('locked');
-        } else {
-          lockNoteBtn.classList.remove('active-flag');
-          lockBtnIcon.textContent = '🔓';
-          lockBtnText.textContent = t('lock');
-        }
-        if (note.hidden) {
-          hideNoteBtn.classList.add('active-flag');
-          hideBtnText.textContent = t('unhide');
-        } else {
-          hideNoteBtn.classList.remove('active-flag');
-          hideBtnText.textContent = t('hide');
-        }
+
         updateWordCountAndTime(note);
       }
       function createNewNote() {
@@ -2015,7 +2008,7 @@
         }
       }
       function updateTaskStats() {
-        var visibleSlots = slots.filter(function (s) { return !s.hidden || vaultUnlocked; });
+        var visibleSlots = slots;
         var filled = visibleSlots.filter(function (s) { return (s.text || '').trim() !== ''; });
         var total = filled.length;
         var doneCount = filled.filter(function (s) { return s.done; }).length;
@@ -2030,17 +2023,11 @@
       }
       function renderSlots() {
         updateTaskStats();
-        var visibleEntries = [];
-        slots.forEach(function (s, idx) {
-          if (!s.hidden || vaultUnlocked) visibleEntries.push({ s: s, idx: idx });
-        });
-        slotsList.innerHTML = visibleEntries.map(function (entry, visPos) {
-          var s = entry.s;
-          var idx = entry.idx;
+        slotsList.innerHTML = slots.map(function (s, idx) {
           var hasText = (s.text || '').trim() !== '';
-          return '<div class="slot-card ' + (s.done ? 'done ' : '') + (s.alarmOn ? 'has-alarm ' : '') + (s.hidden ? 'is-hidden-slot' : '') + '" data-slot="' + idx + '">' +
+          return '<div class="slot-card ' + (s.done ? 'done ' : '') + (s.alarmOn ? 'has-alarm' : '') + '" data-slot="' + idx + '">' +
             '<div class="slot-top">' +
-              '<span class="slot-num">' + (visPos + 1) + '</span>' +
+              '<span class="slot-num">' + (idx + 1) + '</span>' +
               '<button type="button" class="slot-check" data-slot-check="' + idx + '" aria-label="done">' + (s.done ? '✓' : '') + '</button>' +
               '<input type="text" class="slot-input" data-slot-text="' + idx + '" value="' + escapeHtml(s.text || '') + '" placeholder="' + escapeHtml(idx === 0 ? t('firstTaskPh') : t('otherTaskPh')) + '" />' +
               (hasText ? '<button type="button" class="slot-clear-btn" data-slot-clear="' + idx + '" aria-label="clear">✕</button>' : '') +
@@ -2050,14 +2037,9 @@
                 '<span class="time-label">' + escapeHtml(t('timeLabel')) + '</span>' +
                 '<input type="time" class="slot-time" data-slot-time="' + idx + '" value="' + escapeHtml(s.time || '') + '" />' +
               '</div>' +
-              '<div class="slot-right-btns">' +
-                '<button type="button" class="slot-hide-btn ' + (s.hidden ? 'on' : '') + '" data-slot-hide="' + idx + '">' +
-                  (s.hidden ? ('👁️ ' + escapeHtml(t('unhide'))) : ('👁️ ' + escapeHtml(t('hide')))) +
-                '</button>' +
-                '<button type="button" class="alarm-toggle ' + (s.alarmOn ? 'on' : '') + '" data-slot-alarm="' + idx + '">' +
-                  escapeHtml(s.alarmOn ? t('alarmOn') : t('alarmOff')) +
-                '</button>' +
-              '</div>' +
+              '<button type="button" class="alarm-toggle ' + (s.alarmOn ? 'on' : '') + '" data-slot-alarm="' + idx + '">' +
+                escapeHtml(s.alarmOn ? t('alarmOn') : t('alarmOff')) +
+              '</button>' +
             '</div>' +
           '</div>';
         }).join('');
@@ -2175,15 +2157,7 @@
           renderSlots();
           return;
         }
-        var hideBtn = e.target.closest('[data-slot-hide]');
-        if (hideBtn) {
-          var hi = parseInt(hideBtn.getAttribute('data-slot-hide'), 10);
-          slots[hi].hidden = !slots[hi].hidden;
-          persistSlots();
-          renderSlots();
-          showToast(slots[hi].hidden ? t('taskHidden') : t('taskShown'));
-          return;
-        }
+
         var alarmBtn = e.target.closest('[data-slot-alarm]');
         if (alarmBtn) {
           var ai = parseInt(alarmBtn.getAttribute('data-slot-alarm'), 10);
@@ -2254,7 +2228,52 @@
         clearSearchBtn.classList.remove('show');
         renderNotesList();
       });
+      function openNoteContextModal(noteId) {
+        var target = notes.find(function (n) { return n.id === noteId; });
+        if (!target) return;
+        contextTargetNoteId = noteId;
+        noteActionTitle.textContent = (target.title || '').trim() || t('untitled');
+        contextLockBtn.textContent = target.locked ? t('unlockThisNote') : t('lockThisNote');
+        noteActionModal.classList.add('show');
+      }
+      function startLongPress(e) {
+        if (e.target.closest('.list-delete-btn')) return;
+        var item = e.target.closest('.note-item');
+        if (!item) return;
+        longPressTriggered = false;
+        var noteId = item.dataset.noteId;
+        if (longPressTimer) clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(function () {
+          longPressTriggered = true;
+          openNoteContextModal(noteId);
+        }, 550);
+      }
+      function cancelLongPress() {
+        if (longPressTimer) {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
+        }
+      }
+      notesList.addEventListener('touchstart', startLongPress, { passive: true });
+      notesList.addEventListener('touchend', cancelLongPress);
+      notesList.addEventListener('touchmove', cancelLongPress);
+      notesList.addEventListener('mousedown', startLongPress);
+      notesList.addEventListener('mouseup', cancelLongPress);
+      notesList.addEventListener('mouseleave', cancelLongPress);
+      notesList.addEventListener('contextmenu', function (e) {
+        var item = e.target.closest('.note-item');
+        if (item) {
+          e.preventDefault();
+          cancelLongPress();
+          openNoteContextModal(item.dataset.noteId);
+        }
+      });
       notesList.addEventListener('click', function (e) {
+        if (longPressTriggered) {
+          longPressTriggered = false;
+          e.preventDefault();
+          return;
+        }
         var delBtn = e.target.closest('.list-delete-btn');
         if (delBtn) {
           e.stopPropagation();
@@ -2268,6 +2287,35 @@
         renderNotesList();
         renderEditor();
         closeSidebar();
+      });
+      contextCancelBtn.addEventListener('click', function () {
+        contextTargetNoteId = null;
+        noteActionModal.classList.remove('show');
+      });
+      noteActionModal.addEventListener('click', function (e) {
+        if (e.target === noteActionModal) {
+          contextTargetNoteId = null;
+          noteActionModal.classList.remove('show');
+        }
+      });
+      contextLockBtn.addEventListener('click', function () {
+        var note = notes.find(function (n) { return n.id === contextTargetNoteId; });
+        noteActionModal.classList.remove('show');
+        contextTargetNoteId = null;
+        if (!note) return;
+        if (!profile.pin && !note.locked) {
+          openPinModal('setup', note.id);
+          return;
+        }
+        note.locked = !note.locked;
+        persistNotes();
+        if (note.locked && !vaultUnlocked) {
+          var remaining = getSortedFilteredNotes();
+          activeNoteId = remaining.length > 0 ? remaining[0].id : null;
+        }
+        renderNotesList();
+        renderEditor();
+        showToast(note.locked ? t('noteLocked') : t('noteUnlocked'));
       });
       colorButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -2305,7 +2353,7 @@
         pinModal.classList.add('show');
         pinCheckInput.focus();
       }
-      vaultLockBtn.addEventListener('click', function () {
+      sidebarVaultBtn.addEventListener('click', function () {
         if (vaultUnlocked) {
           vaultUnlocked = false;
           updateVaultButtonUI();
@@ -2315,7 +2363,6 @@
           }
           renderNotesList();
           renderEditor();
-          renderSlots();
           showToast(t('vaultClosed'));
           return;
         }
@@ -2324,40 +2371,6 @@
         } else {
           openPinModal('unlock', null);
         }
-      });
-      lockNoteBtn.addEventListener('click', function () {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
-        if (!note) return;
-        if (!profile.pin) {
-          openPinModal('setup', note.id);
-          return;
-        }
-        note.locked = !note.locked;
-        persistNotes();
-        if (note.locked && !vaultUnlocked) {
-          var remaining = getSortedFilteredNotes();
-          activeNoteId = remaining.length > 0 ? remaining[0].id : null;
-        }
-        renderNotesList();
-        renderEditor();
-        showToast(note.locked ? t('noteLocked') : t('noteUnlocked'));
-      });
-      hideNoteBtn.addEventListener('click', function () {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
-        if (!note) return;
-        if (!profile.pin && !note.hidden) {
-          openPinModal('setup', null);
-          return;
-        }
-        note.hidden = !note.hidden;
-        persistNotes();
-        if (note.hidden && !vaultUnlocked) {
-          var remaining = getSortedFilteredNotes();
-          activeNoteId = remaining.length > 0 ? remaining[0].id : null;
-        }
-        renderNotesList();
-        renderEditor();
-        showToast(note.hidden ? t('noteHidden') : t('noteShown'));
       });
       copyNoteBtn.addEventListener('click', function () {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
@@ -2428,18 +2441,22 @@
           }
           profile.pin = entered;
           persistProfile();
-          vaultUnlocked = true;
-          updateVaultButtonUI();
           if (pendingLockNoteId) {
             var target = notes.find(function (n) { return n.id === pendingLockNoteId; });
             if (target) {
               target.locked = true;
               persistNotes();
+              if (!vaultUnlocked) {
+                var remaining = getSortedFilteredNotes();
+                activeNoteId = remaining.length > 0 ? remaining[0].id : null;
+              }
               showToast(t('noteLocked'));
             }
           } else {
+            vaultUnlocked = true;
             showToast(t('vaultOpened'));
           }
+          updateVaultButtonUI();
           pendingLockNoteId = null;
           pinModal.classList.remove('show');
           renderNotesList();
