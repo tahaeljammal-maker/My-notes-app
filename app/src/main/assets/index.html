@@ -260,6 +260,25 @@
       background: #fef3c7;
       color: #b45309;
     }
+    .vault-tab {
+      flex: 0 0 auto;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .vault-tab.unlocked {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
     .tab-badge {
       background: #f59e0b;
       color: #ffffff;
@@ -875,6 +894,139 @@
       white-space: nowrap;
     }
     .toast.show { display: block; }
+    /* Dark Mode */
+    html.dark, html.dark body {
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
+    html.dark .header,
+    html.dark .mode-bar,
+    html.dark .sidebar,
+    html.dark .tasks-header-card,
+    html.dark .slot-card,
+    html.dark .modal-box {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    html.dark .main,
+    html.dark .tasks-view {
+      background: #0f172a;
+    }
+    html.dark .app-title,
+    html.dark .title-input,
+    html.dark .modal-title,
+    html.dark .note-item-title,
+    html.dark .progress-head,
+    html.dark .settings-row-label {
+      color: #f1f5f9;
+    }
+    html.dark .body-input,
+    html.dark .modal-desc,
+    html.dark .profile-field-label {
+      color: #cbd5e1;
+    }
+    html.dark .icon-btn,
+    html.dark .colors-label,
+    html.dark .sidebar-meta,
+    html.dark .note-item-preview,
+    html.dark .note-item-foot,
+    html.dark .slot-count-info,
+    html.dark .time-label,
+    html.dark .profile-hint,
+    html.dark .editor-footer {
+      color: #94a3b8;
+    }
+    html.dark .icon-btn:active { background: #334155; }
+    html.dark .mode-tab,
+    html.dark .vault-tab,
+    html.dark .small-btn,
+    html.dark .action-btn,
+    html.dark .btn-cancel,
+    html.dark .lang-pills,
+    html.dark .slot-hide-btn,
+    html.dark .alarm-toggle {
+      background: #334155;
+      border-color: #475569;
+      color: #e2e8f0;
+    }
+    html.dark .mode-tab.active,
+    html.dark .vault-tab.unlocked,
+    html.dark .lang-pill.active,
+    html.dark .action-btn.pinned,
+    html.dark .action-btn.active-flag,
+    html.dark .small-btn.primary,
+    html.dark .slot-hide-btn.on,
+    html.dark .alarm-toggle.on {
+      background: #451a03;
+      border-color: #f59e0b;
+      color: #fcd34d;
+    }
+    html.dark .action-btn.danger,
+    html.dark .small-btn.danger {
+      background: #4c0519;
+      border-color: #9f1239;
+      color: #fda4af;
+    }
+    html.dark .search-box,
+    html.dark .toolbar,
+    html.dark .editor-footer,
+    html.dark .settings-divider {
+      border-color: #334155;
+    }
+    html.dark .search-input,
+    html.dark .profile-name-input,
+    html.dark .pin-input,
+    html.dark .slot-time {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+    html.dark .slot-input {
+      color: #f1f5f9;
+      border-bottom-color: #334155;
+    }
+    html.dark .slot-card.done {
+      background: #0f172a;
+      opacity: 0.65;
+    }
+    html.dark .slot-card.has-alarm {
+      background: #272013;
+      border-color: #b45309;
+    }
+    html.dark .slot-check {
+      background: #0f172a;
+      border-color: #475569;
+    }
+    html.dark .progress-track { background: #334155; }
+    html.dark .note-item {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    html.dark .note-item.active {
+      background: #292524;
+      border-color: #f59e0b;
+    }
+    html.dark .c-slate-bg { background: #1e293b; }
+    html.dark .c-amber-bg { background: #262118; }
+    html.dark .c-emerald-bg { background: #132620; }
+    html.dark .c-sky-bg { background: #13222e; }
+    html.dark .c-rose-bg { background: #291820; }
+    html.dark .editor-card { border-color: #334155; }
+    html.dark .save-badge {
+      background: #064e3b;
+      border-color: #047857;
+      color: #6ee7b7;
+    }
+    html.dark .save-badge.saving {
+      background: #334155;
+      border-color: #475569;
+      color: #cbd5e1;
+    }
+    html.dark .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
     @media (min-width: 768px) {
       #toggleSidebarBtn, .close-sidebar-btn { display: none; }
       .sidebar {
@@ -922,6 +1074,10 @@
       <button id="tabTasksBtn" type="button" class="mode-tab">
         <span id="tabTasksText">المهام اليومية</span>
         <span id="pendingTasksBadge" class="tab-badge">0</span>
+      </button>
+      <button id="vaultLockBtn" type="button" class="vault-tab" aria-label="القفل">
+        <span id="vaultBtnIcon">🔒</span>
+        <span id="vaultBtnText">القفل</span>
       </button>
     </nav>
 
@@ -1063,11 +1219,16 @@
         </div>
 
         <div class="settings-row">
-          <span id="showHiddenLabel" class="settings-row-label">إظهار الملاحظات والمهام المخفية</span>
-          <button id="showHiddenToggleBtn" type="button" class="toggle-pill">مغلق</button>
+          <span id="themeSettingLabel" class="settings-row-label">المظهر</span>
+          <div class="lang-pills">
+            <button id="themeLightBtn" type="button" class="lang-pill active">فاتح</button>
+            <button id="themeDarkBtn" type="button" class="lang-pill">داكن</button>
+          </div>
         </div>
 
-        <label id="pinSettingLabel" for="pinSettingInput" class="profile-field-label">رمز قفل الملاحظات (4 أرقام)</label>
+        <p id="vaultSettingDesc" class="profile-hint" style="margin-bottom:10px;">الملاحظات المقفولة والملاحظات والمهام المخفية تظهر فقط عند فتح 🔒 القفل بكلمة المرور.</p>
+
+        <label id="pinSettingLabel" for="pinSettingInput" class="profile-field-label">كلمة مرور القفل (4 أرقام)</label>
         <div class="pin-row" style="margin-bottom:10px;">
           <input id="pinSettingInput" type="password" inputmode="numeric" maxlength="4" class="pin-input" placeholder="••••" />
           <button id="clearPinBtn" type="button" class="small-btn danger">مسح الرمز</button>
@@ -1164,6 +1325,9 @@
           nameLabel: 'الاسم',
           namePh: 'اكتب اسمك (مثلاً: طه)...',
           langLabel: 'اللغة',
+          themeLabel: 'المظهر',
+          lightMode: '☀️ فاتح',
+          darkMode: '🌙 داكن',
           showHiddenLabel: 'إظهار الملاحظات والمهام المخفية',
           on: 'مفعّل',
           off: 'مغلق',
@@ -1171,16 +1335,25 @@
           clearPin: 'مسح الرمز',
           profileHint: 'حساب محلي على جهازك فقط — بدون إنترنت أو بريد إلكتروني.',
           save: 'حفظ',
-          pinModalTitle: '🔒 ملاحظة مقفولة',
-          pinModalDesc: 'أدخل رمز القفل لفتح هذه الملاحظة.',
+          vaultLockedBtn: 'القفل',
+          vaultUnlockedBtn: 'إغلاق القفل',
+          vaultSettingDesc: 'الملاحظات المقفولة والمخفية والمهام المخفية تظهر فقط عند فتح 🔒 القفل بكلمة المرور.',
+          vaultOpened: 'تم فتح القفل — يمكنك الآن رؤية المقفول والمخفي',
+          vaultClosed: 'تم إغلاق القفل وإخفاء العناصر الخاصة',
+          pinModalTitle: '🔒 فتح القفل',
+          pinModalDesc: 'أدخل كلمة المرور لعرض الملاحظات المقفولة والمخفية.',
+          pinSetupTitle: '🔒 تعيين كلمة مرور القفل',
+          pinSetupDesc: 'أدخل كلمة مرور من 4 أرقام لحماية الملاحظات والمهام المخفية.',
+          savePinBtn: 'حفظ وفتح',
           unlock: 'فتح',
-          wrongPin: 'رمز القفل غير صحيح',
-          needPinFirst: 'أضف رمز قفل (4 أرقام) من الإعدادات أولاً',
-          noteLocked: 'تم قفل الملاحظة',
-          noteUnlocked: 'تم فتح قفل الملاحظة',
-          noteHidden: 'تم إخفاء الملاحظة (تظهر من الإعدادات)',
+          wrongPin: 'كلمة المرور غير صحيحة',
+          pinTooShort: 'أدخل 4 أرقام على الأقل',
+          needPinFirst: 'أضف كلمة مرور للقفل أولاً',
+          noteLocked: 'تم قفل الملاحظة (تظهر في قائمة القفل 🔒)',
+          noteUnlocked: 'تم إلغاء قفل الملاحظة',
+          noteHidden: 'تم إخفاء الملاحظة (تظهر عند فتح القفل 🔒)',
           noteShown: 'تم إظهار الملاحظة',
-          taskHidden: 'تم إخفاء المهمة',
+          taskHidden: 'تم إخفاء المهمة (تظهر عند فتح القفل 🔒)',
           taskShown: 'تم إظهار المهمة',
           noteCopied: 'تم نسخ الملاحظة',
           noteEmpty: 'الملاحظة فارغة',
@@ -1258,6 +1431,9 @@
           nameLabel: 'Name',
           namePh: 'Enter your name...',
           langLabel: 'Language',
+          themeLabel: 'Theme',
+          lightMode: '☀️ Light',
+          darkMode: '🌙 Dark',
           showHiddenLabel: 'Show hidden notes & tasks',
           on: 'On',
           off: 'Off',
@@ -1265,16 +1441,25 @@
           clearPin: 'Clear PIN',
           profileHint: 'Offline local account on your device only — no internet or email needed.',
           save: 'Save',
-          pinModalTitle: '🔒 Locked Note',
-          pinModalDesc: 'Enter your PIN to open this note.',
+          vaultLockedBtn: 'Lock',
+          vaultUnlockedBtn: 'Close Lock',
+          vaultSettingDesc: 'Locked notes and hidden notes/tasks are only shown when you unlock 🔒 Lock with your password.',
+          vaultOpened: 'Lock opened — locked & hidden items are now visible',
+          vaultClosed: 'Lock closed — private items are hidden',
+          pinModalTitle: '🔒 Unlock Private Vault',
+          pinModalDesc: 'Enter your password to view locked and hidden items.',
+          pinSetupTitle: '🔒 Set Lock Password',
+          pinSetupDesc: 'Enter a 4-digit password to protect locked and hidden items.',
+          savePinBtn: 'Save & Open',
           unlock: 'Unlock',
-          wrongPin: 'Incorrect PIN',
-          needPinFirst: 'Set a 4-digit PIN in Settings first',
-          noteLocked: 'Note locked',
+          wrongPin: 'Incorrect password',
+          pinTooShort: 'Enter at least 4 digits',
+          needPinFirst: 'Set a lock password first',
+          noteLocked: 'Note locked (visible when 🔒 Lock is open)',
           noteUnlocked: 'Note unlocked',
-          noteHidden: 'Note hidden (manage in Settings)',
+          noteHidden: 'Note hidden (visible when 🔒 Lock is open)',
           noteShown: 'Note unhidden',
-          taskHidden: 'Task hidden',
+          taskHidden: 'Task hidden (visible when 🔒 Lock is open)',
           taskShown: 'Task unhidden',
           noteCopied: 'Note copied',
           noteEmpty: 'Note is empty',
@@ -1306,12 +1491,13 @@
       };
       var notes = [];
       var slots = [];
-      var profile = { name: '', avatar: '', lang: 'ar', showHidden: false, pin: '' };
+      var profile = { name: '', avatar: '', lang: 'ar', darkMode: false, pin: '' };
       var draftAvatar = '';
       var draftLang = 'ar';
-      var draftShowHidden = false;
-      var unlockedNoteIds = {};
-      var pendingUnlockNoteId = null;
+      var draftDarkMode = false;
+      var vaultUnlocked = false;
+      var pinModalMode = 'unlock';
+      var pendingLockNoteId = null;
 
       var activeNoteId = null;
       var pendingDeleteId = null;
@@ -1397,8 +1583,13 @@
       var langSettingLabel = document.getElementById('langSettingLabel');
       var langArBtn = document.getElementById('langArBtn');
       var langEnBtn = document.getElementById('langEnBtn');
-      var showHiddenLabel = document.getElementById('showHiddenLabel');
-      var showHiddenToggleBtn = document.getElementById('showHiddenToggleBtn');
+      var themeSettingLabel = document.getElementById('themeSettingLabel');
+      var themeLightBtn = document.getElementById('themeLightBtn');
+      var themeDarkBtn = document.getElementById('themeDarkBtn');
+      var vaultLockBtn = document.getElementById('vaultLockBtn');
+      var vaultBtnIcon = document.getElementById('vaultBtnIcon');
+      var vaultBtnText = document.getElementById('vaultBtnText');
+      var vaultSettingDesc = document.getElementById('vaultSettingDesc');
       var pinSettingLabel = document.getElementById('pinSettingLabel');
       var pinSettingInput = document.getElementById('pinSettingInput');
       var clearPinBtn = document.getElementById('clearPinBtn');
@@ -1465,8 +1656,12 @@
         profileNameLabel.textContent = t('nameLabel');
         profileNameInput.placeholder = t('namePh');
         langSettingLabel.textContent = t('langLabel');
-        showHiddenLabel.textContent = t('showHiddenLabel');
+        themeSettingLabel.textContent = t('themeLabel');
+        themeLightBtn.textContent = t('lightMode');
+        themeDarkBtn.textContent = t('darkMode');
+        vaultSettingDesc.textContent = t('vaultSettingDesc');
         pinSettingLabel.textContent = t('pinLabel');
+        updateVaultButtonUI();
         clearPinBtn.textContent = t('clearPin');
         profileHintText.textContent = t('profileHint');
         cancelProfileBtn.textContent = t('cancel');
@@ -1500,12 +1695,12 @@
               profile.name = typeof parsed.name === 'string' ? parsed.name : '';
               profile.avatar = typeof parsed.avatar === 'string' ? parsed.avatar : '';
               profile.lang = parsed.lang === 'en' ? 'en' : 'ar';
-              profile.showHidden = Boolean(parsed.showHidden);
+              profile.darkMode = Boolean(parsed.darkMode);
               profile.pin = typeof parsed.pin === 'string' ? parsed.pin : '';
             }
           }
         } catch (e) {
-          profile = { name: '', avatar: '', lang: 'ar', showHidden: false, pin: '' };
+          profile = { name: '', avatar: '', lang: 'ar', darkMode: false, pin: '' };
         }
       }
       function persistProfile() {
@@ -1563,11 +1758,22 @@
       tabNotesBtn.addEventListener('click', function () { switchMode('notes'); });
       tabTasksBtn.addEventListener('click', function () { switchMode('tasks'); });
 
-      // Notes Logic
-      function isNoteAccessible(note) {
+      // Vault & Notes Logic
+      function updateVaultButtonUI() {
+        if (vaultUnlocked) {
+          vaultLockBtn.classList.add('unlocked');
+          vaultBtnIcon.textContent = '🔓';
+          vaultBtnText.textContent = t('vaultUnlockedBtn');
+        } else {
+          vaultLockBtn.classList.remove('unlocked');
+          vaultBtnIcon.textContent = '🔒';
+          vaultBtnText.textContent = t('vaultLockedBtn');
+        }
+      }
+      function isNoteVisibleInCurrentMode(note) {
         if (!note) return false;
-        if (!note.locked || !profile.pin) return true;
-        return Boolean(unlockedNoteIds[note.id]);
+        if ((note.hidden || note.locked) && !vaultUnlocked) return false;
+        return true;
       }
       function loadNotes() {
         try {
@@ -1612,11 +1818,8 @@
         var q = searchQuery.trim().toLowerCase();
         return notes
           .filter(function (n) {
-            if (n.hidden && !profile.showHidden) return false;
+            if (!isNoteVisibleInCurrentMode(n)) return false;
             if (!q) return true;
-            if (n.locked && profile.pin && !unlockedNoteIds[n.id]) {
-              return (n.title || '').toLowerCase().indexOf(q) !== -1;
-            }
             return (n.title || '').toLowerCase().indexOf(q) !== -1 ||
                    (n.body || '').toLowerCase().indexOf(q) !== -1;
           })
@@ -1652,10 +1855,8 @@
           var isActive = note.id === activeNoteId;
           var color = note.color || 'slate';
           var title = (note.title || '').trim() || t('untitled');
-          var isLocked = Boolean(note.locked && profile.pin);
-          var preview = isLocked && !unlockedNoteIds[note.id]
-            ? t('lockedPreview')
-            : ((note.body || '').trim().split('\n')[0] || t('noText'));
+          var isLocked = Boolean(note.locked);
+          var preview = (note.body || '').trim().split('\n')[0] || t('noText');
           return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active ' : '') + (note.hidden ? 'is-hidden-item' : '') + '">' +
             '<div class="note-item-head">' +
               '<span class="note-item-title">' + (isLocked ? '🔒 ' : '') + escapeHtml(title) + '</span>' +
@@ -1682,11 +1883,17 @@
       }
       function renderEditor() {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
-        if (!note || (note.hidden && !profile.showHidden) || !isNoteAccessible(note)) {
-          noteEditorFields.style.display = 'none';
-          editorFooter.style.display = 'none';
-          emptyEditorState.classList.add('show');
-          return;
+        if (!note || !isNoteVisibleInCurrentMode(note)) {
+          var fallback = getSortedFilteredNotes();
+          if (fallback.length > 0) {
+            activeNoteId = fallback[0].id;
+            note = fallback[0];
+          } else {
+            noteEditorFields.style.display = 'none';
+            editorFooter.style.display = 'none';
+            emptyEditorState.classList.add('show');
+            return;
+          }
         }
         noteEditorFields.style.display = 'flex';
         editorFooter.style.display = 'flex';
@@ -1808,7 +2015,7 @@
         }
       }
       function updateTaskStats() {
-        var visibleSlots = slots.filter(function (s) { return !s.hidden || profile.showHidden; });
+        var visibleSlots = slots.filter(function (s) { return !s.hidden || vaultUnlocked; });
         var filled = visibleSlots.filter(function (s) { return (s.text || '').trim() !== ''; });
         var total = filled.length;
         var doneCount = filled.filter(function (s) { return s.done; }).length;
@@ -1825,7 +2032,7 @@
         updateTaskStats();
         var visibleEntries = [];
         slots.forEach(function (s, idx) {
-          if (!s.hidden || profile.showHidden) visibleEntries.push({ s: s, idx: idx });
+          if (!s.hidden || vaultUnlocked) visibleEntries.push({ s: s, idx: idx });
         });
         slotsList.innerHTML = visibleEntries.map(function (entry, visPos) {
           var s = entry.s;
@@ -2057,16 +2264,7 @@
         }
         var item = e.target.closest('.note-item');
         if (!item) return;
-        var clickedId = item.dataset.noteId;
-        var targetNote = notes.find(function (n) { return n.id === clickedId; });
-        if (targetNote && targetNote.locked && profile.pin && !unlockedNoteIds[targetNote.id]) {
-          pendingUnlockNoteId = targetNote.id;
-          pinCheckInput.value = '';
-          pinModal.classList.add('show');
-          pinCheckInput.focus();
-          return;
-        }
-        activeNoteId = clickedId;
+        activeNoteId = item.dataset.noteId;
         renderNotesList();
         renderEditor();
         closeSidebar();
@@ -2091,33 +2289,69 @@
         renderEditor();
         showToast(note.pinned ? t('notePinned') : t('noteUnpinned'));
       });
+      function openPinModal(mode, lockNoteId) {
+        pinModalMode = mode;
+        pendingLockNoteId = lockNoteId || null;
+        pinCheckInput.value = '';
+        if (mode === 'setup') {
+          pinModalTitle.textContent = t('pinSetupTitle');
+          pinModalDesc.textContent = t('pinSetupDesc');
+          confirmPinBtn.textContent = t('savePinBtn');
+        } else {
+          pinModalTitle.textContent = t('pinModalTitle');
+          pinModalDesc.textContent = t('pinModalDesc');
+          confirmPinBtn.textContent = t('unlock');
+        }
+        pinModal.classList.add('show');
+        pinCheckInput.focus();
+      }
+      vaultLockBtn.addEventListener('click', function () {
+        if (vaultUnlocked) {
+          vaultUnlocked = false;
+          updateVaultButtonUI();
+          var remaining = getSortedFilteredNotes();
+          if (!remaining.some(function (n) { return n.id === activeNoteId; })) {
+            activeNoteId = remaining.length > 0 ? remaining[0].id : null;
+          }
+          renderNotesList();
+          renderEditor();
+          renderSlots();
+          showToast(t('vaultClosed'));
+          return;
+        }
+        if (!profile.pin) {
+          openPinModal('setup', null);
+        } else {
+          openPinModal('unlock', null);
+        }
+      });
       lockNoteBtn.addEventListener('click', function () {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
         if (!note) return;
         if (!profile.pin) {
-          showToast(t('needPinFirst'));
-          openSettingsModal();
-          pinSettingInput.focus();
+          openPinModal('setup', note.id);
           return;
         }
         note.locked = !note.locked;
-        if (note.locked) {
-          delete unlockedNoteIds[note.id];
-          showToast(t('noteLocked'));
-        } else {
-          unlockedNoteIds[note.id] = true;
-          showToast(t('noteUnlocked'));
-        }
         persistNotes();
+        if (note.locked && !vaultUnlocked) {
+          var remaining = getSortedFilteredNotes();
+          activeNoteId = remaining.length > 0 ? remaining[0].id : null;
+        }
         renderNotesList();
         renderEditor();
+        showToast(note.locked ? t('noteLocked') : t('noteUnlocked'));
       });
       hideNoteBtn.addEventListener('click', function () {
         var note = notes.find(function (n) { return n.id === activeNoteId; });
         if (!note) return;
+        if (!profile.pin && !note.hidden) {
+          openPinModal('setup', null);
+          return;
+        }
         note.hidden = !note.hidden;
         persistNotes();
-        if (note.hidden && !profile.showHidden) {
+        if (note.hidden && !vaultUnlocked) {
           var remaining = getSortedFilteredNotes();
           activeNoteId = remaining.length > 0 ? remaining[0].id : null;
         }
@@ -2173,28 +2407,54 @@
         showToast(t('noteDeleted'));
       });
 
-      // PIN Unlock Modal Events
+      // PIN Unlock / Setup Modal Events
       cancelPinBtn.addEventListener('click', function () {
-        pendingUnlockNoteId = null;
+        pendingLockNoteId = null;
         pinModal.classList.remove('show');
       });
       pinModal.addEventListener('click', function (e) {
         if (e.target === pinModal) {
-          pendingUnlockNoteId = null;
+          pendingLockNoteId = null;
           pinModal.classList.remove('show');
         }
       });
       confirmPinBtn.addEventListener('click', function () {
-        if (pinCheckInput.value.trim() === profile.pin) {
-          if (pendingUnlockNoteId) {
-            unlockedNoteIds[pendingUnlockNoteId] = true;
-            activeNoteId = pendingUnlockNoteId;
+        var entered = pinCheckInput.value.trim();
+        if (pinModalMode === 'setup') {
+          if (entered.length < 4) {
+            showToast(t('pinTooShort'));
+            pinCheckInput.focus();
+            return;
           }
-          pendingUnlockNoteId = null;
+          profile.pin = entered;
+          persistProfile();
+          vaultUnlocked = true;
+          updateVaultButtonUI();
+          if (pendingLockNoteId) {
+            var target = notes.find(function (n) { return n.id === pendingLockNoteId; });
+            if (target) {
+              target.locked = true;
+              persistNotes();
+              showToast(t('noteLocked'));
+            }
+          } else {
+            showToast(t('vaultOpened'));
+          }
+          pendingLockNoteId = null;
           pinModal.classList.remove('show');
           renderNotesList();
           renderEditor();
-          closeSidebar();
+          renderSlots();
+          return;
+        }
+        if (entered === profile.pin) {
+          vaultUnlocked = true;
+          updateVaultButtonUI();
+          pinModal.classList.remove('show');
+          renderNotesList();
+          renderEditor();
+          renderSlots();
+          showToast(t('vaultOpened'));
         } else {
           showToast(t('wrongPin'));
           pinCheckInput.value = '';
@@ -2203,6 +2463,10 @@
       });
 
       // Settings & Profile Modal Events
+      function applyTheme() {
+        if (profile.darkMode) document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+      }
       function renderDraftSettingsUI() {
         modalAvatarImg.src = draftAvatar || DEFAULT_AVATAR;
         if (draftLang === 'en') {
@@ -2212,18 +2476,41 @@
           langArBtn.classList.add('active');
           langEnBtn.classList.remove('active');
         }
-        showHiddenToggleBtn.textContent = draftShowHidden ? t('on') : t('off');
-        if (draftShowHidden) showHiddenToggleBtn.classList.add('on');
-        else showHiddenToggleBtn.classList.remove('on');
+        if (draftDarkMode) {
+          themeDarkBtn.classList.add('active');
+          themeLightBtn.classList.remove('active');
+        } else {
+          themeLightBtn.classList.add('active');
+          themeDarkBtn.classList.remove('active');
+        }
       }
       function openSettingsModal() {
         draftAvatar = profile.avatar || '';
         draftLang = profile.lang || 'ar';
-        draftShowHidden = Boolean(profile.showHidden);
+        draftDarkMode = Boolean(profile.darkMode);
         profileNameInput.value = profile.name || '';
         pinSettingInput.value = profile.pin || '';
         renderDraftSettingsUI();
         profileModal.classList.add('show');
+      }
+      function setThemeImmediately(isDark) {
+        draftDarkMode = isDark;
+        profile.darkMode = isDark;
+        persistProfile();
+        applyTheme();
+        renderDraftSettingsUI();
+      }
+      function setLanguageImmediately(langCode) {
+        draftLang = langCode;
+        profile.lang = langCode;
+        persistProfile();
+        applyLanguage();
+        renderProfileUI();
+        updateWelcomeNoteForProfile();
+        renderNotesList();
+        renderEditor();
+        renderSlots();
+        renderDraftSettingsUI();
       }
       profileBtn.addEventListener('click', openSettingsModal);
       cancelProfileBtn.addEventListener('click', function () {
@@ -2233,16 +2520,16 @@
         if (e.target === profileModal) profileModal.classList.remove('show');
       });
       langArBtn.addEventListener('click', function () {
-        draftLang = 'ar';
-        renderDraftSettingsUI();
+        setLanguageImmediately('ar');
       });
       langEnBtn.addEventListener('click', function () {
-        draftLang = 'en';
-        renderDraftSettingsUI();
+        setLanguageImmediately('en');
       });
-      showHiddenToggleBtn.addEventListener('click', function () {
-        draftShowHidden = !draftShowHidden;
-        renderDraftSettingsUI();
+      themeLightBtn.addEventListener('click', function () {
+        setThemeImmediately(false);
+      });
+      themeDarkBtn.addEventListener('click', function () {
+        setThemeImmediately(true);
       });
       clearPinBtn.addEventListener('click', function () {
         pinSettingInput.value = '';
@@ -2283,11 +2570,11 @@
         profile.name = profileNameInput.value.trim();
         profile.avatar = draftAvatar;
         profile.lang = draftLang;
-        profile.showHidden = draftShowHidden;
         profile.pin = pinSettingInput.value.trim();
         if (!profile.pin) {
           notes.forEach(function (n) { n.locked = false; });
-          unlockedNoteIds = {};
+          vaultUnlocked = false;
+          updateVaultButtonUI();
         }
         persistProfile();
         applyLanguage();
@@ -2305,6 +2592,7 @@
       });
 
       loadProfile();
+      applyTheme();
       applyLanguage();
       loadNotes();
       loadSlots();
