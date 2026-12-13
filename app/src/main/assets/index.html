@@ -3157,7 +3157,7 @@
           sharedNoteBadge: '📝 ملاحظة مشتركة',
           uploadingMedia: 'جاري الرفع...',
           mediaUploadErr: 'تعذر رفع الملف، تأكد من الاتصال وصلاحيات الرفع',
-          micUnavailable: 'الميكروفون غير متاح هنا، يمكنك اختيار ملف صوتي',
+          micUnavailable: 'الميكروفون غير مفعّل في هذا المتصفح/التطبيق',
           voiceMsgLabel: 'رسالة صوتية',
           recordingCancelled: 'تم إلغاء التسجيل',
           tasksTab: 'المهام اليومية',
@@ -3497,7 +3497,7 @@
           sharedNoteBadge: '📝 Shared Note',
           uploadingMedia: 'Uploading...',
           mediaUploadErr: 'Upload failed, check connection or permissions',
-          micUnavailable: 'Microphone unavailable here, pick an audio file instead',
+          micUnavailable: 'Microphone is not enabled in this browser/app',
           voiceMsgLabel: 'Voice message',
           recordingCancelled: 'Recording cancelled'
         }
@@ -5736,7 +5736,7 @@
       });
 
       chatBackBtn.addEventListener('click', function () {
-        if (typeof chatMediaRecorder !== 'undefined' && chatMediaRecorder && chatMediaRecorder.state === 'recording') {
+        if (typeof isNativeRecording !== 'undefined' && isNativeRecording && window.AndroidRecorder && typeof window.AndroidChatRecorder.cancelRecording === 'function') { try { window.AndroidChatRecorder.cancelRecording(); } catch (e) {} resetChatVoiceUI(); } else if (typeof chatMediaRecorder !== 'undefined' && chatMediaRecorder && chatMediaRecorder.state === 'recording') {
           chatRecCancelFlag = true;
           try { chatMediaRecorder.stop(); } catch (e) { resetChatVoiceUI(); }
         }
@@ -6036,9 +6036,28 @@
       var chatRecTimer = null;
       var chatRecSeconds = 0;
       var chatRecCancelFlag = false;
+      var isNativeRecording = false;
+
+      function startChatRecTimer(onMax) {
+        if (chatRecTimer) clearInterval(chatRecTimer);
+        chatRecSeconds = 0;
+        if (chatVoiceBtn) {
+          chatVoiceBtn.classList.add('recording');
+          chatVoiceBtn.textContent = '⏹️ 0:00';
+        }
+        if (chatVoiceCancelBtn) chatVoiceCancelBtn.style.display = 'inline-flex';
+        chatRecTimer = setInterval(function () {
+          chatRecSeconds++;
+          var m = Math.floor(chatRecSeconds / 60);
+          var s = chatRecSeconds % 60;
+          if (chatVoiceBtn) chatVoiceBtn.textContent = '⏹️ ' + m + ':' + (s < 10 ? '0' : '') + s;
+          if (chatRecSeconds >= 120 && typeof onMax === 'function') onMax();
+        }, 1000);
+      }
 
       function resetChatVoiceUI() {
         if (chatRecTimer) { clearInterval(chatRecTimer); chatRecTimer = null; }
+        isNativeRecording = false;
         if (chatVoiceBtn) {
           chatVoiceBtn.classList.remove('recording');
           chatVoiceBtn.textContent = '🎙️';
@@ -6053,10 +6072,47 @@
         chatMediaRecorder = null;
       }
 
+      function base64ToBlob(b64, mimeType) {
+        var bin = atob(b64);
+        var len = bin.length;
+        var bytes = new Uint8Array(len);
+        for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: mimeType || 'audio/mp4' });
+      }
+
+      window.__onNativeRecordStarted = function () {
+        isNativeRecording = true;
+        startChatRecTimer(function () {
+          if (window.AndroidChatRecorder && typeof window.AndroidChatRecorder.stopRecording === 'function') {
+            window.AndroidChatRecorder.stopRecording();
+          }
+        });
+      };
+
+      window.__onNativeRecordError = function (msg) {
+        resetChatVoiceUI();
+        showToast(msg || t('micUnavailable'));
+      };
+
+      window.__onNativeAudioRecorded = function (b64, durSec) {
+        var finalDur = parseInt(durSec || chatRecSeconds || '0', 10) || 0;
+        resetChatVoiceUI();
+        if (!b64) return;
+        try {
+          var blob = base64ToBlob(b64, 'audio/mp4');
+          uploadAndSendChatAudio(blob, 'voice_' + Date.now() + '.m4a', 'audio/mp4', finalDur);
+        } catch (e) {
+          showToast(t('mediaUploadErr'));
+        }
+      };
+
       if (chatVoiceCancelBtn) {
         chatVoiceCancelBtn.addEventListener('click', function () {
           chatRecCancelFlag = true;
-          if (chatMediaRecorder && chatMediaRecorder.state !== 'inactive') {
+          if (isNativeRecording && window.AndroidChatRecorder && typeof window.AndroidChatRecorder.cancelRecording === 'function') {
+            try { window.AndroidChatRecorder.cancelRecording(); } catch (e) {}
+            resetChatVoiceUI();
+          } else if (chatMediaRecorder && chatMediaRecorder.state !== 'inactive') {
             try { chatMediaRecorder.stop(); } catch (e) { resetChatVoiceUI(); }
           } else {
             resetChatVoiceUI();
@@ -6067,17 +6123,26 @@
 
       if (chatVoiceBtn) {
         chatVoiceBtn.addEventListener('click', async function () {
+          if (isNativeRecording && window.AndroidChatRecorder && typeof window.AndroidChatRecorder.stopRecording === 'function') {
+            try { window.AndroidChatRecorder.stopRecording(); } catch (e) { resetChatVoiceUI(); }
+            return;
+          }
           if (chatMediaRecorder && chatMediaRecorder.state === 'recording') {
             chatRecCancelFlag = false;
             try { chatMediaRecorder.stop(); } catch (e) { resetChatVoiceUI(); }
             return;
           }
+          if (window.AndroidChatRecorder && typeof window.AndroidChatRecorder.startRecording === 'function') {
+            try {
+              window.AndroidChatRecorder.startRecording();
+            } catch (e) {
+              resetChatVoiceUI();
+              showToast(t('micUnavailable'));
+            }
+            return;
+          }
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
             showToast(t('micUnavailable'));
-            if (chatAudioFallbackInput) {
-              chatAudioFallbackInput.value = '';
-              chatAudioFallbackInput.click();
-            }
             return;
           }
           try {
@@ -6091,7 +6156,6 @@
               }
             }
             chatAudioChunks = [];
-            chatRecSeconds = 0;
             chatRecCancelFlag = false;
             chatMediaRecorder = mime ? new MediaRecorder(chatAudioStream, { mimeType: mime }) : new MediaRecorder(chatAudioStream);
             chatMediaRecorder.ondataavailable = function (ev) {
@@ -6109,25 +6173,12 @@
               uploadAndSendChatAudio(audioBlob, 'voice_' + Date.now() + '.' + ext, finalMime, recordedSec);
             };
             chatMediaRecorder.start();
-            chatVoiceBtn.classList.add('recording');
-            chatVoiceBtn.textContent = '⏹️ 0:00';
-            if (chatVoiceCancelBtn) chatVoiceCancelBtn.style.display = 'inline-flex';
-            chatRecTimer = setInterval(function () {
-              chatRecSeconds++;
-              var m = Math.floor(chatRecSeconds / 60);
-              var s = chatRecSeconds % 60;
-              if (chatVoiceBtn) chatVoiceBtn.textContent = '⏹️ ' + m + ':' + (s < 10 ? '0' : '') + s;
-              if (chatRecSeconds >= 120 && chatMediaRecorder && chatMediaRecorder.state === 'recording') {
-                chatMediaRecorder.stop();
-              }
-            }, 1000);
+            startChatRecTimer(function () {
+              if (chatMediaRecorder && chatMediaRecorder.state === 'recording') chatMediaRecorder.stop();
+            });
           } catch (err) {
             resetChatVoiceUI();
             showToast(t('micUnavailable'));
-            if (chatAudioFallbackInput) {
-              chatAudioFallbackInput.value = '';
-              chatAudioFallbackInput.click();
-            }
           }
         });
       }
