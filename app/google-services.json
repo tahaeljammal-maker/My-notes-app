@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "152060841417",
+    "project_id": "vaunter-xp",
+    "storage_bucket": "vaunter-xp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:152060841417:android:96739ecdbe02a24b7dac18",
+        "android_client_info": {
+          "package_name": "com.mynotes.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFAQFkj3HzulwTbg-T1rnl1ke3L-2arck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
