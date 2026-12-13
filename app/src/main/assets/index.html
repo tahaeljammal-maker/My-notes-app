@@ -4407,22 +4407,48 @@
         var d = new Date(Date.now() + (offsetDays || 0) * 86400000);
         return d.toISOString().slice(0, 10);
       }
-      async function awFetch(path, method, body) {
+      var _httpCbSeq = 0;
+      function awFetch(path, method, body) {
+        var url = APPWRITE_ENDPOINT + path;
+        var m = method || 'GET';
+        var payload = body ? JSON.stringify(body) : '';
+        if (window.AndroidHttp && typeof window.AndroidHttp.request === 'function') {
+          return new Promise(function (resolve, reject) {
+            var cbName = '__awHttpCb_' + (++_httpCbSeq);
+            window[cbName] = function (status, rawText) {
+              try { delete window[cbName]; } catch (e) {}
+              var data = {};
+              try { data = rawText ? JSON.parse(rawText) : {}; } catch (e) {}
+              if (status >= 200 && status < 300) {
+                resolve(data);
+              } else {
+                reject(new Error(data.message || ('HTTP ' + status)));
+              }
+            };
+            try {
+              window.AndroidHttp.request(url, m, APPWRITE_PROJECT_ID, payload, cbName);
+            } catch (e) {
+              try { delete window[cbName]; } catch (err) {}
+              reject(e);
+            }
+          });
+        }
         var opts = {
-          method: method || 'GET',
+          method: m,
           headers: {
             'Content-Type': 'application/json',
             'X-Appwrite-Project': APPWRITE_PROJECT_ID
           }
         };
-        if (body) opts.body = JSON.stringify(body);
-        var res = await fetch(APPWRITE_ENDPOINT + path, opts);
-        var data = {};
-        try { data = await res.json(); } catch (e) {}
-        if (!res.ok) {
-          throw new Error(data.message || ('HTTP ' + res.status));
-        }
-        return data;
+        if (payload) opts.body = payload;
+        return fetch(url, opts).then(async function (res) {
+          var data = {};
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok) {
+            throw new Error(data.message || ('HTTP ' + res.status));
+          }
+          return data;
+        });
       }
       async function awListRows(tableId, queries) {
         var qs = '';
