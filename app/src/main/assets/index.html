@@ -475,6 +475,7 @@
     }
     .main {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -482,6 +483,7 @@
     }
     .editor-card {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -762,12 +764,39 @@
     }
     .empty-state.show { display: flex; }
     .editor-footer {
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-top: 1px solid #f1f5f9;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-size: 11px;
       color: #94a3b8;
+    }
+    .editor-footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .save-note-btn {
+      border: 1.5px solid #facc15;
+      background: #090c14;
+      color: #fde047;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      flex-shrink: 0;
+    }
+    .save-note-btn:active {
+      transform: scale(0.96);
     }
     .c-slate-border { border-inline-start-color: #cbd5e1; }
     .c-amber-border { border-inline-start-color: #fbbf24; }
@@ -784,6 +813,7 @@
     .tasks-view {
       display: none;
       flex: 1;
+      min-height: 0;
       flex-direction: column;
       overflow: hidden;
       background: #f8fafc;
@@ -791,6 +821,7 @@
     .tasks-view.show { display: flex; }
     .tasks-container {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       max-width: 760px;
@@ -885,6 +916,7 @@
     }
     .slots-list {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -1929,6 +1961,561 @@
       border-color: #334155;
       color: #f1f5f9;
     }
+
+    /* === CYBER NAVY + GAMIFIED XP THEME === */
+    html.dark body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+        #070b17;
+      color: #f1f5f9;
+    }
+    html.dark .app-shell {
+      background: transparent;
+    }
+    html.dark .header {
+      background: rgba(11, 16, 34, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+    }
+    html.dark .app-title {
+      background: linear-gradient(90deg, #fcd34d, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+    .new-btn {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .new-btn:active { transform: scale(0.97); }
+    html.dark .profile-btn {
+      border: 2px solid rgba(192, 132, 252, 0.7);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+    }
+
+    /* XP & Streak HUD Strip */
+    .xp-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    html.dark .xp-hud {
+      background: rgba(13, 19, 40, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+    }
+    .xp-lvl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.45);
+      flex-shrink: 0;
+    }
+    .xp-bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .xp-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+    .xp-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+    }
+    html.dark .xp-track {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+    }
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #f59e0b, #fde047);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+      transition: width 0.35s ease;
+    }
+    .xp-streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.45);
+      flex-shrink: 0;
+    }
+
+    
+    /* Ask Ahmad AI Assistant View */
+    .ahmad-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .ahmad-view.show { display: flex; }
+    html.dark .ahmad-view { background: transparent; }
+    .ahmad-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .ahmad-shell {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    html.dark .ahmad-shell {
+      background: rgba(15, 22, 46, 0.84);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+    .ahmad-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    html.dark .ahmad-header { border-color: rgba(168, 85, 247, 0.25); }
+    .ahmad-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ahmad-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed, #f59e0b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+      flex-shrink: 0;
+    }
+    .ahmad-mode-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      flex-shrink: 0;
+    }
+    html.dark .ahmad-mode-pill {
+      background: #090c14;
+      color: #fde047;
+      border-color: #facc15;
+    }
+    .ahmad-messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ahmad-bubble {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .ahmad-bubble.user {
+      align-self: flex-start;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #0f172a;
+    }
+    .ahmad-bubble.ai {
+      align-self: flex-end;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    html.dark .ahmad-bubble.user {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(245, 158, 11, 0.16));
+      border-color: rgba(250, 204, 21, 0.5);
+      color: #fef3c7;
+    }
+    html.dark .ahmad-bubble.ai {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(15, 23, 42, 0.85));
+      border-color: rgba(168, 85, 247, 0.42);
+      color: #f1f5f9;
+    }
+    .ahmad-chips {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      border-top: 1px solid #f1f5f9;
+      flex-shrink: 0;
+    }
+    html.dark .ahmad-chips { border-color: rgba(168, 85, 247, 0.2); }
+    .ahmad-chip {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html.dark .ahmad-chip {
+      background: #0a0d16;
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #e2e8f0;
+    }
+    .ahmad-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid #f1f5f9;
+      flex-shrink: 0;
+    }
+    .ahmad-mic-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    html.dark .ahmad-mic-btn {
+      background: #0a0d16;
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #f1f5f9;
+    }
+    .ahmad-mic-btn.listening {
+      background: #e11d48 !important;
+      border-color: #fb7185 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.55);
+    }
+    .ahmad-bubble-speak {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.15);
+      color: inherit;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    html.dark .ahmad-bubble-speak {
+      background: rgba(9, 12, 20, 0.65);
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #fde68a;
+    }
+    .ahmad-auto-tts-btn {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html.dark .ahmad-auto-tts-btn {
+      background: #0a0d16;
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #cbd5e1;
+    }
+    .ahmad-menu-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html.dark .ahmad-menu-btn {
+      background: #0a0d16;
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #f1f5f9;
+    }
+    .ahmad-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .ahmad-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: start;
+    }
+    html.dark .ahmad-history-item {
+      background: #0a0d16;
+      border-color: rgba(168, 85, 247, 0.3);
+      color: #f1f5f9;
+    }
+    .ahmad-history-item.active {
+      border-color: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+    .ahmad-auto-tts-btn.on {
+      border-color: #facc15 !important;
+      color: #fde047 !important;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+    html.dark .ahmad-input-bar { border-color: rgba(168, 85, 247, 0.25); }
+
+    /* Bottom Navigation Bar */
+    .mode-bar {
+      order: 99;
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+      border-bottom: none;
+      border-top: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+    }
+    html.dark .mode-bar {
+      background: rgba(11, 16, 34, 0.92);
+      border-top: 1px solid rgba(168, 85, 247, 0.32);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    }
+    .mode-bar .mode-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 6px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .mode-tab-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+    .mode-tab .tab-badge {
+      position: absolute;
+      top: 3px;
+      inset-inline-end: 18%;
+      font-size: 10px;
+      padding: 1px 5px;
+    }
+    html.dark .mode-bar .mode-tab {
+      color: #94a3b8;
+      background: transparent;
+    }
+    html.dark .mode-bar .mode-tab.active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(245, 158, 11, 0.18));
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      color: #fde68a;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.28);
+    }
+
+    /* Cyber Navy Glass Cards & Chat */
+    html.dark .main {
+      background: transparent;
+    }
+    html.dark .sidebar {
+      background: rgba(11, 16, 34, 0.96);
+      backdrop-filter: blur(16px);
+      border-color: rgba(168, 85, 247, 0.28);
+    }
+    html.dark .editor-card {
+      background: rgba(15, 22, 46, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .note-item {
+      background: rgba(15, 22, 46, 0.72);
+      border-color: rgba(168, 85, 247, 0.22);
+    }
+    html.dark .note-item.pinned {
+      background: linear-gradient(135deg, #090c14 0%, #141824 100%);
+      border-color: #facc15;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.22);
+    }
+    html.dark .note-item.active {
+      background: linear-gradient(135deg, #090c14 0%, #181c2b 100%);
+      border-color: #fde047;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.34);
+    }
+    html.dark .note-item.pinned .pin-star,
+    .pin-star {
+      color: #facc15;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
+    }
+    html.dark .action-btn.pinned {
+      background: #090c14 !important;
+      border: 1.5px solid #facc15 !important;
+      color: #fde047 !important;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+    html.dark .tasks-view,
+    html.dark .friends-view {
+      background: transparent;
+    }
+    html.dark .slot-card,
+    html.dark .friends-card,
+    html.dark .chat-shell,
+    html.dark .modal-box {
+      background: rgba(15, 22, 46, 0.84);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+    html.dark .friend-row-btn {
+      background: rgba(11, 16, 34, 0.75);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+    }
+    html.dark .friend-avatar-circle {
+      background: linear-gradient(135deg, #a855f7, #f59e0b);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.45);
+    }
+    html.dark .chat-bubble.me {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.22));
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+    }
+    html.dark .chat-bubble.them {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(30, 41, 59, 0.8));
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #f1f5f9;
+    }
+    html.dark .media-dock {
+      background: rgba(15, 22, 46, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    html.dark .read-aloud-btn {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Fix Settings pill/button colors in Dark Mode (sleek black + crisp off-white) & lock horizontal swipe */
+    html, body, .app-shell, .workspace, .tasks-view, .friends-view, .modal-overlay {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+      overscroll-behavior-x: none !important;
+    }
+    .modal-box, .settings-modal-box {
+      max-width: calc(100vw - 24px);
+      overflow-x: hidden;
+    }
+    html.dark .lang-pills,
+    html.dark .small-btn,
+    html.dark .btn-cancel,
+    html.dark .action-btn,
+    html.dark .alarm-toggle {
+      background: #0a0d16 !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .lang-pill {
+      background: transparent !important;
+      color: #94a3b8 !important;
+    }
+    html.dark .lang-pill.active,
+    html.dark .small-btn.primary {
+      background: #f8fafc !important;
+      border-color: #f8fafc !important;
+      color: #090d16 !important;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(248, 250, 252, 0.18);
+    }
+    html.dark .small-btn.danger,
+    html.dark .action-btn.danger {
+      background: #0a0d16 !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+      color: #fda4af !important;
+    }
   </style>
 </head>
 <body>
@@ -1953,15 +2540,37 @@
         </button>
       </div>
     </header>
+    <div id="xpHud" class="xp-hud">
+      <span id="xpLevelBadge" class="xp-lvl-pill">LVL 1</span>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-meta">
+          <span id="xpLabelText">XP</span>
+          <span id="xpCounterText">0 / 100</span>
+        </div>
+        <div class="xp-track"><div id="xpFillBar" class="xp-fill"></div></div>
+      </div>
+      <span id="xpStreakPill" class="xp-streak-pill">🔥 0</span>
+    </div>
 
     <!-- Mode Tabs: Notes vs Daily Tasks -->
     <nav class="mode-bar">
-      <button id="tabNotesBtn" type="button" class="mode-tab active">الملاحظات</button>
+      <button id="tabNotesBtn" type="button" class="mode-tab active">
+        <span class="mode-tab-icon">📝</span>
+        <span id="tabNotesText">الملاحظات</span>
+      </button>
       <button id="tabTasksBtn" type="button" class="mode-tab">
+        <span class="mode-tab-icon">⚔️</span>
         <span id="tabTasksText">المهام اليومية</span>
         <span id="pendingTasksBadge" class="tab-badge">0</span>
       </button>
-      <button id="tabFriendsBtn" type="button" class="mode-tab">الأصدقاء</button>
+      <button id="tabFriendsBtn" type="button" class="mode-tab">
+        <span class="mode-tab-icon">🛡️</span>
+        <span id="tabFriendsText">الأصدقاء</span>
+      </button>
+      <button id="tabAhmadBtn" type="button" class="mode-tab">
+        <span class="mode-tab-icon">🤖</span>
+        <span id="tabAhmadText">اسأل أحمد</span>
+      </button>
     </nav>
 
     <!-- Notes Workspace -->
@@ -2046,8 +2655,11 @@
             <button id="emptyNewNoteBtn" type="button" class="new-btn">+ ملاحظة جديدة</button>
           </div>
           <div id="editorFooter" class="editor-footer">
-            <span id="wordCharCount">0 كلمة · 0 حرف</span>
-            <span id="lastUpdatedLabel">الآن</span>
+            <div class="editor-footer-meta">
+              <span id="wordCharCount">0 كلمة · 0 حرف</span>
+              <span id="lastUpdatedLabel">الآن</span>
+            </div>
+            <button id="saveNoteBtn" type="button" class="save-note-btn">💾 <span id="saveNoteBtnText">حفظ</span></button>
           </div>
         </div>
       </main>
@@ -2140,6 +2752,57 @@
       </div>
     </section>
 
+    <!-- Ask Ahmad AI Assistant View -->
+    <section id="ahmadView" class="ahmad-view">
+      <div class="ahmad-container">
+        <div class="ahmad-shell">
+          <div class="ahmad-header">
+            <div class="ahmad-title-wrap">
+              <div class="ahmad-avatar">🤖</div>
+              <div>
+                <div id="ahmadNameTitle" style="font-weight:800;font-size:15px;">أحمد — مساعدك الذكي</div>
+                <div id="ahmadSubTitle" style="font-size:11px;opacity:0.7;">يفهم ملاحظاتك ومهامك والـ XP</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="ahmadModeBadge" class="ahmad-mode-pill">⚡ أوفلاين ذكي</span>
+              <button id="ahmadHistoryBtn" type="button" class="ahmad-menu-btn" aria-label="سجل المحادثات">⋮</button>
+            </div>
+          </div>
+          <div id="ahmadMessagesEl" class="ahmad-messages"></div>
+          <div id="ahmadChipsBar" class="ahmad-chips">
+            <button type="button" class="ahmad-chip" data-ahmad-q="شو مهامي المتبقية اليوم؟">📋 مهامي المتبقية</button>
+            <button type="button" class="ahmad-chip" data-ahmad-q="كم XP باقيلي لأطلع ليفل؟">📊 حسابي والـ XP</button>
+            <button type="button" class="ahmad-chip" data-ahmad-q="لخّص ملاحظاتي">📝 لخّص ملاحظاتي</button>
+            <button type="button" class="ahmad-chip" data-ahmad-q="ثبت لي الملاحظة الثانية">📌 ثبت الملاحظة 2</button>
+            <button type="button" class="ahmad-chip" data-ahmad-q="كيف أقفل ملاحظة؟">🔒 كيف أقفل ملاحظة؟</button>
+            <button type="button" class="ahmad-chip" data-ahmad-q="كيف أنشئ حساب؟">👤 كيف أنشئ حساب؟</button>
+            <button type="button" class="ahmad-chip" data-ahmad-q="أضف مهمة مراجعة الدرس الساعة 5">➕ أضف مهمة</button>
+            <button type="button" class="ahmad-chip" data-ahmad-q="اكتب ملاحظة فكرة مشروع جديد">✍️ احفظ ملاحظة</button>
+          </div>
+          <div class="ahmad-input-bar">
+            <button id="ahmadMicBtn" type="button" class="ahmad-mic-btn" aria-label="تحدث بالصوت">🎤</button>
+            <input id="ahmadInput" type="text" class="friends-input" placeholder="اسأل أحمد أي شيء عن ملاحظاتك أو مهامك..." />
+            <button id="sendAhmadBtn" type="button" class="new-btn" style="flex-shrink:0;">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Ahmad Chat History Modal -->
+  <div id="ahmadHistoryModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:400px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <h3 id="ahmadHistoryTitle" class="modal-title" style="margin:0;">💬 محادثات أحمد السابقة</h3>
+        <button id="ahmadNewChatModalBtn" type="button" class="small-btn primary">+ محادثة جديدة</button>
+      </div>
+      <div id="ahmadHistoryList" class="ahmad-history-list"></div>
+      <div class="modal-actions">
+        <button id="closeAhmadHistoryBtn" type="button" class="btn-cancel">إغلاق</button>
+      </div>
+    </div>
   </div>
 
   <!-- Delete Note Modal -->
@@ -2228,6 +2891,17 @@
         </div>
       </div>
 
+      <div class="settings-divider">
+        <div class="settings-row" style="margin-bottom:6px;">
+          <span id="ahmadApiLabel" class="settings-row-label">🤖 ذكاء أحمد أونلاين (اختياري)</span>
+        </div>
+        <div class="lang-pills" style="margin-bottom:8px;">
+          <button id="ahmadProvGroqBtn" type="button" class="lang-pill active">Groq</button>
+          <button id="ahmadProvOrBtn" type="button" class="lang-pill">OpenRouter</button>
+        </div>
+        <input id="ahmadApiKeyInput" type="password" class="profile-name-input" style="margin-bottom:6px;direction:ltr;" placeholder="API Key (gsk_... or sk-or-...) — اختياري" />
+        <p id="ahmadApiHint" class="profile-hint" style="margin-bottom:0;">بدون مفتاح يعمل أحمد أوفلاين بملاحظاتك ومهامك. أضف مفتاحاً مجانياً ليعمل بذكاء اصطناعي كامل أونلاين.</p>
+      </div>
       <p id="profileHintText" class="profile-hint">حساب محلي على جهازك فقط — بدون إنترنت أو بريد إلكتروني.</p>
       <div class="modal-actions">
         <button id="cancelProfileBtn" type="button" class="btn-cancel">إلغاء</button>
@@ -2345,7 +3019,7 @@
           signupTab: 'حساب جديد',
           loginBtn: 'تسجيل الدخول',
           signupBtn: 'إنشاء حساب',
-          usernamePh: 'اسم المستخدم (مثال: طه)...',
+          usernamePh: 'اسم المستخدم...',
           emailPh: 'البريد الإلكتروني...',
           passwordPh: 'كلمة المرور (8 أحرف على الأقل)...',
           friendCodeLabel: 'كود الصداقة الخاص بك:',
@@ -2360,6 +3034,9 @@
           shareNoteBtn: '📝 مشاركة ملاحظة',
           shareNoteTitle: 'اختر ملاحظة لمشاركتها',
           saveNoteToMine: '📥 حفظ في ملاحظاتي',
+          saveNoteBtn: 'حفظ',
+          noteEmptyWarn: 'الملاحظة فارغة! اكتب شيئاً قبل الحفظ',
+          noteSavedXp: 'تم حفظ الملاحظة (+50 XP)',
           noteSavedLocal: 'تم حفظ الملاحظة في مفكرتك!',
           chatInputPh: 'اكتب رسالة...',
           sendBtn: 'إرسال',
@@ -2513,8 +3190,8 @@
           settingsSaved: 'تم حفظ الإعدادات',
           hello: 'أهلاً ',
           welcomeDefaultTitle: 'أهلاً بك في Vaunter XP!',
-          welcomeDefaultBody: 'اكتب ملاحظاتك هنا وسيتم حفظها تلقائياً على جهازك بدون الحاجة للإنترنت.',
-          welcomeNamedBody: 'ما يدور في عقلك اكتبه في المفكرة... يتم حفظ ملاحظاتك تلقائياً على جهازك بدون الحاجة للإنترنت.'
+          welcomeDefaultBody: 'اكتب ملاحظاتك هنا وسيتم حفظها تلقائياً بدون إنترنت. كل ملاحظة تكتبها تعطيك 50 XP، وكل يوم ستريك 🔥 يعطيك 100 XP لرفع مستواك (LVL)!',
+          welcomeNamedBody: 'ما يدور في عقلك اكتبه في المفكرة... كل ملاحظة تكتبها تعطيك 50 XP، وكل يوم ستريك 🔥 يعطيك 100 XP يرفع لك ليفلك (LVL) تلقائياً!'
         },
         en: {
           appTitle: 'Vaunter XP',
@@ -2665,8 +3342,8 @@
           settingsSaved: 'Settings saved',
           hello: 'Hello ',
           welcomeDefaultTitle: 'Welcome to Vaunter XP!',
-          welcomeDefaultBody: 'Write your notes here and they will auto-save offline on your device.',
-          welcomeNamedBody: 'Write what is on your mind in your notebook... everything saves offline automatically.',
+          welcomeDefaultBody: 'Write your notes here and they auto-save offline. Every note earns +50 XP, and every daily streak 🔥 earns +100 XP to level up your LVL!',
+          welcomeNamedBody: 'Write what is on your mind... every note earns +50 XP and every daily streak 🔥 gives +100 XP to raise your LVL automatically!',
           friendsTab: 'Friends',
           authTitle: 'Online Friends Account',
           createAcctBtn: 'Create Account',
@@ -2677,7 +3354,7 @@
           signupTab: 'Sign Up',
           loginBtn: 'Log In',
           signupBtn: 'Create Account',
-          usernamePh: 'Username (e.g. Taha)...',
+          usernamePh: 'Username...',
           emailPh: 'Email address...',
           passwordPh: 'Password (min 8 chars)...',
           friendCodeLabel: 'Your Friend Code:',
@@ -2692,6 +3369,9 @@
           shareNoteBtn: '📝 Share Note',
           shareNoteTitle: 'Choose a note to share',
           saveNoteToMine: '📥 Save to My Notes',
+          saveNoteBtn: 'Save',
+          noteEmptyWarn: 'Note is empty! Write something before saving',
+          noteSavedXp: 'Note saved (+50 XP)',
           noteSavedLocal: 'Note saved to your notebook!',
           chatInputPh: 'Write a message...',
           sendBtn: 'Send',
@@ -2715,7 +3395,7 @@
       };
       var notes = [];
       var slots = [];
-      var profile = { name: '', avatar: '', lang: 'ar', darkMode: false, voiceGender: 'male', pin: '' };
+      var profile = { name: '', avatar: '', lang: 'ar', darkMode: true, voiceGender: 'male', pin: '' };
       var draftAvatar = '';
       var draftLang = 'ar';
       var draftDarkMode = false;
@@ -2731,6 +3411,19 @@
       var pendingLockNoteId = null;
 
       var activeNoteId = null;
+      var draftNote = null;
+      function isNoteEmpty(note) {
+        if (!note) return true;
+        var hasTitle = Boolean((note.title || '').trim());
+        var hasBody = Boolean((note.body || '').trim());
+        var hasPhotos = Array.isArray(note.photos) && note.photos.length > 0;
+        var hasAudios = Array.isArray(note.audios) && note.audios.length > 0;
+        return !hasTitle && !hasBody && !hasPhotos && !hasAudios;
+      }
+      function getActiveNote() {
+        if (draftNote && draftNote.id === activeNoteId) return draftNote;
+        return notes.find(function (n) { return n.id === activeNoteId; });
+      }
       var pendingDeleteId = null;
       var searchQuery = '';
       var saveTimeout = null;
@@ -2743,9 +3436,36 @@
       var appTitleEl = document.getElementById('appTitleEl');
       var newBtnText = document.getElementById('newBtnText');
       var tabNotesBtn = document.getElementById('tabNotesBtn');
+      var tabNotesText = document.getElementById('tabNotesText');
+      var tabFriendsText = document.getElementById('tabFriendsText');
+      var xpLevelBadge = document.getElementById('xpLevelBadge');
+      var xpCounterText = document.getElementById('xpCounterText');
+      var xpFillBar = document.getElementById('xpFillBar');
+      var xpStreakPill = document.getElementById('xpStreakPill');
       var tabTasksBtn = document.getElementById('tabTasksBtn');
       var tabTasksText = document.getElementById('tabTasksText');
       var tabFriendsBtn = document.getElementById('tabFriendsBtn');
+      var tabAhmadBtn = document.getElementById('tabAhmadBtn');
+      var tabAhmadText = document.getElementById('tabAhmadText');
+      var ahmadView = document.getElementById('ahmadView');
+      var ahmadNameTitle = document.getElementById('ahmadNameTitle');
+      var ahmadSubTitle = document.getElementById('ahmadSubTitle');
+      var ahmadModeBadge = document.getElementById('ahmadModeBadge');
+      var ahmadMessagesEl = document.getElementById('ahmadMessagesEl');
+      var ahmadChipsBar = document.getElementById('ahmadChipsBar');
+      var ahmadInput = document.getElementById('ahmadInput');
+      var sendAhmadBtn = document.getElementById('sendAhmadBtn');
+      var ahmadMicBtn = document.getElementById('ahmadMicBtn');
+      var ahmadHistoryBtn = document.getElementById('ahmadHistoryBtn');
+      var ahmadHistoryModal = document.getElementById('ahmadHistoryModal');
+      var ahmadHistoryTitle = document.getElementById('ahmadHistoryTitle');
+      var ahmadHistoryList = document.getElementById('ahmadHistoryList');
+      var ahmadNewChatModalBtn = document.getElementById('ahmadNewChatModalBtn');
+      var closeAhmadHistoryBtn = document.getElementById('closeAhmadHistoryBtn');
+      var speechTarget = 'note';
+      var ahmadProvGroqBtn = document.getElementById('ahmadProvGroqBtn');
+      var ahmadProvOrBtn = document.getElementById('ahmadProvOrBtn');
+      var ahmadApiKeyInput = document.getElementById('ahmadApiKeyInput');
       var friendsView = document.getElementById('friendsView');
       var friendsAuthCard = document.getElementById('friendsAuthCard');
       var authCardTitle = document.getElementById('authCardTitle');
@@ -2820,6 +3540,8 @@
       var noteTitleInput = document.getElementById('noteTitleInput');
       var noteBodyInput = document.getElementById('noteBodyInput');
       var wordCharCount = document.getElementById('wordCharCount');
+      var saveNoteBtn = document.getElementById('saveNoteBtn');
+      var saveNoteBtnText = document.getElementById('saveNoteBtnText');
       var lastUpdatedLabel = document.getElementById('lastUpdatedLabel');
       var colorsLabel = document.getElementById('colorsLabel');
       var pinNoteBtn = document.getElementById('pinNoteBtn');
@@ -2937,9 +3659,9 @@
         appTitleEl.textContent = t('appTitle');
         saveStatus.textContent = t('saved');
         newBtnText.textContent = t('newNoteShort');
-        tabNotesBtn.textContent = t('notesTab');
+        tabNotesText.textContent = t('notesTab');
         tabTasksText.textContent = t('tasksTab');
-        tabFriendsBtn.textContent = t('friendsTab');
+        tabFriendsText.textContent = t('friendsTab');
         authCardTitle.textContent = authMode === 'signup' ? t('createAcctBtn') : t('loginBtn');
         onlineAcctSectionLabel.textContent = t('createAcctBtn');
         openOnlineAuthBtn.textContent = t('createAcctOnlineBtn');
@@ -2976,6 +3698,8 @@
         noteTitleInput.placeholder = t('titlePlaceholder');
         noteBodyInput.placeholder = t('bodyPlaceholder');
         emptyNewNoteBtn.textContent = t('emptyBtn');
+        if (saveNoteBtnText) saveNoteBtnText.textContent = t('saveNoteBtn');
+        if (typeof updateAhmadModeUI === 'function') updateAhmadModeUI();
         addSlotBtn.textContent = t('addSlot');
         resetDoneBtn.textContent = t('resetDone');
         deleteModalTitle.textContent = t('deleteTitle');
@@ -3042,7 +3766,7 @@
             }
           }
         } catch (e) {
-          profile = { name: '', avatar: '', lang: 'ar', darkMode: false, voiceGender: 'male', pin: '' };
+          profile = { name: '', avatar: '', lang: 'ar', darkMode: true, voiceGender: 'male', pin: '' };
         }
       }
       function persistProfile() {
@@ -3103,9 +3827,10 @@
       window.onAndroidTTSEnd = function () {
         isSpeaking = false;
         updateReadButtonUI();
+        if (typeof resetAhmadSpeakButtons === 'function') resetAhmadSpeakButtons();
       };
       function startReadingNote() {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note) return;
         var textToRead = [note.title, note.body].filter(Boolean).join('. ').trim();
         if (!textToRead) {
@@ -3149,12 +3874,17 @@
       }
       function switchMode(mode) {
         stopReading();
+        if (ahmadView && ahmadView.classList.contains('show') && mode !== 'ahmad') {
+          if (typeof resetAndArchiveAhmadSession === 'function') resetAndArchiveAhmadSession();
+        }
         tabNotesBtn.classList.remove('active');
         tabTasksBtn.classList.remove('active');
         tabFriendsBtn.classList.remove('active');
+        if (tabAhmadBtn) tabAhmadBtn.classList.remove('active');
         notesWorkspace.classList.add('hidden-view');
         tasksView.classList.remove('show');
         friendsView.classList.remove('show');
+        if (ahmadView) ahmadView.classList.remove('show');
         if (typeof stopChatPolling === 'function') stopChatPolling();
 
         if (mode === 'tasks') {
@@ -3163,6 +3893,7 @@
           toggleSidebarBtn.style.visibility = 'hidden';
           newNoteHeaderBtn.style.display = 'none';
           closeSidebar();
+          if (typeof renderSlots === 'function') renderSlots();
         } else if (mode === 'friends') {
           tabFriendsBtn.classList.add('active');
           friendsView.classList.add('show');
@@ -3170,6 +3901,13 @@
           newNoteHeaderBtn.style.display = 'none';
           closeSidebar();
           if (typeof renderFriendsArea === 'function') renderFriendsArea();
+        } else if (mode === 'ahmad') {
+          if (tabAhmadBtn) tabAhmadBtn.classList.add('active');
+          if (ahmadView) ahmadView.classList.add('show');
+          toggleSidebarBtn.style.visibility = 'hidden';
+          newNoteHeaderBtn.style.display = 'none';
+          closeSidebar();
+          if (typeof initAhmadView === 'function') initAhmadView();
         } else {
           tabNotesBtn.classList.add('active');
           notesWorkspace.classList.remove('hidden-view');
@@ -3180,6 +3918,7 @@
       tabNotesBtn.addEventListener('click', function () { switchMode('notes'); });
       tabTasksBtn.addEventListener('click', function () { switchMode('tasks'); });
       tabFriendsBtn.addEventListener('click', function () { switchMode('friends'); });
+      if (tabAhmadBtn) tabAhmadBtn.addEventListener('click', function () { switchMode('ahmad'); });
 
       // Vault & Notes Logic
       function updateVaultButtonUI() {
@@ -3213,9 +3952,12 @@
             if (Array.isArray(parsed)) notes = parsed;
           }
         } catch (e) { notes = []; }
-        if (notes.length === 0) {
-          var welcome = getWelcomeText(profile.name);
-          notes = [{
+        var welcome = getWelcomeText(profile.name);
+        var welcomeNote = notes.find(function (n) {
+          return Boolean(n && (n.isWelcome || (n.title && (n.title.indexOf('Vaunter XP') !== -1 || n.title.indexOf('مفكرتي') !== -1))));
+        });
+        if (!welcomeNote) {
+          welcomeNote = {
             id: generateId('note_'),
             isWelcome: true,
             title: welcome.title,
@@ -3225,13 +3967,22 @@
             hidden: false,
             locked: false,
             updatedAt: Date.now()
-          }];
+          };
+          notes.unshift(welcomeNote);
+          persistNotes();
+        } else {
+          welcomeNote.isWelcome = true;
+          welcomeNote.title = welcome.title;
+          welcomeNote.body = welcome.body;
+          welcomeNote.pinned = true;
+          welcomeNote.locked = false;
           persistNotes();
         }
         var sorted = getSortedFilteredNotes();
-        activeNoteId = sorted.length > 0 ? sorted[0].id : null;
+        activeNoteId = welcomeNote ? welcomeNote.id : (sorted.length > 0 ? sorted[0].id : null);
       }
       function persistNotes() {
+        if (typeof updateXpHud === 'function') updateXpHud();
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
           saveStatus.textContent = t('saved');
@@ -3293,7 +4044,7 @@
             else if (Array.isArray(note.photos) && note.photos.length > 0) preview = t('photoNotePreview');
             else preview = t('noText');
           }
-          return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active' : '') + '">' +
+          return '<div data-note-id="' + escapeHtml(note.id) + '" class="note-item c-' + escapeHtml(color) + '-border ' + (isActive ? 'active ' : '') + (note.pinned ? 'pinned' : '') + '">' +
             '<div class="note-item-head">' +
               '<span class="note-item-title">' + (isLocked ? '🔒 ' : '') + escapeHtml(title) + '</span>' +
               '<div class="note-item-actions">' +
@@ -3317,7 +4068,7 @@
         lastUpdatedLabel.textContent = t('lastUpdated') + formatDate(note.updatedAt);
       }
       function renderEditor() {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note || !isNoteVisibleInCurrentMode(note)) {
           var fallback = getSortedFilteredNotes();
           if (fallback.length > 0) {
@@ -3355,6 +4106,7 @@
 
         renderNoteAttachments(note);
         updateWordCountAndTime(note);
+        if (noteEditorFields) noteEditorFields.scrollTop = 0;
       }
       function renderNoteAttachments(note) {
         var photos = Array.isArray(note.photos) ? note.photos : [];
@@ -3374,7 +4126,7 @@
         }).join('');
       }
       function createNewNote() {
-        var newNote = {
+        draftNote = {
           id: generateId('note_'),
           title: '',
           body: '',
@@ -3384,26 +4136,49 @@
           locked: false,
           updatedAt: Date.now()
         };
-        notes.unshift(newNote);
-        activeNoteId = newNote.id;
+        activeNoteId = draftNote.id;
         searchQuery = '';
         searchInput.value = '';
         clearSearchBtn.classList.remove('show');
-        persistNotes();
         renderNotesList();
         renderEditor();
         closeSidebar();
         noteTitleInput.focus();
       }
       function handleEditorInput() {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note) return;
         note.title = noteTitleInput.value;
         note.body = noteBodyInput.value;
         note.updatedAt = Date.now();
         updateWordCountAndTime(note);
+        if (draftNote && note.id === draftNote.id) return;
         renderNotesList();
         scheduleSave();
+      }
+      function saveCurrentNote() {
+        var note = getActiveNote();
+        if (!note) return;
+        note.title = noteTitleInput.value;
+        note.body = noteBodyInput.value;
+        if (isNoteEmpty(note)) {
+          showToast(t('noteEmptyWarn'));
+          return;
+        }
+        note.updatedAt = Date.now();
+        if (draftNote && note.id === draftNote.id) {
+          notes.unshift(draftNote);
+          draftNote = null;
+          persistNotes();
+          renderNotesList();
+          renderEditor();
+          showToast(t('noteSavedXp'));
+        } else {
+          persistNotes();
+          renderNotesList();
+          updateWordCountAndTime(note);
+          showToast(t('saved'));
+        }
       }
 
       // Daily Slots & Native Alarm Bridge
@@ -3424,8 +4199,8 @@
             break;
           }
         }
-        if (slots.length === 0) {
-          for (var i = 0; i < DEFAULT_SLOTS; i++) {
+        if (slots.length < DEFAULT_SLOTS) {
+          while (slots.length < DEFAULT_SLOTS) {
             slots.push({ text: '', time: '', alarmOn: false, done: false, hidden: false });
           }
           persistSlots();
@@ -3487,6 +4262,7 @@
         try { localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(taskStreak)); } catch (e) {}
       }
       function renderStreakBadge() {
+        if (typeof updateXpHud === 'function') updateXpHud();
         var c = taskStreak.count || 0;
         var unit = (c === 1) ? t('streakDay') : t('streakDays');
         tasksStreakBadge.textContent = '🔥 ' + c + unit;
@@ -3632,6 +4408,7 @@
           if (slots[ti].time && !slots[ti].alarmOn && (slots[ti].text || '').trim() !== '') {
             slots[ti].alarmOn = true;
             renderSlots();
+      updateXpHud();
             showToast(t('alarmSet') + slots[ti].time);
           } else {
             persistSlots();
@@ -3712,6 +4489,7 @@
       emptyNewNoteBtn.addEventListener('click', createNewNote);
       noteTitleInput.addEventListener('input', handleEditorInput);
       noteBodyInput.addEventListener('input', handleEditorInput);
+      if (saveNoteBtn) saveNoteBtn.addEventListener('click', saveCurrentNote);
       searchInput.addEventListener('input', function (e) {
         searchQuery = e.target.value;
         if (searchQuery.length > 0) clearSearchBtn.classList.add('show');
@@ -3780,6 +4558,7 @@
         var item = e.target.closest('.note-item');
         if (!item) return;
         stopReading();
+        draftNote = null;
         activeNoteId = item.dataset.noteId;
         renderNotesList();
         renderEditor();
@@ -3816,7 +4595,7 @@
       });
       colorButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var note = notes.find(function (n) { return n.id === activeNoteId; });
+          var note = getActiveNote();
           if (!note) return;
           note.color = btn.dataset.color;
           note.updatedAt = Date.now();
@@ -3826,7 +4605,7 @@
         });
       });
       pinNoteBtn.addEventListener('click', function () {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note) return;
         note.pinned = !note.pinned;
         persistNotes();
@@ -3873,7 +4652,7 @@
       notePhotoInput.addEventListener('change', function (e) {
         var files = e.target.files;
         if (!files || files.length === 0) return;
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note) return;
         if (!Array.isArray(note.photos)) note.photos = [];
         Array.prototype.forEach.call(files, function (file) {
@@ -3907,7 +4686,7 @@
       });
       notePhotosGrid.addEventListener('click', function (e) {
         var remBtn = e.target.closest('[data-remove-photo]');
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note || !Array.isArray(note.photos)) return;
         if (remBtn) {
           var idx = parseInt(remBtn.getAttribute('data-remove-photo'), 10);
@@ -3942,7 +4721,7 @@
         return m + ':' + s;
       }
       function saveAudioToActiveNote(dataUrl) {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note || !dataUrl) return;
         if (!Array.isArray(note.audios)) note.audios = [];
         note.audios.push({ src: dataUrl, createdAt: Date.now() });
@@ -4030,7 +4809,7 @@
       noteAudiosList.addEventListener('click', function (e) {
         var delBtn = e.target.closest('[data-remove-audio]');
         if (!delBtn) return;
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note || !Array.isArray(note.audios)) return;
         var idx = parseInt(delBtn.getAttribute('data-remove-audio'), 10);
         note.audios.splice(idx, 1);
@@ -4045,7 +4824,7 @@
       function appendDictatedText(spoken) {
         var clean = (spoken || '').trim();
         if (!clean) return;
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note) return;
         var cur = noteBodyInput.value || '';
         noteBodyInput.value = cur ? (cur + (cur.endsWith('\n') || cur.endsWith(' ') ? '' : ' ') + clean) : clean;
@@ -4053,12 +4832,22 @@
         showToast(t('dictateAdded'));
       }
       window.onAndroidSpeechResult = function (text) {
+        if (ahmadMicBtn) ahmadMicBtn.classList.remove('listening');
+        if (speechTarget === 'ahmad') {
+          speechTarget = 'note';
+          var cleanSpoken = (text || '').trim();
+          if (cleanSpoken && typeof handleSendAhmad === 'function') {
+            handleSendAhmad(cleanSpoken);
+          }
+          return;
+        }
         appendDictatedText(text);
       };
       window.onAndroidSpeechError = function () {
         showToast(t('dictateUnavailable'));
       };
       dictateVoiceBtn.addEventListener('click', function () {
+        speechTarget = 'note';
         var langCode = profile.lang === 'en' ? 'en-US' : 'ar-LB';
         if (window.AndroidSpeech) {
           try {
@@ -4090,7 +4879,7 @@
         else startReadingNote();
       });
       copyNoteBtn.addEventListener('click', function () {
-        var note = notes.find(function (n) { return n.id === activeNoteId; });
+        var note = getActiveNote();
         if (!note) return;
         var textToCopy = [note.title, note.body].filter(Boolean).join('\n\n');
         if (!textToCopy.trim()) { showToast(t('noteEmpty')); return; }
@@ -4974,6 +5763,1014 @@
 
       loadOnlineUser();
       updateSettingsOnlineUI();
+
+      function updateXpHud() {
+        var validNotesCount = notes.filter(function (n) { return !isNoteEmpty(n); }).length;
+        var doneCount = slots.filter(function (s) { return Boolean(s && s.done); }).length;
+        var stCount = (taskStreak && taskStreak.count) ? taskStreak.count : 0;
+        var totalXp = (validNotesCount * 50) + (doneCount * 25) + (stCount * 100);
+        var lvl = 1;
+        var rem = totalXp;
+        var target = 100;
+        while (rem >= target) {
+          rem -= target;
+          lvl++;
+          target = lvl * 100;
+        }
+        var pct = Math.min(100, Math.round((rem / target) * 100));
+        if (xpLevelBadge) xpLevelBadge.textContent = 'LVL ' + lvl;
+        if (xpCounterText) xpCounterText.textContent = rem + ' / ' + target + ' XP';
+        if (xpFillBar) xpFillBar.style.width = pct + '%';
+        if (xpStreakPill) xpStreakPill.textContent = '🔥 ' + stCount;
+      }
+
+
+      // Ask Ahmad AI Assistant (Offline Smart Engine + Optional Online Groq/OpenRouter)
+      var AHMAD_CFG_KEY = 'vaunter_ahmad_ai_v1';
+      var ahmadCfg = { provider: 'groq', apiKey: '' };
+      var ahmadHistory = [];
+      var ahmadGreeted = false;
+      var AHMAD_CHATS_KEY = 'vaunter_ahmad_chats_v1';
+      var ahmadChats = [];
+      var currentAhmadMsgs = [];
+      var currentAhmadChatId = null;
+
+      function loadAhmadChats() {
+        try {
+          var raw = localStorage.getItem(AHMAD_CHATS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) ahmadChats = parsed;
+          }
+        } catch (e) { ahmadChats = []; }
+      }
+      function persistAhmadChats() {
+        try { localStorage.setItem(AHMAD_CHATS_KEY, JSON.stringify(ahmadChats.slice(0, 40))); } catch (e) {}
+      }
+      function saveCurrentAhmadSessionToHistory() {
+        var hasUserMsg = currentAhmadMsgs.some(function (m) { return m.role === 'user'; });
+        if (!hasUserMsg) return;
+        var firstUser = currentAhmadMsgs.find(function (m) { return m.role === 'user'; });
+        var titleTxt = (firstUser ? firstUser.text : 'محادثة').trim().slice(0, 42);
+        if (currentAhmadChatId) {
+          var existing = ahmadChats.find(function (c) { return c.id === currentAhmadChatId; });
+          if (existing) {
+            existing.title = titleTxt;
+            existing.updatedAt = Date.now();
+            existing.messages = currentAhmadMsgs.slice();
+            ahmadChats = [existing].concat(ahmadChats.filter(function (c) { return c.id !== existing.id; }));
+            persistAhmadChats();
+            return;
+          }
+        }
+        currentAhmadChatId = generateId('ach_');
+        ahmadChats.unshift({
+          id: currentAhmadChatId,
+          title: titleTxt,
+          updatedAt: Date.now(),
+          messages: currentAhmadMsgs.slice()
+        });
+        persistAhmadChats();
+      }
+      function resetAndArchiveAhmadSession() {
+        saveCurrentAhmadSessionToHistory();
+        currentAhmadMsgs = [];
+        currentAhmadChatId = null;
+        ahmadHistory = [];
+        ahmadGreeted = false;
+        if (ahmadMessagesEl) ahmadMessagesEl.innerHTML = '';
+        if (typeof resetAhmadSpeakButtons === 'function') resetAhmadSpeakButtons();
+      }
+      function openSavedAhmadChat(chatId) {
+        var target = ahmadChats.find(function (c) { return c.id === chatId; });
+        if (!target) return;
+        saveCurrentAhmadSessionToHistory();
+        currentAhmadChatId = target.id;
+        currentAhmadMsgs = Array.isArray(target.messages) ? target.messages.map(function (m) { return { role: m.role, text: m.text }; }) : [];
+        ahmadHistory = currentAhmadMsgs.map(function (m) {
+          return { role: m.role === 'user' ? 'user' : 'assistant', content: m.text };
+        });
+        ahmadGreeted = true;
+        if (ahmadMessagesEl) ahmadMessagesEl.innerHTML = '';
+        currentAhmadMsgs.forEach(function (m) {
+          appendAhmadBubble(m.role, m.text, true);
+        });
+        if (ahmadHistoryModal) ahmadHistoryModal.classList.remove('show');
+      }
+      function renderAhmadHistoryModal() {
+        if (!ahmadHistoryList) return;
+        var isEn = profile.lang === 'en';
+        if (ahmadHistoryTitle) ahmadHistoryTitle.textContent = isEn ? '💬 Ahmad Chat History' : '💬 محادثات أحمد السابقة';
+        if (ahmadNewChatModalBtn) ahmadNewChatModalBtn.textContent = isEn ? '+ New Chat' : '+ محادثة جديدة';
+        if (closeAhmadHistoryBtn) closeAhmadHistoryBtn.textContent = isEn ? 'Close' : 'إغلاق';
+        ahmadHistoryList.innerHTML = '';
+        if (ahmadChats.length === 0) {
+          var emp = document.createElement('div');
+          emp.style.textAlign = 'center';
+          emp.style.padding = '20px';
+          emp.style.fontSize = '13px';
+          emp.style.opacity = '0.7';
+          emp.textContent = isEn ? 'No saved chats yet. Your conversations save automatically when you leave Ahmad.' : 'لا توجد محادثات محفوظة بعد. تُحفظ محادثاتك تلقائياً بمجرد خروجك من نافذة أحمد.';
+          ahmadHistoryList.appendChild(emp);
+          return;
+        }
+        ahmadChats.forEach(function (chat) {
+          var row = document.createElement('div');
+          row.className = 'ahmad-history-item' + (chat.id === currentAhmadChatId ? ' active' : '');
+          var info = document.createElement('div');
+          info.style.flex = '1';
+          info.style.minWidth = '0';
+          var ttl = document.createElement('div');
+          ttl.style.fontWeight = '800';
+          ttl.style.fontSize = '13.5px';
+          ttl.style.overflow = 'hidden';
+          ttl.style.textOverflow = 'ellipsis';
+          ttl.style.whiteSpace = 'nowrap';
+          ttl.textContent = chat.title || (isEn ? 'Chat' : 'محادثة');
+          var meta = document.createElement('div');
+          meta.style.fontSize = '11px';
+          meta.style.opacity = '0.7';
+          var cnt = Array.isArray(chat.messages) ? chat.messages.length : 0;
+          meta.textContent = formatDate(chat.updatedAt) + ' · ' + cnt + (isEn ? ' msgs' : ' رسالة');
+          info.appendChild(ttl);
+          info.appendChild(meta);
+          info.addEventListener('click', function () {
+            openSavedAhmadChat(chat.id);
+          });
+
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'list-delete-btn';
+          del.textContent = '✕';
+          del.addEventListener('click', function (e) {
+            e.stopPropagation();
+            ahmadChats = ahmadChats.filter(function (c) { return c.id !== chat.id; });
+            if (currentAhmadChatId === chat.id) currentAhmadChatId = null;
+            persistAhmadChats();
+            renderAhmadHistoryModal();
+          });
+
+          row.appendChild(info);
+          row.appendChild(del);
+          ahmadHistoryList.appendChild(row);
+        });
+      }
+      if (ahmadHistoryBtn) ahmadHistoryBtn.addEventListener('click', function () {
+        saveCurrentAhmadSessionToHistory();
+        renderAhmadHistoryModal();
+        if (ahmadHistoryModal) ahmadHistoryModal.classList.add('show');
+      });
+      if (closeAhmadHistoryBtn) closeAhmadHistoryBtn.addEventListener('click', function () {
+        if (ahmadHistoryModal) ahmadHistoryModal.classList.remove('show');
+      });
+      if (ahmadHistoryModal) ahmadHistoryModal.addEventListener('click', function (e) {
+        if (e.target === ahmadHistoryModal) ahmadHistoryModal.classList.remove('show');
+      });
+      if (ahmadNewChatModalBtn) ahmadNewChatModalBtn.addEventListener('click', function () {
+        resetAndArchiveAhmadSession();
+        initAhmadView();
+        if (ahmadHistoryModal) ahmadHistoryModal.classList.remove('show');
+      });
+      loadAhmadChats();
+
+      function loadAhmadCfg() {
+        try {
+          var raw = localStorage.getItem(AHMAD_CFG_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              ahmadCfg.provider = p.provider === 'openrouter' ? 'openrouter' : 'groq';
+              ahmadCfg.apiKey = (p.apiKey || '').trim();
+            }
+          }
+        } catch (e) {}
+        updateAhmadModeUI();
+      }
+      function saveAhmadCfg() {
+        try { localStorage.setItem(AHMAD_CFG_KEY, JSON.stringify(ahmadCfg)); } catch (e) {}
+        updateAhmadModeUI();
+      }
+      function updateAhmadModeUI() {
+        var isEn = profile.lang === 'en';
+        if (tabAhmadText) tabAhmadText.textContent = isEn ? 'Ask Ahmad' : 'اسأل أحمد';
+        if (ahmadNameTitle) ahmadNameTitle.textContent = isEn ? 'Ahmad — Smart Assistant' : 'أحمد — مساعدك الذكي';
+        if (ahmadSubTitle) ahmadSubTitle.textContent = isEn ? 'Knows your notes, tasks & XP' : 'يفهم ملاحظاتك ومهامك والـ XP';
+        if (ahmadInput) ahmadInput.placeholder = isEn ? 'Ask Ahmad about your notes, tasks, or XP...' : 'اسأل أحمد أي شيء عن ملاحظاتك أو مهامك...';
+        if (sendAhmadBtn) sendAhmadBtn.textContent = isEn ? 'Send' : 'إرسال';
+        if (ahmadModeBadge) {
+          if (ahmadCfg.apiKey) {
+            ahmadModeBadge.textContent = isEn ? '🌐 Online AI' : '🌐 أونلاين ذكي';
+          } else {
+            ahmadModeBadge.textContent = isEn ? '⚡ Smart Offline' : '⚡ أوفلاين ذكي';
+          }
+        }
+        if (ahmadProvGroqBtn && ahmadProvOrBtn) {
+          ahmadProvGroqBtn.classList.toggle('active', ahmadCfg.provider !== 'openrouter');
+          ahmadProvOrBtn.classList.toggle('active', ahmadCfg.provider === 'openrouter');
+        }
+        if (ahmadApiKeyInput && document.activeElement !== ahmadApiKeyInput) {
+          ahmadApiKeyInput.value = ahmadCfg.apiKey || '';
+        }
+      }
+      if (ahmadProvGroqBtn) ahmadProvGroqBtn.addEventListener('click', function () {
+        ahmadCfg.provider = 'groq';
+        saveAhmadCfg();
+      });
+      if (ahmadProvOrBtn) ahmadProvOrBtn.addEventListener('click', function () {
+        ahmadCfg.provider = 'openrouter';
+        saveAhmadCfg();
+      });
+      if (ahmadApiKeyInput) ahmadApiKeyInput.addEventListener('change', function () {
+        ahmadCfg.apiKey = (ahmadApiKeyInput.value || '').trim();
+        saveAhmadCfg();
+      });
+
+      var ahmadContext = { lastNoteId: null, lastTaskIndex: -1 };
+      var activeAhmadSpeakBtn = null;
+
+      function resetAhmadSpeakButtons() {
+        if (activeAhmadSpeakBtn) {
+          activeAhmadSpeakBtn.textContent = profile.lang === 'en' ? '🔊 Listen' : '🔊 استماع';
+          activeAhmadSpeakBtn = null;
+        }
+      }
+
+      function cleanTextForSpeech(raw) {
+        return (raw || '')
+          .replace(/[•★✓✕⚡🤖📋📊📝➕✍️📌🔒👤🌐🎨⏱️📚🌿💻💡🧩🎉⏳✅🕒📅🧮📏⚖️🌡️⚠️🔊⏹️🔇🎤]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function speakAhmadText(rawText, btnEl) {
+        if (activeAhmadSpeakBtn && activeAhmadSpeakBtn === btnEl) {
+          stopReading();
+          resetAhmadSpeakButtons();
+          return;
+        }
+        var clean = cleanTextForSpeech(rawText) || (rawText || '').trim();
+        if (!clean) return;
+        stopReading();
+        resetAhmadSpeakButtons();
+
+        var hasAr = /[\u0600-\u06FF]/.test(clean);
+        var langCode = hasAr ? 'ar' : 'en';
+
+        if (btnEl) {
+          activeAhmadSpeakBtn = btnEl;
+          btnEl.textContent = profile.lang === 'en' ? '⏹️ Stop' : '⏹️ إيقاف';
+        }
+
+        if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+          try {
+            window.AndroidTTS.speak(clean, langCode, profile.voiceGender || 'male');
+            return;
+          } catch (e) {}
+        }
+        if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
+          try {
+            window.speechSynthesis.cancel();
+            if (typeof window.speechSynthesis.resume === 'function') window.speechSynthesis.resume();
+            var utter = new SpeechSynthesisUtterance(clean);
+            utter.lang = hasAr ? 'ar-SA' : 'en-US';
+            var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+            if (voices && voices.length > 0) {
+              var matchV = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(langCode) === 0; });
+              if (matchV) utter.voice = matchV;
+            }
+            utter.rate = 1.0;
+            utter.pitch = (profile.voiceGender === 'female') ? 1.15 : 0.9;
+            utter.onend = resetAhmadSpeakButtons;
+            utter.onerror = resetAhmadSpeakButtons;
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch (e) {}
+        }
+        resetAhmadSpeakButtons();
+        showToast(t('ttsUnavailable'));
+      }
+
+      if (ahmadMicBtn) {
+        ahmadMicBtn.addEventListener('click', function () {
+          var langCode = profile.lang === 'en' ? 'en-US' : 'ar-LB';
+          speechTarget = 'ahmad';
+          if (window.AndroidSpeech && typeof window.AndroidSpeech.startDictation === 'function') {
+            try {
+              ahmadMicBtn.classList.add('listening');
+              window.AndroidSpeech.startDictation(langCode);
+              return;
+            } catch (e) {}
+          }
+          var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SpeechRec) {
+            try {
+              var rec = new SpeechRec();
+              rec.lang = langCode;
+              rec.interimResults = false;
+              ahmadMicBtn.classList.add('listening');
+              rec.onresult = function (ev) {
+                ahmadMicBtn.classList.remove('listening');
+                if (ev.results && ev.results[0] && ev.results[0][0]) {
+                  handleSendAhmad(ev.results[0][0].transcript);
+                }
+              };
+              rec.onerror = function () {
+                ahmadMicBtn.classList.remove('listening');
+                showToast(t('dictateUnavailable'));
+              };
+              rec.onend = function () { ahmadMicBtn.classList.remove('listening'); };
+              rec.start();
+              return;
+            } catch (e) { ahmadMicBtn.classList.remove('listening'); }
+          }
+          showToast(t('dictateUnavailable'));
+        });
+      }
+
+      function appendAhmadBubble(role, text, skipRecord) {
+        if (!skipRecord && text !== 'Thinking...' && text !== 'جاري التفكير...') {
+          currentAhmadMsgs.push({ role: role, text: text });
+          if (role === 'ai' && currentAhmadMsgs.some(function (m) { return m.role === 'user'; })) {
+            saveCurrentAhmadSessionToHistory();
+          }
+        }
+        if (!ahmadMessagesEl) return;
+        var div = document.createElement('div');
+        div.className = 'ahmad-bubble ' + role;
+        var textSpan = document.createElement('div');
+        textSpan.textContent = text;
+        div.appendChild(textSpan);
+        if (role === 'ai') {
+          var speakBtn = document.createElement('button');
+          speakBtn.type = 'button';
+          speakBtn.className = 'ahmad-bubble-speak';
+          speakBtn.textContent = profile.lang === 'en' ? '🔊 Listen' : '🔊 استماع';
+          speakBtn.addEventListener('click', function () {
+            speakAhmadText(textSpan.textContent, speakBtn);
+          });
+          div.appendChild(speakBtn);
+        }
+        ahmadMessagesEl.appendChild(div);
+        ahmadMessagesEl.scrollTop = ahmadMessagesEl.scrollHeight;
+        return textSpan;
+      }
+
+      function computeXpStats() {
+        var validNotes = notes.filter(function (n) { return !isNoteEmpty(n); });
+        var filledSlots = slots.filter(function (s) { return (s.text || '').trim() !== ''; });
+        var doneSlots = filledSlots.filter(function (s) { return Boolean(s.done); });
+        var stCount = (taskStreak && taskStreak.count) ? taskStreak.count : 0;
+        var totalXp = (validNotes.length * 50) + (doneSlots.length * 25) + (stCount * 100);
+        var lvl = 1;
+        var rem = totalXp;
+        var target = 100;
+        while (rem >= target) {
+          rem -= target;
+          lvl++;
+          target = lvl * 100;
+        }
+        return {
+          validNotes: validNotes,
+          filledSlots: filledSlots,
+          doneSlots: doneSlots,
+          pendingSlots: filledSlots.filter(function (s) { return !s.done; }),
+          stCount: stCount,
+          totalXp: totalXp,
+          lvl: lvl,
+          rem: rem,
+          target: target,
+          needed: target - rem
+        };
+      }
+
+      function initAhmadView() {
+        updateAhmadModeUI();
+        if (!ahmadGreeted && ahmadMessagesEl && ahmadMessagesEl.children.length === 0) {
+          ahmadGreeted = true;
+          var namePart = profile.name ? (' ' + profile.name) : '';
+          var st = computeXpStats();
+          var greet = profile.lang === 'en'
+            ? ('Hey' + namePart + '! I am Ahmad 🤖. You are currently LVL ' + st.lvl + ' (' + st.rem + '/' + st.target + ' XP) with ' + st.validNotes.length + ' notes and ' + st.pendingSlots.length + ' pending tasks. Try tapping a quick chip below or ask me to add a task or note!')
+            : ('أهلاً' + namePart + '! أنا أحمد مساعدك الذكي 🤖.\nمستواك الحالي LVL ' + st.lvl + ' (' + st.rem + ' / ' + st.target + ' XP)، وعندك ' + st.validNotes.length + ' ملاحظات و' + st.pendingSlots.length + ' مهام متبقية اليوم.\nجرّب الأزرار السريعة بالأسفل، أو اطلب مني مثلاً: "أضف مهمة..." أو "اكتب ملاحظة..."!');
+          appendAhmadBubble('ai', greet);
+        }
+      }
+
+      function normalizeAr(str) {
+        return (str || '')
+          .replace(/[\u064B-\u065F\u0670]/g, '')
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .replace(/ى/g, 'ي')
+          .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+          .toLowerCase()
+          .trim();
+      }
+
+      function parseAhmadNoteIndex(q, listLen) {
+        var norm = normalizeAr(q);
+        if (/الاخير|اخير|\blast\b/.test(norm)) return listLen > 0 ? listLen - 1 : -1;
+        var arMap = [
+          [/الاول|الاولي|\bfirst\b/, 0],
+          [/الثاني|التاني|الثانيه|التانيه|\bsecond\b/, 1],
+          [/الثالث|التالت|الثالثه|التالته|\bthird\b/, 2],
+          [/الرابع|الرابعه|\bfourth\b/, 3],
+          [/الخامس|الخامسه|\bfifth\b/, 4],
+          [/السادس|السادسه|\bsixth\b/, 5],
+          [/السابع|السابعه|\bseventh\b/, 6],
+          [/الثامن|التامن|الثامنه|التامنه|\beighth\b/, 7],
+          [/التاسع|التاسعه|\bninth\b/, 8],
+          [/العاشر|العاشرة|العاشره|\btenth\b/, 9]
+        ];
+        for (var i = 0; i < arMap.length; i++) {
+          if (arMap[i][0].test(norm)) return arMap[i][1];
+        }
+        var numM = norm.match(/(?:رقم|#|note\s*|ملاحظه\s*|مهمه\s*)?(\d+)/);
+        if (numM && numM[1]) {
+          var n = parseInt(numM[1], 10);
+          if (n >= 1) return n - 1;
+        }
+        return -1;
+      }
+
+      function detectQueryLangIsEn(rawPrompt) {
+        var hasAr = /[\u0600-\u06FF]/.test(rawPrompt || '');
+        var hasEn = /[a-zA-Z]/.test(rawPrompt || '');
+        if (hasAr && !hasEn) return false;
+        if (hasEn && !hasAr) return true;
+        return profile.lang === 'en';
+      }
+
+      function trySafeMathAndUnits(raw, norm, isEn) {
+        // Percentage: e.g. "20% من 500" or "20% of 500"
+        var pctM = norm.match(/(\d+(?:\.\d+)?)\s*%\s*(?:من|of)\s*(\d+(?:\.\d+)?)/);
+        if (pctM) {
+          var resPct = (parseFloat(pctM[1]) / 100) * parseFloat(pctM[2]);
+          var cleanPct = Number.isInteger(resPct) ? resPct : parseFloat(resPct.toFixed(4));
+          return isEn
+            ? ('🧮 ' + pctM[1] + '% of ' + pctM[2] + ' = ' + cleanPct)
+            : ('🧮 النتيجة: ' + pctM[1] + '% من ' + pctM[2] + ' = ' + cleanPct);
+        }
+        // Square root
+        var sqrtM = norm.match(/(?:جذر|sqrt)\s*(\d+(?:\.\d+)?)/);
+        if (sqrtM) {
+          var sr = Math.sqrt(parseFloat(sqrtM[1]));
+          var cleanSr = Number.isInteger(sr) ? sr : parseFloat(sr.toFixed(4));
+          return isEn ? ('🧮 √' + sqrtM[1] + ' = ' + cleanSr) : ('🧮 الجذر التربيعي لـ ' + sqrtM[1] + ' = ' + cleanSr);
+        }
+        // Unit conversions: km<->mi, kg<->lb, c<->f
+        var convM = norm.match(/(\d+(?:\.\d+)?)\s*(كم|كيلو|كيلومتر|km|ميل|mile|miles|كغ|كيلوغرام|kg|باوند|lb|lbs|سيلسيوس|مئوي|c|فهرنهايت|f)\b/);
+        if (convM && /حول|تحويل|كم يساوي|convert|to\b|ل\s/.test(norm)) {
+          var val = parseFloat(convM[1]);
+          var u = convM[2];
+          if (u === 'كم' || u === 'كيلومتر' || u === 'km') return '📏 ' + val + ' km = ' + (val * 0.621371).toFixed(2) + ' miles';
+          if (u === 'ميل' || u === 'mile' || u === 'miles') return '📏 ' + val + ' miles = ' + (val * 1.60934).toFixed(2) + ' km';
+          if (u === 'كغ' || u === 'كيلو' || u === 'كيلوغرام' || u === 'kg') return '⚖️ ' + val + ' kg = ' + (val * 2.20462).toFixed(2) + ' lbs';
+          if (u === 'باوند' || u === 'lb' || u === 'lbs') return '⚖️ ' + val + ' lbs = ' + (val * 0.453592).toFixed(2) + ' kg';
+          if (u === 'سيلسيوس' || u === 'مئوي' || u === 'c') return '🌡️ ' + val + '°C = ' + ((val * 9 / 5) + 32).toFixed(1) + '°F';
+          if (u === 'فهرنهايت' || u === 'f') return '🌡️ ' + val + '°F = ' + (((val - 32) * 5) / 9).toFixed(1) + '°C';
+        }
+        // Spoken math words + symbols (× ÷ x) + arithmetic expressions (Add, Subtract, Multiply, Divide)
+        var expr = norm
+          .replace(/[×✕]/g, '*')
+          .replace(/[÷]/g, '/')
+          .replace(/(\d)\s*[x]\s*(\d)/gi, '$1 * $2')
+          .replace(/ضرب|مضروب في|مضروبا في|اضرب|times|multiplied by/g, '*')
+          .replace(/تقسيم|مقسوم علي|قسمه|اقسم|علي|divided by|over/g, '/')
+          .replace(/زائد|جمع|اجمع|plus|add/g, '+')
+          .replace(/ناقص|طرح|اطرح|منه|minus|subtract/g, '-')
+          .replace(/[^0-9+\-*/().\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (/[0-9]+\s*[+\-*/]\s*[0-9]+/.test(expr) && /^[0-9+\-*/().\s]+$/.test(expr) && expr.length <= 60) {
+          if (/\/\s*0+(?:\.0+)?(?:\s|$)/.test(expr)) {
+            return isEn ? '⚠️ Cannot divide by zero!' : '⚠️ لا يمكن القسمة على صفر!';
+          }
+          try {
+            var valMath = Function('"use strict"; return (' + expr + ')')();
+            if (typeof valMath === 'number' && isFinite(valMath)) {
+              var outMath = Number.isInteger(valMath) ? valMath : parseFloat(valMath.toFixed(4));
+              return isEn ? ('🧮 ' + expr + ' = ' + outMath) : ('🧮 النتيجة: ' + expr + ' = ' + outMath);
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      function generateAhmadOfflineReply(rawPrompt) {
+        var q = (rawPrompt || '').trim();
+        var low = q.toLowerCase();
+        var norm = normalizeAr(q);
+        var st = computeXpStats();
+        var isEn = detectQueryLangIsEn(q);
+
+        // 0. Respect & Profanity Guardrail
+        var badPattern = /(?:كس|طيز|زب|شرموط|عاهر|منيوك|ابن ال|خرا|تفه عليك|حقير|حمار|غبي|كلب|يلعن|fuck|shit|bitch|asshole|bastard|dick|slut|whore|stupid idiot)/i;
+        if (badPattern.test(norm) || badPattern.test(low)) {
+          return isEn
+            ? 'I am here to help respectfully 🙏. Let us keep things positive — ask me about your notes, tasks, XP, or anything useful!'
+            : 'أنا هنا لمساعدتك بكل احترام وتقدير 🙏.\nخلّينا نحافظ على كلام لطيف، وأنا جاهز أساعدك بملاحظاتك، مهامك، حساباتك، أو أي سؤال مفيد!';
+        }
+
+        // 1. Math & Unit Conversions
+        var mathAns = trySafeMathAndUnits(q, norm, isEn);
+        if (mathAns) return mathAns;
+
+        // 2. Time & Date Queries
+        if (/كم الساع|الساعه كم|الوقت|تاريخ اليوم|اي يوم اليوم|شو اليوم|what time|current time|what date|today date|what day is it/.test(norm)) {
+          var nowD = new Date();
+          var timeStr = nowD.toLocaleTimeString(isEn ? 'en-US' : 'ar-LB', { hour: '2-digit', minute: '2-digit' });
+          var dateStr = nowD.toLocaleDateString(isEn ? 'en-US' : 'ar-LB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+          return isEn
+            ? ('🕒 Time: ' + timeStr + '\n📅 Date: ' + dateStr)
+            : ('🕒 الساعة الآن: ' + timeStr + '\n📅 التاريخ: ' + dateStr);
+        }
+
+        // 3. App "How-To" Guides (Bilingual AR / EN)
+        var isHowTo = /كيف|شلون|ازاي|طريقه|وين|اين|how\s+to|how\s+do\s+i|where\s+can\s+i|how\s+can\s+i/.test(norm);
+        if (isHowTo) {
+          if (/تثب|ثبت|مثبت|pin/.test(norm)) {
+            return isEn
+              ? '📌 How to pin a note:\n1. Open the note you want.\n2. Tap "★ Pin" in the top toolbar.\n3. It turns neon yellow & black and stays at the top!\n(Or tell me: "pin note 2" and I will do it instantly!)'
+              : '📌 طريقة تثبيت أي ملاحظة:\n1. افتح الملاحظة التي تريدها.\n2. اضغط زر "★ تثبيت" في شريط الأدوات بالأعلى.\n3. سيتحول لونها للأصفر النيون والأسود وتبقى بالأعلى دائماً!\n(أو قل لي ببساطة: "ثبت لي الملاحظة الثانية" وأنا أنفذها فوراً!)';
+          }
+          if (/حذف|احذف|مسح|امسح|delete|remove/.test(norm)) {
+            return isEn
+              ? '🗑️ How to delete a note:\n• Inside the editor: tap the red "Delete" button.\n• Or open the side menu (☰) and tap "✕" next to the note.'
+              : '🗑️ طريقة حذف أي ملاحظة:\n• من داخل المحرر: اضغط زر "حذف" الأحمر بالأعلى.\n• أو افتح القائمة الجانبية (☰) واضغط "✕" بجانب الملاحظة ثم أكّد الحذف.';
+          }
+          if (/قفل|اقفل|مقفول|باسورد|كلمه سر|كلمه مرور|رمز|lock|unlock|password|vault/.test(norm)) {
+            return isEn
+              ? '🔒 How to lock a note:\n1. Open the side menu (☰).\n2. Long-press on the note you want to lock.\n3. Choose "🔒 Lock Note" and set your 4-digit PIN.\n4. Open locked notes later from the Vault button inside the side menu.'
+              : '🔒 طريقة قفل ملاحظة برمز سري:\n1. افتح القائمة الجانبية (☰).\n2. اضغط ضغطة مطوّلة على الملاحظة.\n3. اختر "🔒 قفل الملاحظة" وحدّد رمزاً من 4 أرقام.\n4. تُفتح لاحقاً من زر "🔒 القفل" داخل القائمة.';
+          }
+          if (/صديق|اصدقاء|رفيق|اتعرف|تعارف|اضيف|اضافه صديق|دردش|محادثه|تواصل|مراسله|كود الصداقه|friend|chat|add someone|connect/.test(norm)) {
+            return isEn
+              ? '🤝 How to add a friend & chat:\n1. Both of you need an online account (open Settings -> "Create Account for Online").\n2. Each of you gets a unique Friend Code (like VX-XXXX) in the Friends tab.\n3. Share your code with your friend (or enter their code in Add Friend) to start chatting, sharing notes, and building a 🔥 streak together!'
+              : '🤝 طريقة إضافة صديق والتعارف داخل التطبيق:\n1. يجب أن ينشئ كل واحد منكما حساباً أونلاين (من الإعدادات -> زر "إنشاء حساب لتجربة أونلاين").\n2. سيحصل كل منكما على كود صداقة خاص به (مثل VX-XXXX) في تبويب الأصدقاء.\n3. يعطيك صديقك كوده أو تعطيه كودك وتضيفه في خانة إضافة صديق، وبعدها تقدرون تتراسلون وتشاركون الملاحظات وتحافظون على الستريك معاً 🔥!';
+          }
+          if (/حساب|انشئ|انشاء|تسجيل|سجل|اونلاين|account|sign\s*up|register|login/.test(norm)) {
+            return isEn
+              ? '👤 How to create an online account:\n1. Tap your profile circle (top-right) to open Settings.\n2. Tap the yellow "Create Account for Online" button.\n3. Enter username, email, and password to get your Friend Code (VX-XXXX)!'
+              : '👤 طريقة إنشاء حساب أونلاين:\n1. اضغط على دائرة الصورة أعلى اليمين لفتح الإعدادات.\n2. اضغط الزر الأصفر "إنشاء حساب لتجربة أونلاين".\n3. أدخل الاسم والبريد وكلمة المرور لتحصل على كود صداقتك (VX-XXXX) وتبدأ الدردشة!';
+          }
+          if (/لغ|عربي|انجليزي|lang|english|arabic/.test(norm)) {
+            return isEn
+              ? '🌐 How to change language:\nOpen Settings (top-right circle) -> Language -> choose "العربية" or "English" -> Save.\n(Or just tell me: "switch language to Arabic/English"!)'
+              : '🌐 طريقة تغيير اللغة:\nافتح الإعدادات (الدائرة أعلى اليمين) -> اللغة -> اختر "العربية" أو "English" -> حفظ.\n(أو قل لي هنا: "حوّل اللغة للإنجليزية"!)';
+          }
+          if (/مظهر|ثيم|داكن|فاتح|ليلي|نهاري|صوت|قراءه|صوره|املاء|تسجيل|theme|dark|light|voice|avatar|dictat/.test(norm)) {
+            return isEn
+              ? '🎨 Settings, Voice & Media:\n• Tap top-right circle for Dark/Light theme, Male/Female reading voice, and Avatar photo.\n• Use the bottom dock inside Notes for Voice Recording 🎙️, Photos 🖼️, and Voice-to-Text 🗣️.'
+              : '🎨 المظهر والصوت والوسائط:\n• اضغط دائرة الحساب أعلى اليمين لتغيير المظهر، صوت القراءة (شاب/بنت)، أو صورتك الشخصية.\n• داخل المحرر بالأسفل توجد أزرار التسجيل الصوتي 🎙️، إضافة صورة 🖼️، والكتابة بالصوت 🗣️.';
+          }
+          if (/منبه|تذكير|اشعار|ستريك|ليفل|xp|alarm|streak|level/.test(norm)) {
+            return isEn
+              ? '⚡ XP, Streaks & Alarms:\n• Saved non-empty note = +50 XP | Completed task = +25 XP | Daily streak 🔥 = +100 XP.\n• Each level needs +100 more XP (LVL 1: 100, LVL 2: 200, LVL 3: 300...).\n• In Daily Tasks, type a task, pick a time, and tap the Alarm bell!'
+              : '⚡ نظام الـ XP والستريك والمنبهات:\n• ملاحظة محفوظة = +50 XP | مهمة منجزة = +25 XP | يوم ستريك 🔥 = +100 XP.\n• هدف كل ليفل يزيد +100 XP (ليفل 1: 100، ليفل 2: 200، ليفل 3: 300...).\n• في المهام اليومية: اكتب المهمة، حدد الساعة، واضغط زر المنبه!';
+          }
+        }
+
+        // 3.5 Context Memory Follow-ups ("pin it", "read it", "open it", "delete it", "complete it", "summarize it")
+        var ctxNote = (ahmadContext.lastNoteId && notes.find(function (n) { return n.id === ahmadContext.lastNoteId; })) || getActiveNote();
+        if (/^(?:ثبتها|ثبتيها|pin it)$/.test(norm) && ctxNote) {
+          ctxNote.pinned = true;
+          ahmadContext.lastNoteId = ctxNote.id;
+          persistNotes();
+          renderNotesList();
+          if (activeNoteId === ctxNote.id) renderEditor();
+          return isEn ? ('Pinned "' + ((ctxNote.title || '').trim() || t('untitled')) + '" ★') : ('تم تثبيت "' + ((ctxNote.title || '').trim() || t('untitled')) + '" ★');
+        }
+        if (/^(?:الغي تثبيتها|فك تثبيتها|unpin it)$/.test(norm) && ctxNote) {
+          ctxNote.pinned = false;
+          ahmadContext.lastNoteId = ctxNote.id;
+          persistNotes();
+          renderNotesList();
+          if (activeNoteId === ctxNote.id) renderEditor();
+          return isEn ? ('Unpinned "' + ((ctxNote.title || '').trim() || t('untitled')) + '"') : ('تم إلغاء تثبيت "' + ((ctxNote.title || '').trim() || t('untitled')) + '"');
+        }
+        if (/^(?:افتحها|open it)$/.test(norm) && ctxNote) {
+          draftNote = null;
+          activeNoteId = ctxNote.id;
+          ahmadContext.lastNoteId = ctxNote.id;
+          renderNotesList();
+          renderEditor();
+          switchMode('notes');
+          return isEn ? ('Opened "' + ((ctxNote.title || '').trim() || t('untitled')) + '" 📝') : ('فتحت لك "' + ((ctxNote.title || '').trim() || t('untitled')) + '" 📝');
+        }
+        if (/^(?:اقراها|اقرأها|اسمعها|read it)$/.test(norm) && ctxNote) {
+          ahmadContext.lastNoteId = ctxNote.id;
+          var fullSpeak = [ctxNote.title, ctxNote.body].filter(Boolean).join('. ');
+          speakAhmadText(fullSpeak);
+          return isEn ? ('Reading "' + ((ctxNote.title || '').trim() || t('untitled')) + '" aloud! 🔊') : ('أقرأ لك الآن "' + ((ctxNote.title || '').trim() || t('untitled')) + '" بصوت عالٍ! 🔊');
+        }
+        if (/^(?:احذفها|امسحها|delete it)$/.test(norm) && ctxNote) {
+          pendingDeleteId = ctxNote.id;
+          deleteModal.classList.add('show');
+          return isEn ? ('Opened delete confirmation for "' + ((ctxNote.title || '').trim() || t('untitled')) + '" 🗑️') : ('فتحت لك نافذة تأكيد حذف "' + ((ctxNote.title || '').trim() || t('untitled')) + '" 🗑️');
+        }
+        if (/^(?:لخصها|احكيلي عنها|شو فيها|summarize it|whats in it)$/.test(norm) && ctxNote) {
+          var cTtl = (ctxNote.title || '').trim() || t('untitled');
+          var cBody = (ctxNote.body || '').trim() || t('noText');
+          return '📝 ' + cTtl + ':\n' + cBody.slice(0, 260);
+        }
+        if (/^(?:انجزتها|خلصتها|كملتها|تمت|complete it|mark it done|done with it)$/.test(norm) && ahmadContext.lastTaskIndex >= 0 && slots[ahmadContext.lastTaskIndex] && (slots[ahmadContext.lastTaskIndex].text || '').trim()) {
+          slots[ahmadContext.lastTaskIndex].done = true;
+          persistSlots();
+          renderSlots();
+          return isEn
+            ? ('Marked "' + slots[ahmadContext.lastTaskIndex].text + '" as completed (+25 XP) ✅')
+            : ('تم تعليم "' + slots[ahmadContext.lastTaskIndex].text + '" كمنجزة (+25 XP) ✅');
+        }
+
+        // 4. Direct App Commands: Pin / Unpin / Open / Delete / Read Note
+        var isPinCmd = /^(?:ثبت|تثبيت|الغي تثبيت|الغ تثبيت|فك تثبيت|pin|unpin)/.test(norm) || /(?:ثبت لي|ثبتلي|ثبت الملاحظه|pin note|unpin note)/.test(norm);
+        if (isPinCmd) {
+          var sortedNotes = getSortedFilteredNotes();
+          var targetIdx = parseAhmadNoteIndex(q, sortedNotes.length);
+          if (targetIdx === -1 || targetIdx >= sortedNotes.length) {
+            return isEn
+              ? ('Please specify a note number (1 to ' + sortedNotes.length + '), e.g. "pin note 2".')
+              : ('حدد رقم الملاحظة (من 1 إلى ' + sortedNotes.length + ')، مثلاً: "ثبت لي الملاحظة الثانية".');
+          }
+          var targetNote = sortedNotes[targetIdx];
+          var wantUnpin = /الغي|الغ|فك|unpin/.test(norm);
+          targetNote.pinned = !wantUnpin;
+          ahmadContext.lastNoteId = targetNote.id;
+          persistNotes();
+          renderNotesList();
+          if (activeNoteId === targetNote.id) renderEditor();
+          var ttl = (targetNote.title || '').trim() || t('untitled');
+          return isEn
+            ? ((wantUnpin ? 'Unpinned' : 'Pinned') + ' note #' + (targetIdx + 1) + ': "' + ttl + '" ★')
+            : ((wantUnpin ? 'تم إلغاء تثبيت' : 'تم تثبيت') + ' الملاحظة رقم ' + (targetIdx + 1) + ': "' + ttl + '" ★');
+        }
+
+        if (/^(?:افتح|اعرض|شغل|open|show)\s+(?:لي\s+)?(?:الملاحظه|ملاحظه|note)/.test(norm)) {
+          var sList = getSortedFilteredNotes();
+          var oIdx = parseAhmadNoteIndex(q, sList.length);
+          if (oIdx >= 0 && oIdx < sList.length) {
+            var oNote = sList[oIdx];
+            draftNote = null;
+            activeNoteId = oNote.id;
+            ahmadContext.lastNoteId = oNote.id;
+            renderNotesList();
+            renderEditor();
+            switchMode('notes');
+            return isEn
+              ? ('Opened note #' + (oIdx + 1) + ': "' + ((oNote.title || '').trim() || t('untitled')) + '" 📝')
+              : ('فتحت لك الملاحظة رقم ' + (oIdx + 1) + ': "' + ((oNote.title || '').trim() || t('untitled')) + '" 📝');
+          }
+        }
+
+        if (/^(?:احذف|امسح|delete|remove)\s+(?:لي\s+)?(?:الملاحظه|ملاحظه|note)/.test(norm)) {
+          var dList = getSortedFilteredNotes();
+          var dIdx = parseAhmadNoteIndex(q, dList.length);
+          if (dIdx >= 0 && dIdx < dList.length) {
+            pendingDeleteId = dList[dIdx].id;
+            deleteModal.classList.add('show');
+            return isEn
+              ? ('Opened delete confirmation for note #' + (dIdx + 1) + ': "' + ((dList[dIdx].title || '').trim() || t('untitled')) + '" 🗑️')
+              : ('فتحت لك نافذة تأكيد حذف الملاحظة رقم ' + (dIdx + 1) + ': "' + ((dList[dIdx].title || '').trim() || t('untitled')) + '" 🗑️');
+          }
+        }
+
+        if (/^(?:اقرا|اقرأ|اسمع|read)\s*(?:لي\s+)?(?:الملاحظه|ملاحظه|note)?/.test(norm) && !isHowTo) {
+          switchMode('notes');
+          startReadingNote();
+          return isEn ? 'Reading your active note aloud! 🔊' : 'بدأت بقراءة ملاحظتك بصوت عالٍ! 🔊';
+        }
+        if (/^(?:اوقف القراءه|وقف القراءه|اسكت|stop reading)/.test(norm)) {
+          stopReading();
+          return isEn ? 'Stopped reading. ⏹️' : 'أوقفت القراءة الصوتية. ⏹️';
+        }
+
+        // Complete a task by number: "انجزت المهمة 1" / "complete task 1"
+        if (/^(?:انجزت|خلصت|اتممت|علم على|complete|finish|done)\s+(?:لي\s+)?(?:المهمه|مهمه|task)/.test(norm)) {
+          var tIdx = parseAhmadNoteIndex(q, slots.length);
+          if (tIdx >= 0 && tIdx < slots.length && (slots[tIdx].text || '').trim()) {
+            slots[tIdx].done = true;
+            persistSlots();
+            renderSlots();
+            return isEn
+              ? ('Awesome! Marked task #' + (tIdx + 1) + ' ("' + slots[tIdx].text + '") as done (+25 XP) ✅')
+              : ('كفو! علّمت لك المهمة رقم ' + (tIdx + 1) + ' ("' + slots[tIdx].text + '") كمنجزة (+25 XP) ✅');
+          }
+          return isEn ? 'Could not find a filled task at that number.' : 'لم أجد مهمة مكتوبة بهذا الرقم.';
+        }
+
+        // Navigation & Settings commands
+        if (/^(?:افتح|روح على|انتقل الي|اذهب الي|open|go to)\s+(?:لي\s+)?(?:المهام|مهام|tasks)/.test(norm)) {
+          switchMode('tasks');
+          return isEn ? 'Switched to Daily Tasks! ⚔️' : 'فتحت لك شاشة المهام اليومية! ⚔️';
+        }
+        if (/^(?:افتح|روح على|انتقل الي|اذهب الي|open|go to)\s+(?:لي\s+)?(?:الاصدقاء|اصدقاء|friends)/.test(norm)) {
+          switchMode('friends');
+          return isEn ? 'Switched to Friends! 🛡️' : 'فتحت لك شاشة الأصدقاء! 🛡️';
+        }
+        if (/^(?:افتح|روح على|open)\s+(?:لي\s+)?(?:الاعدادات|اعدادات|settings)/.test(norm)) {
+          openProfileModal();
+          return isEn ? 'Opened Settings! ⚙️' : 'فتحت لك الإعدادات! ⚙️';
+        }
+        if (/^(?:حول|غير|بدل|change|switch|set).*?(?:اللغه|لغه|language|عربي|انجليزي|arabic|english)/.test(norm)) {
+          var toEn = /انجليزي|english|\ben\b/.test(norm);
+          profile.lang = toEn ? 'en' : 'ar';
+          persistProfile();
+          applyLanguage();
+          renderNotesList();
+          renderEditor();
+          renderSlots();
+          return toEn ? 'Switched language to English! 🌐' : 'تم تغيير اللغة إلى العربية! 🌐';
+        }
+        if (/^(?:حول|غير|بدل|شغل|change|switch|enable).*?(?:داكن|ليلي|فاتح|نهاري|مظهر|dark|light|theme)/.test(norm)) {
+          var toDark = /داكن|ليلي|dark/.test(norm);
+          profile.darkMode = toDark;
+          persistProfile();
+          applyTheme();
+          return isEn ? ('Switched to ' + (toDark ? 'Dark' : 'Light') + ' mode! 🎨') : ('تم التحويل إلى المظهر ' + (toDark ? 'الداكن' : 'الفاتح') + '! 🎨');
+        }
+
+        // 5. Add Task & Create Note & Search
+        var addTaskMatch = q.match(/^(?:أضف مهمة|اضف مهمة|مهمة جديدة|ذكرني ب|ذكرني|add task|new task)[:\s]+(.+)/i);
+        if (addTaskMatch && addTaskMatch[1]) {
+          var taskBody = addTaskMatch[1].trim();
+          var timeVal = '';
+          var timeMatch = taskBody.match(/(?:الساعة|ساعة|at)\s*(\d{1,2})(?::(\d{2}))?/i);
+          if (timeMatch) {
+            var hh = ('0' + Math.min(23, parseInt(timeMatch[1], 10))).slice(-2);
+            var mm = timeMatch[2] ? ('0' + Math.min(59, parseInt(timeMatch[2], 10))).slice(-2) : '00';
+            timeVal = hh + ':' + mm;
+            taskBody = taskBody.replace(timeMatch[0], '').trim();
+          }
+          var emptyIdx = slots.findIndex(function (s) { return !(s.text || '').trim(); });
+          if (emptyIdx === -1 && slots.length < MAX_SLOTS) {
+            slots.push({ text: taskBody, time: timeVal, alarmOn: Boolean(timeVal), done: false, hidden: false });
+            emptyIdx = slots.length - 1;
+          } else if (emptyIdx !== -1) {
+            slots[emptyIdx].text = taskBody;
+            slots[emptyIdx].time = timeVal;
+            slots[emptyIdx].alarmOn = Boolean(timeVal);
+            slots[emptyIdx].done = false;
+          }
+          if (emptyIdx !== -1) {
+            persistSlots();
+            syncNativeAlarm(emptyIdx);
+            ahmadContext.lastTaskIndex = emptyIdx;
+            renderSlots();
+            return isEn
+              ? ('Done! Added task #' + (emptyIdx + 1) + ': "' + taskBody + '"' + (timeVal ? ' at ' + timeVal : '') + ' ✅')
+              : ('تم! أضفت لك المهمة رقم ' + (emptyIdx + 1) + ': "' + taskBody + '"' + (timeVal ? (' (الساعة ' + timeVal + ' مع منبه)') : '') + ' ✅');
+          }
+          return isEn ? 'Your daily task list is full!' : 'قائمة مهامك اليومية ممتلئة بالكامل!';
+        }
+
+        var addNoteMatch = q.match(/^(?:اكتب ملاحظة|احفظ ملاحظة|أضف ملاحظة|اضف ملاحظة|سجل ملاحظة|add note|save note|write note)[:\s]+(.+)/i);
+        if (addNoteMatch && addNoteMatch[1]) {
+          var noteText = addNoteMatch[1].trim();
+          var newN = {
+            id: generateId('note_'),
+            title: noteText.slice(0, 36),
+            body: noteText,
+            color: 'sky',
+            pinned: false,
+            hidden: false,
+            locked: false,
+            updatedAt: Date.now()
+          };
+          notes.unshift(newN);
+          activeNoteId = newN.id;
+          ahmadContext.lastNoteId = newN.id;
+          persistNotes();
+          renderNotesList();
+          renderEditor();
+          return isEn
+            ? ('Saved your new note "' + newN.title + '" and earned +50 XP! 🎉')
+            : ('تم حفظ ملاحظتك الجديدة "' + newN.title + '" وإضافة +50 XP لرصيدك! 🎉');
+        }
+
+        var searchMatch = q.match(/^(?:ابحث عن|بحث عن|دور على|search)[:\s]+(.+)/i);
+        if (searchMatch && searchMatch[1]) {
+          var kw = normalizeAr(searchMatch[1]);
+          var found = st.validNotes.filter(function (n) {
+            return normalizeAr(n.title).indexOf(kw) !== -1 || normalizeAr(n.body).indexOf(kw) !== -1;
+          });
+          if (found.length === 0) {
+            return isEn ? ('No notes found matching "' + searchMatch[1].trim() + '".') : ('لم أجد ملاحظات تحتوي على "' + searchMatch[1].trim() + '".');
+          }
+          return (isEn ? 'Found ' + found.length + ' note(s):\n' : 'وجدت ' + found.length + ' ملاحظة:\n') +
+            found.slice(0, 5).map(function (n, i) { return (i + 1) + '. ' + ((n.title || '').trim() || t('untitled')); }).join('\n');
+        }
+
+        // 6. XP, Tasks & Notes Stats
+        if (/xp|ليفل|مستو|نقاط|ستريك|حسابي|تقدم|level|streak|progress/.test(norm)) {
+          var notesNeeded = Math.ceil(st.needed / 50);
+          return isEn
+            ? ('📊 Your Progress:\n• Level: LVL ' + st.lvl + '\n• Current XP: ' + st.rem + ' / ' + st.target + ' XP (Total: ' + st.totalXp + ' XP)\n• Needed for LVL ' + (st.lvl + 1) + ': ' + st.needed + ' XP (' + notesNeeded + ' new note(s))\n• Daily Streak: 🔥 ' + st.stCount)
+            : ('📊 ملخص تقدمك في Vaunter XP:\n• مستواك الحالي: LVL ' + st.lvl + '\n• رصيد المستوى: ' + st.rem + ' / ' + st.target + ' XP (الإجمالي: ' + st.totalXp + ' XP)\n• متبقي للوصول إلى LVL ' + (st.lvl + 1) + ': ' + st.needed + ' XP (أي ' + notesNeeded + ' ملاحظات جديدة فقط)\n• الستريك اليومي: 🔥 ' + st.stCount + ' يوم');
+        }
+
+        if (/مهام|مهمه|متبقي|منجز|جدول|task|todo|done/.test(norm)) {
+          if (st.filledSlots.length === 0) {
+            return isEn
+              ? 'You have no tasks yet! Tell me: "add task Study at 5" and I will add it for you.'
+              : 'ما عندك مهام مكتوبة لليوم بعد! جرّب تكتب لي:\n"أضف مهمة قراءة كتاب الساعة 6" ورح أضيفها لك فوراً مع منبه.';
+          }
+          var lines = [];
+          if (st.pendingSlots.length > 0) {
+            lines.push(isEn ? '⏳ Pending tasks:' : '⏳ المهام المتبقية (' + st.pendingSlots.length + '):');
+            st.pendingSlots.forEach(function (s, i) { lines.push((i + 1) + '. ' + s.text + (s.time ? ' ⏰ ' + s.time : '')); });
+          } else {
+            lines.push(isEn ? '🎉 All today tasks are completed!' : '🎉 ما شاء الله! أنجزت كل مهامك اليوم!');
+          }
+          lines.push((isEn ? '✅ Completed: ' : '✅ المنجز: ') + st.doneSlots.length + ' / ' + st.filledSlots.length);
+          return lines.join('\n');
+        }
+
+        if (/ملاحظ|لخص|ملخص|note|summar/.test(norm)) {
+          if (st.validNotes.length === 0) return isEn ? 'You have no saved notes yet.' : 'لا توجد ملاحظات محفوظة بعد.';
+          var sortedAll = getSortedFilteredNotes();
+          var pinnedCnt = st.validNotes.filter(function (n) { return Boolean(n.pinned); }).length;
+          var listTxt = sortedAll.slice(0, 5).map(function (n, i) {
+            var ttl = (n.title || '').trim() || t('untitled');
+            var snp = (n.body || '').trim().replace(/\s+/g, ' ').slice(0, 44);
+            return (i + 1) + '. ' + (n.pinned ? '★ ' : '') + ttl + (snp ? ' — ' + snp + '...' : '');
+          }).join('\n');
+          return (isEn ? '📝 Your Notes (' + st.validNotes.length + ' total, ' + pinnedCnt + ' pinned):\n' : '📝 ملخص ملاحظاتك (' + st.validNotes.length + ' ملاحظة، منها ' + pinnedCnt + ' مثبتة):\n') + listTxt;
+        }
+
+        // 7. Offline Knowledge & Coaching Brain (Study, Productivity, Health, Tech, Ideas, Motivation)
+        if (/دراسه|مذاكره|امتحان|فحص|تركيز|اركز|نسيان|حفظ|احفظ|study|exam|focus|memoriz/.test(norm)) {
+          return isEn
+            ? '📚 Smart Study Plan (Pomodoro + Active Recall):\n1. Work 25 mins with zero phone distractions, then rest 5 mins.\n2. After reading a page, close it and write 3 bullet points from memory in Vaunter XP!\n3. Review your toughest topic first while your mind is fresh.'
+            : '📚 خطة ذكية للدراسة والتركيز:\n1. استخدم تقنية بومودورو: 25 دقيقة تركيز تام بدون هاتف، ثم 5 دقائق راحة.\n2. بعد كل درس، اكتب أهم 3 نقاط منه في ملاحظة جديدة هنا (ترسخ المعلومة وتاخد +50 XP!).\n3. ابدأ بالمادة الأصعب أولاً بينما طاقتك في أعلى مستواها.';
+        }
+
+        if (/وقت|تنظيم|خطه|جدول يوم|انتاجيه|كسل|تاجيل|مماطله|time management|productiv|procrastinat|plan/.test(norm)) {
+          return isEn
+            ? '⏱️ Beat Procrastination & Organize Your Day:\n• Rule of 2 Minutes: If a task takes under 2 mins, do it right now.\n• Pick only 3 "Must-Win" tasks in your Daily Tasks tab today.\n• Start with just 5 minutes on the hardest task — momentum handles the rest!'
+            : '⏱️ خطة عملية لتنظيم الوقت وكسر الكسل:\n• قاعدة الدقيقتين: أي مهمة تاخد أقل من دقيقتين نفّذها فوراً.\n• حدّد 3 مهام رئيسية فقط في تبويب المهام اليومية ولا تشتت نفسك بأكثر.\n• ابدأ بأصعب مهمة لمدة 5 دقائق فقط — البداية هي أصعب خطوة وبعدها ستكمل تلقائياً!';
+        }
+
+        if (/صحه|نوم|تعب|تعبان|ارهاق|ماء|رياضه|توتر|قلق|health|sleep|tired|water|stress|workout/.test(norm)) {
+          return isEn
+            ? '🌿 Quick Wellness Check:\n• Drink a full glass of water right now.\n• Rest your eyes from screens for 20 seconds every 20 minutes.\n• Aim for 7–8 hours of sleep and a 15-minute walk to recharge your focus.'
+            : '🌿 نصيحة سريعة لصحتك وطاقتك:\n• اشرب كوب ماء الآن — الجفاف الخفيف يسبب تعباً وتشتتاً سريعاً.\n• أرح عينيك من الشاشة 20 ثانية كل 20 دقيقة.\n• احرص على 7–8 ساعات نوم ومشي 15 دقيقة يومياً لتصفية ذهنك.';
+        }
+
+        if (/برمجه|كود|تطبيق|ذكاء اصطناعي|جيتهاب|ابرايت|api|html|javascript|coding|programming|github|appwrite/.test(norm)) {
+          return isEn
+            ? '💻 Tech & Coding Tip:\nVaunter XP itself runs on HTML/CSS/JS inside an Android WebView, backed by Appwrite Cloud & native Kotlin bridges! Keep building small real projects, break problems into tiny steps, and test often.'
+            : '💻 في التقنية والبرمجة:\nتطبيق Vaunter XP الذي تستخدمه الآن مبني بـ HTML وJavaScript داخل أندرويد، ومتصل بـ Appwrite Cloud! أفضل طريقة لتعلم البرمجة هي بناء مشاريع حقيقية خطوة بخطوة وتجربتها باستمرار.';
+        }
+
+        if (/فكره|مشروع|اقتراح|تحفيز|حكمه|مقوله|شجعني|نكته|لغز|idea|motivat|quote|joke|riddle/.test(norm)) {
+          var quotesAr = [
+            '💡 "الاستمرارية البسيطة كل يوم تهزم الحماس الكبير المنقطع." — حافظ على الستريك اليومي 🔥!',
+            '💡 فكرة ذكية: اكتب كل يوم 3 إنجازات صغيرة قبل النوم في ملاحظة، ستلاحظ فرقاً هائلاً في ثقتك وطاقتك!',
+            '🧩 لغز سريع: ما هو الشيء الذي كلما أخذت منه كَبُر؟ (الجواب: الحُفرة 😄)'
+          ];
+          var quotesEn = [
+            '💡 "Small daily consistency beats rare bursts of intensity." Keep your 🔥 streak alive!',
+            '💡 Smart habit: Write 3 small wins every night before sleep in a note — you earn +50 XP and boost your mindset!',
+            '🧩 Quick riddle: What gets bigger the more you take away from it? (Answer: A hole 😄)'
+          ];
+          var pool = isEn ? quotesEn : quotesAr;
+          return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        // 8. Natural Social Replies (Salam, Greetings, Farewells, How are you, Thanks)
+        var userCall = profile.name ? (' ' + profile.name) : '';
+        if (/السلام عليكم|سلام عليكم|وعليكم السلام/.test(norm)) {
+          return 'وعليكم السلام ورحمة الله وبركاته! 😊 أهلاً بك' + userCall + ' في Vaunter XP.\nكيف أقدر أساعدك اليوم؟';
+        }
+        if (/يلا سلام|مع السلامه|الله معك|في امان الله|باي|وداعا|اشوفك|الى اللقاء|القاك|goodbye|bye\b|see you|cya/.test(norm) || /^سلام\b/.test(norm)) {
+          return isEn
+            ? ('Take care' + userCall + '! 🌟 See you next time — keep your 🔥 streak going!')
+            : ('في أمان الله' + userCall + '! 🌟 سلام، نراك على خير ولا تنسَ تحافظ على الستريك اليومي 🔥!');
+        }
+        if (/تصبح علي خير|تصبحون علي خير|نوم العوافي|good night/.test(norm)) {
+          return isEn
+            ? ('Good night' + userCall + '! 🌙 Wishing you a peaceful rest and a great day tomorrow!')
+            : ('وأنت بألف خير' + userCall + '! 🌙 أحلاماً سعيدة، ونراك غداً بطاقة جديدة!');
+        }
+        if (/كيف حال|كيف الحال|شو اخبار|كيفك|عامل ايه|ازيك|شلونك|how are you|how r u|what.?s up|how is it going/.test(norm)) {
+          return isEn
+            ? 'I am doing great, thank you for asking! 😊 Ready to help you with your notes, tasks, and XP. How can I assist you today?'
+            : 'الحمد لله بألف خير! 😊 جاهز أساعدك بملاحظاتك، مهامك، وأسئلتك. كيف أقدر أخدمك اليوم؟';
+        }
+        if (/شكرا|مشكور|يسلمو|يعطيك العافيه|تسلم|thanks|thank you|thx/.test(norm)) {
+          return isEn
+            ? 'You are most welcome! 😊 Anytime you need help, I am right here.'
+            : 'على الرحب والسعة! 😊 أنا دائماً هنا لمساعدتك في أي وقت.';
+        }
+        if (/صباح الخير|صباح النور|مساء الخير|مساء النور|good morning|good evening|good afternoon/.test(norm)) {
+          return isEn
+            ? ('Good day' + userCall + '! 🌟 Wishing you a wonderful, productive day. Tell me if you want to check your tasks or write a note!')
+            : ('أهلاً بك' + userCall + '! أتمنى لك وقتاً جميلاً ومليئاً بالإنجازات 🌟. أخبرني إذا تحب نراجع مهامك أو نكتب ملاحظة جديدة!');
+        }
+        if (/^(?:مرحب|اهلا|اهلين|هلا|هاي|hello|hi\b|hey\b)/.test(norm)) {
+          return isEn
+            ? ('Hey' + userCall + '! 👋 Welcome! How can I help you today? (Ask me about your notes, tasks, XP, or type "help" to see all features.)')
+            : ('أهلاً وسهلاً' + userCall + '! 👋 يسعدني تواجدك. كيف أقدر أساعدك اليوم؟ (تقدر تسألني عن ملاحظاتك، مهامك، أو تكتب "مساعدة" لعرض كل ميزاتي.)');
+        }
+
+        // 9. Identity & Capabilities List
+        if (/مين انت|من انت|شو بتعمل|شو ميزاتك|مساعده|who are you|what can you do|help\b/.test(norm)) {
+          return isEn
+            ? 'Hey! I am Ahmad 🤖 — your smart assistant in Vaunter XP. Here is what I can do for you:\n• Manage notes & tasks ("pin note 2", "open note 1", "complete task 1", "add task Study at 5")\n• Tell current time & date ("what time is it?", "what is the date?")\n• Explain any app feature ("how to lock a note?", "how to create an account?")\n• Give study, productivity & wellness tips!'
+            : 'أهلاً بك! أنا أحمد 🤖 — مساعدك الذكي في تطبيق Vaunter XP.\nإليك ما أقدر أن أفعله لك فوراً:\n• التحكم بالملاحظات والمهام: "ثبت لي الملاحظة الثانية"، "أنجزت المهمة 1"، "أضف مهمة..."، "اكتب ملاحظة..."\n• الوقت والتاريخ: "كم الساعة؟"، "شو تاريخ اليوم؟"\n• شرح ميزات التطبيق: "كيف أقفل ملاحظة؟"، "كيف أنشئ حساب؟"، "كيف أغير اللغة؟"\n• نصائح للدراسة، تنظيم الوقت، والصحة!';
+        }
+
+        // 10. Clean User-Friendly Fallback (no technical jargon)
+        return isEn
+          ? 'Sorry, I did not quite understand your message 😅.\nHere is what I can help you with:\n• Notes & Tasks: "pin note 2", "add task Study at 5", "save note Idea", "complete task 1"\n• Progress & Summary: "my XP", "my remaining tasks", "summarize my notes"\n• App Guide: "how to lock a note?", "how to create an account?", "how to change language?"\n• Time & Date: "what time is it?", "what is the date?"'
+          : 'عذراً، لم أفهم رسالتك تماماً 😅.\nإليك الميزات التي أقدر أساعدك بها:\n• الملاحظات والمهام: "ثبت لي الملاحظة الثانية"، "أضف مهمة ... الساعة 5"، "اكتب ملاحظة ..." ، "أنجزت المهمة 1"\n• التقدم والملخص: "كم XP باقيلي؟"، "شو مهامي المتبقية؟"، "لخّص ملاحظاتي"\n• دليل التطبيق: "كيف أقفل ملاحظة؟"، "كيف أنشئ حساب؟"، "كيف أغير اللغة؟"\n• الوقت والتاريخ: "كم الساعة؟"، "شو تاريخ اليوم؟"';
+      }
+
+      function callOnlineAhmad(promptText, onDone) {
+        var st = computeXpStats();
+        var ctx = 'User name: ' + (profile.name || 'User') + '. Level: ' + st.lvl + ' (' + st.rem + '/' + st.target + ' XP). Streak: ' + st.stCount + '. Notes count: ' + st.validNotes.length + '. Pending tasks: ' + st.pendingSlots.map(function (s) { return s.text; }).join(', ');
+        var msgs = [
+          { role: 'system', content: 'You are Ahmad, a warm, concise, helpful AI assistant inside the Vaunter XP notes & tasks app. Reply in the same language as the user. User context: ' + ctx }
+        ].concat(ahmadHistory.slice(-6)).concat([{ role: 'user', content: promptText }]);
+
+        var isOr = ahmadCfg.provider === 'openrouter';
+        var url = isOr ? 'https://openrouter.ai/api/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
+        var model = isOr ? 'openrouter/free' : 'openai/gpt-oss-120b';
+        var headers = {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + ahmadCfg.apiKey
+        };
+        var bodyStr = JSON.stringify({ model: model, messages: msgs, temperature: 0.7, max_tokens: 500 });
+
+        function handleResp(status, text) {
+          try {
+            var data = JSON.parse(text || '{}');
+            var reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+            if (status >= 200 && status < 300 && reply) {
+              onDone(null, reply.trim());
+            } else {
+              onDone((data && data.error && data.error.message) || ('HTTP ' + status));
+            }
+          } catch (e) {
+            onDone('Parse error');
+          }
+        }
+
+        if (window.AndroidHttp && typeof window.AndroidHttp.request === 'function') {
+          try {
+            var resJson = window.AndroidHttp.request('POST', url, JSON.stringify(headers), bodyStr);
+            var parsed = JSON.parse(resJson);
+            handleResp(parsed.status || 0, parsed.body || '');
+            return;
+          } catch (e) {}
+        }
+        fetch(url, { method: 'POST', headers: headers, body: bodyStr })
+          .then(function (r) { return r.text().then(function (txt) { handleResp(r.status, txt); }); })
+          .catch(function (err) { onDone(err && err.message ? err.message : 'Network error'); });
+      }
+
+      function handleSendAhmad(customText) {
+        var txt = (typeof customText === 'string' ? customText : (ahmadInput ? ahmadInput.value : '')).trim();
+        if (!txt) return;
+        if (ahmadInput && typeof customText !== 'string') ahmadInput.value = '';
+        appendAhmadBubble('user', txt);
+
+        if (/^(?:أضف مهمة|اضف مهمة|مهمة جديدة|ذكرني|add task|new task|اكتب ملاحظة|احفظ ملاحظة|أضف ملاحظة|اضف ملاحظة|سجل ملاحظة|add note|save note|write note|ثبت|ثبّت|تثبيت|الغي تثبيت|ألغ تثبيت|فك تثبيت|pin|unpin|افتح|open|احذف|امسح|delete|انجزت|أنجزت|خلصت|complete|اقرا|اقرأ|read|اوقف|stop|حول|حوّل|غير|غيّر|change|switch|ثبتها|ثبتيها|افتحها|اقراها|اقرأها|اسمعها|احذفها|امسحها|لخصها|انجزتها|خلصتها|pin it|unpin it|open it|read it|delete it|summarize it|complete it)/i.test(txt) || !ahmadCfg.apiKey) {
+          var offlineReply = generateAhmadOfflineReply(txt);
+          ahmadHistory.push({ role: 'user', content: txt }, { role: 'assistant', content: offlineReply });
+          setTimeout(function () { appendAhmadBubble('ai', offlineReply); }, 180);
+          return;
+        }
+
+        var thinkingEl = appendAhmadBubble('ai', profile.lang === 'en' ? 'Thinking...' : 'جاري التفكير...');
+        callOnlineAhmad(txt, function (err, reply) {
+          if (err) {
+            var fallback = generateAhmadOfflineReply(txt);
+            thinkingEl.textContent = fallback;
+          } else {
+            ahmadHistory.push({ role: 'user', content: txt }, { role: 'assistant', content: reply });
+            thinkingEl.textContent = reply;
+            currentAhmadMsgs.push({ role: 'ai', text: reply });
+            saveCurrentAhmadSessionToHistory();
+          }
+          if (ahmadMessagesEl) ahmadMessagesEl.scrollTop = ahmadMessagesEl.scrollHeight;
+        });
+      }
+
+      if (sendAhmadBtn) sendAhmadBtn.addEventListener('click', function () { handleSendAhmad(); });
+      if (ahmadInput) ahmadInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleSendAhmad();
+        }
+      });
+      if (ahmadChipsBar) ahmadChipsBar.addEventListener('click', function (e) {
+        var chip = e.target.closest('[data-ahmad-q]');
+        if (!chip) return;
+        handleSendAhmad(chip.getAttribute('data-ahmad-q'));
+      });
+      loadAhmadCfg();
 
       loadProfile();
       applyTheme();
