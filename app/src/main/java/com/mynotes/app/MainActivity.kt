@@ -26,6 +26,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.google.firebase.messaging.FirebaseMessaging
 import org.json.JSONObject
 import java.io.DataOutputStream
 import java.io.File
@@ -78,6 +79,12 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         tts = TextToSpeech(this, this)
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 205)
+            }
+        }
+
         webView = WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -111,6 +118,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             addJavascriptInterface(AndroidRecorder(), "AndroidRecorder")
             addJavascriptInterface(AndroidChatRecorder(), "AndroidChatRecorder")
             addJavascriptInterface(AndroidAlarm(), "AndroidAlarm")
+            addJavascriptInterface(AndroidPush(), "AndroidPush")
             loadUrl("file:///android_asset/index.html")
         }
 
@@ -171,6 +179,20 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         } else {
             @Suppress("DEPRECATION")
             MediaRecorder()
+        }
+    }
+
+    inner class AndroidPush {
+        @JavascriptInterface
+        fun requestToken() {
+            FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+                if (!token.isNullOrEmpty()) {
+                    val quoted = JSONObject.quote(token)
+                    runOnUiThread {
+                        webView.evaluateJavascript("if(window.__onFcmToken)window.__onFcmToken($quoted);", null)
+                    }
+                }
+            }
         }
     }
 
@@ -437,24 +459,4 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     set(Calendar.SECOND, 0)
                     if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
                 }
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
-            } catch (_: Exception) {}
-        }
-
-        @JavascriptInterface
-        fun cancelAlarm(index: Int) {
-            try {
-                val cls = Class.forName("com.mynotes.app.AlarmReceiver")
-                val am = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-                val intent = Intent(this@MainActivity, cls)
-                val pi = PendingIntent.getBroadcast(
-                    this@MainActivity,
-                    1000 + index,
-                    intent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                am.cancel(pi)
-            } catch (_: Exception) {}
-        }
-    }
-}
+                am.setExactAndAllowWh
