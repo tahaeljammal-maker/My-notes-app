@@ -459,4 +459,24 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     set(Calendar.SECOND, 0)
                     if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
                 }
-                am.setExactAndAllowWh
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
+            } catch (_: Exception) {}
+        }
+
+        @JavascriptInterface
+        fun cancelAlarm(index: Int) {
+            try {
+                val cls = Class.forName("com.mynotes.app.AlarmReceiver")
+                val am = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                val intent = Intent(this@MainActivity, cls)
+                val pi = PendingIntent.getBroadcast(
+                    this@MainActivity,
+                    1000 + index,
+                    intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                am.cancel(pi)
+            } catch (_: Exception) {}
+        }
+    }
+}
