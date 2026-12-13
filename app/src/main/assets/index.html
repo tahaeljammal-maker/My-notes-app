@@ -1930,10 +1930,107 @@
     .chat-input-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 10px;
       border-top: 1px solid #e2e8f0;
       background: #f8fafc;
+    }
+    .chat-media-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .chat-media-btn:active { transform: scale(0.94); }
+    .chat-media-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    html.dark .chat-media-btn {
+      background: #0b1022;
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #e2e8f0;
+    }
+    .chat-media-btn.recording {
+      background: #ef4444 !important;
+      border-color: #f87171 !important;
+      color: #ffffff !important;
+      width: auto;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      gap: 4px;
+      animation: pulseRec 1.1s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    .chat-media-img {
+      max-width: 220px;
+      max-height: 240px;
+      border-radius: 10px;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+      margin-top: 2px;
+    }
+    .chat-voice-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 210px;
+    }
+    .chat-voice-meta {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chat-media-audio {
+      width: 215px;
+      max-width: 100%;
+      height: 36px;
+      border-radius: 8px;
+    }
+    .chat-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .chat-lightbox.show { display: flex; }
+    .chat-lightbox img {
+      max-width: 96vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+    }
+    .chat-lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
     }
     html.dark .chat-input-bar {
       background: #0f172a;
@@ -2745,9 +2842,18 @@
           </div>
           <div id="chatMessagesEl" class="chat-messages"></div>
           <div class="chat-input-bar">
+            <input id="chatImageInput" type="file" accept="image/*" style="display:none;" />
+            <input id="chatAudioFallbackInput" type="file" accept="audio/*" style="display:none;" />
+            <button id="chatImageBtn" type="button" class="chat-media-btn" title="إرسال صورة">🖼️</button>
+            <button id="chatVoiceBtn" type="button" class="chat-media-btn" title="تسجيل رسالة صوتية">🎙️</button>
+            <button id="chatVoiceCancelBtn" type="button" class="chat-media-btn" style="display:none;" title="إلغاء التسجيل">✕</button>
             <input id="chatMessageInput" type="text" class="friends-input" placeholder="اكتب رسالة..." />
             <button id="sendChatBtn" type="button" class="new-btn" style="flex-shrink:0;">إرسال</button>
           </div>
+        </div>
+        <div id="chatImageLightbox" class="chat-lightbox" role="dialog" aria-modal="true">
+          <button id="chatLightboxClose" type="button" class="chat-lightbox-close" aria-label="Close">✕</button>
+          <img id="chatLightboxImg" src="" alt="preview" />
         </div>
       </div>
     </section>
@@ -2995,6 +3101,7 @@
       var APPWRITE_ENDPOINT = 'https://nyc.cloud.appwrite.io/v1';
       var APPWRITE_PROJECT_ID = '6b1e7116000db8872c2a';
       var APPWRITE_DB_ID = '6b1e73f400226aa36771';
+      var APPWRITE_BUCKET_ID = '6b1ef7cb0032361cf5f0';
       var TABLE_PROFILES = 'profiles';
       var TABLE_FRIENDS = '6b1e78f40018812766da';
       var TABLE_MESSAGES = '6b1e7bb6000c534d91b5';
@@ -3048,6 +3155,11 @@
           alreadyFriends: 'هذا الشخص مضاف بالفعل في أصدقائك',
           friendAdded: 'تمت إضافة الصديق بنجاح!',
           sharedNoteBadge: '📝 ملاحظة مشتركة',
+          uploadingMedia: 'جاري الرفع...',
+          mediaUploadErr: 'تعذر رفع الملف، تأكد من الاتصال وصلاحيات الرفع',
+          micUnavailable: 'الميكروفون غير متاح هنا، يمكنك اختيار ملف صوتي',
+          voiceMsgLabel: 'رسالة صوتية',
+          recordingCancelled: 'تم إلغاء التسجيل',
           tasksTab: 'المهام اليومية',
           expensesTab: 'المصاريف',
           expTrackerTitle: 'حسبة المصاريف الشهرية',
@@ -3382,7 +3494,12 @@
           cantAddSelf: 'You cannot add yourself!',
           alreadyFriends: 'Already in your friends list',
           friendAdded: 'Friend added!',
-          sharedNoteBadge: '📝 Shared Note'
+          sharedNoteBadge: '📝 Shared Note',
+          uploadingMedia: 'Uploading...',
+          mediaUploadErr: 'Upload failed, check connection or permissions',
+          micUnavailable: 'Microphone unavailable here, pick an audio file instead',
+          voiceMsgLabel: 'Voice message',
+          recordingCancelled: 'Recording cancelled'
         }
       };
 
@@ -3497,6 +3614,14 @@
       var chatMessagesEl = document.getElementById('chatMessagesEl');
       var chatMessageInput = document.getElementById('chatMessageInput');
       var sendChatBtn = document.getElementById('sendChatBtn');
+      var chatImageBtn = document.getElementById('chatImageBtn');
+      var chatImageInput = document.getElementById('chatImageInput');
+      var chatAudioFallbackInput = document.getElementById('chatAudioFallbackInput');
+      var chatVoiceBtn = document.getElementById('chatVoiceBtn');
+      var chatVoiceCancelBtn = document.getElementById('chatVoiceCancelBtn');
+      var chatImageLightbox = document.getElementById('chatImageLightbox');
+      var chatLightboxImg = document.getElementById('chatLightboxImg');
+      var chatLightboxClose = document.getElementById('chatLightboxClose');
       var shareNoteModal = document.getElementById('shareNoteModal');
       var shareNoteModalTitle = document.getElementById('shareNoteModalTitle');
       var shareNoteList = document.getElementById('shareNoteList');
@@ -5239,6 +5364,62 @@
           return data;
         });
       }
+      function awGetMediaUrl(fileId) {
+        return APPWRITE_ENDPOINT + '/storage/buckets/' + APPWRITE_BUCKET_ID + '/files/' + encodeURIComponent(fileId) + '/view?project=' + encodeURIComponent(APPWRITE_PROJECT_ID);
+      }
+      function blobToBase64(blob) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onloadend = function () {
+            var res = String(reader.result || '');
+            var idx = res.indexOf(',');
+            resolve(idx >= 0 ? res.slice(idx + 1) : res);
+          };
+          reader.onerror = function () { reject(new Error('File read error')); };
+          reader.readAsDataURL(blob);
+        });
+      }
+      async function awUploadFile(blob, fileName, mimeType) {
+        var url = APPWRITE_ENDPOINT + '/storage/buckets/' + APPWRITE_BUCKET_ID + '/files';
+        if (window.AndroidHttp && typeof window.AndroidHttp.uploadFile === 'function') {
+          var b64 = await blobToBase64(blob);
+          return new Promise(function (resolve, reject) {
+            var cbName = '__awUpCb_' + (++_httpCbSeq);
+            window[cbName] = function (status, rawText) {
+              try { delete window[cbName]; } catch (e) {}
+              var data = {};
+              try { data = rawText ? JSON.parse(rawText) : {}; } catch (e) {}
+              if (status >= 200 && status < 300 && data.$id) {
+                resolve(data);
+              } else {
+                reject(new Error(data.message || ('HTTP ' + status)));
+              }
+            };
+            try {
+              window.AndroidHttp.uploadFile(url, APPWRITE_PROJECT_ID, fileName, mimeType || 'application/octet-stream', b64, cbName);
+            } catch (e) {
+              try { delete window[cbName]; } catch (err) {}
+              reject(e);
+            }
+          });
+        }
+        var fd = new FormData();
+        fd.append('fileId', 'unique()');
+        fd.append('file', blob, fileName);
+        var res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'X-Appwrite-Project': APPWRITE_PROJECT_ID
+          },
+          body: fd
+        });
+        var data = {};
+        try { data = await res.json(); } catch (e) {}
+        if (!res.ok || !data.$id) {
+          throw new Error(data.message || ('HTTP ' + res.status));
+        }
+        return data;
+      }
       async function awListRows(tableId, queries) {
         var qs = '';
         if (queries && queries.length) {
@@ -5555,6 +5736,10 @@
       });
 
       chatBackBtn.addEventListener('click', function () {
+        if (typeof chatMediaRecorder !== 'undefined' && chatMediaRecorder && chatMediaRecorder.state === 'recording') {
+          chatRecCancelFlag = true;
+          try { chatMediaRecorder.stop(); } catch (e) { resetChatVoiceUI(); }
+        }
         stopChatPolling();
         activeFriendRow = null;
         renderFriendsArea();
@@ -5649,6 +5834,45 @@
               fallbackSpan.textContent = rawText;
               bub.appendChild(fallbackSpan);
             }
+          } else if (rawText.indexOf('[[IMG]]') === 0) {
+            var imgId = rawText.slice(7).trim();
+            if (imgId) {
+              var imgEl = document.createElement('img');
+              imgEl.className = 'chat-media-img';
+              imgEl.loading = 'lazy';
+              imgEl.alt = 'image';
+              var imgUrl = awGetMediaUrl(imgId);
+              imgEl.src = imgUrl;
+              imgEl.addEventListener('click', function () {
+                if (chatLightboxImg && chatImageLightbox) {
+                  chatLightboxImg.src = imgUrl;
+                  chatImageLightbox.classList.add('show');
+                }
+              });
+              bub.appendChild(imgEl);
+            }
+          } else if (rawText.indexOf('[[VOICE]]') === 0) {
+            var vParts = rawText.slice(9).trim().split('|');
+            var vId = vParts[0] || '';
+            var vDur = parseInt(vParts[1] || '0', 10) || 0;
+            if (vId) {
+              var vWrap = document.createElement('div');
+              vWrap.className = 'chat-voice-wrap';
+              var vMeta = document.createElement('div');
+              vMeta.className = 'chat-voice-meta';
+              var mins = Math.floor(vDur / 60);
+              var secs = vDur % 60;
+              var durLabel = vDur > 0 ? (' ' + mins + ':' + (secs < 10 ? '0' : '') + secs) : '';
+              vMeta.textContent = '🎙️ ' + t('voiceMsgLabel') + durLabel;
+              var audEl = document.createElement('audio');
+              audEl.className = 'chat-media-audio';
+              audEl.controls = true;
+              audEl.preload = 'metadata';
+              audEl.src = awGetMediaUrl(vId);
+              vWrap.appendChild(vMeta);
+              vWrap.appendChild(audEl);
+              bub.appendChild(vWrap);
+            }
           } else {
             var txtEl = document.createElement('span');
             txtEl.textContent = rawText;
@@ -5716,6 +5940,210 @@
           sendChatBtn.click();
         }
       });
+
+      function setChatMediaBusy(busy) {
+        if (chatImageBtn) chatImageBtn.disabled = busy;
+        if (chatVoiceBtn) chatVoiceBtn.disabled = busy;
+        if (sendChatBtn) sendChatBtn.disabled = busy;
+      }
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve) {
+          try {
+            var img = new Image();
+            var objUrl = URL.createObjectURL(file);
+            img.onload = function () {
+              try { URL.revokeObjectURL(objUrl); } catch (e) {}
+              var maxDim = 1280;
+              var w = img.naturalWidth || img.width;
+              var h = img.naturalHeight || img.height;
+              if (!w || !h) { resolve({ blob: file, name: file.name || 'photo.jpg', type: file.type || 'image/jpeg' }); return; }
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+                else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              canvas.toBlob(function (blob) {
+                if (blob) resolve({ blob: blob, name: 'img_' + Date.now() + '.jpg', type: 'image/jpeg' });
+                else resolve({ blob: file, name: file.name || 'photo.jpg', type: file.type || 'image/jpeg' });
+              }, 'image/jpeg', 0.8);
+            };
+            img.onerror = function () {
+              try { URL.revokeObjectURL(objUrl); } catch (e) {}
+              resolve({ blob: file, name: file.name || 'photo.jpg', type: file.type || 'image/jpeg' });
+            };
+            img.src = objUrl;
+          } catch (e) {
+            resolve({ blob: file, name: file.name || 'photo.jpg', type: file.type || 'image/jpeg' });
+          }
+        });
+      }
+
+      async function uploadAndSendChatImage(file) {
+        if (!file || !onlineUser || !activeFriendRow) return;
+        setChatMediaBusy(true);
+        showToast(t('uploadingMedia'));
+        try {
+          var prepared = await compressImageFile(file);
+          var uploaded = await awUploadFile(prepared.blob, prepared.name, prepared.type);
+          await sendOnlineMessage('[[IMG]]' + uploaded.$id);
+        } catch (err) {
+          showToast(t('mediaUploadErr'));
+        } finally {
+          setChatMediaBusy(false);
+        }
+      }
+
+      async function uploadAndSendChatAudio(blob, fileName, mimeType, durationSec) {
+        if (!blob || !onlineUser || !activeFriendRow) return;
+        setChatMediaBusy(true);
+        showToast(t('uploadingMedia'));
+        try {
+          var uploaded = await awUploadFile(blob, fileName, mimeType);
+          await sendOnlineMessage('[[VOICE]]' + uploaded.$id + '|' + (durationSec || 0));
+        } catch (err) {
+          showToast(t('mediaUploadErr'));
+        } finally {
+          setChatMediaBusy(false);
+        }
+      }
+
+      if (chatImageBtn && chatImageInput) {
+        chatImageBtn.addEventListener('click', function () {
+          chatImageInput.value = '';
+          chatImageInput.click();
+        });
+        chatImageInput.addEventListener('change', function () {
+          var f = chatImageInput.files && chatImageInput.files[0];
+          if (f) uploadAndSendChatImage(f);
+        });
+      }
+
+      if (chatAudioFallbackInput) {
+        chatAudioFallbackInput.addEventListener('change', function () {
+          var f = chatAudioFallbackInput.files && chatAudioFallbackInput.files[0];
+          if (f) uploadAndSendChatAudio(f, f.name || ('voice_' + Date.now() + '.m4a'), f.type || 'audio/mp4', 0);
+        });
+      }
+
+      var chatMediaRecorder = null;
+      var chatAudioChunks = [];
+      var chatAudioStream = null;
+      var chatRecTimer = null;
+      var chatRecSeconds = 0;
+      var chatRecCancelFlag = false;
+
+      function resetChatVoiceUI() {
+        if (chatRecTimer) { clearInterval(chatRecTimer); chatRecTimer = null; }
+        if (chatVoiceBtn) {
+          chatVoiceBtn.classList.remove('recording');
+          chatVoiceBtn.textContent = '🎙️';
+        }
+        if (chatVoiceCancelBtn) chatVoiceCancelBtn.style.display = 'none';
+        if (chatAudioStream) {
+          try {
+            chatAudioStream.getTracks().forEach(function (tr) { tr.stop(); });
+          } catch (e) {}
+          chatAudioStream = null;
+        }
+        chatMediaRecorder = null;
+      }
+
+      if (chatVoiceCancelBtn) {
+        chatVoiceCancelBtn.addEventListener('click', function () {
+          chatRecCancelFlag = true;
+          if (chatMediaRecorder && chatMediaRecorder.state !== 'inactive') {
+            try { chatMediaRecorder.stop(); } catch (e) { resetChatVoiceUI(); }
+          } else {
+            resetChatVoiceUI();
+          }
+          showToast(t('recordingCancelled'));
+        });
+      }
+
+      if (chatVoiceBtn) {
+        chatVoiceBtn.addEventListener('click', async function () {
+          if (chatMediaRecorder && chatMediaRecorder.state === 'recording') {
+            chatRecCancelFlag = false;
+            try { chatMediaRecorder.stop(); } catch (e) { resetChatVoiceUI(); }
+            return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            showToast(t('micUnavailable'));
+            if (chatAudioFallbackInput) {
+              chatAudioFallbackInput.value = '';
+              chatAudioFallbackInput.click();
+            }
+            return;
+          }
+          try {
+            chatAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            var mime = '';
+            var candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+            for (var i = 0; i < candidates.length; i++) {
+              if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
+                mime = candidates[i];
+                break;
+              }
+            }
+            chatAudioChunks = [];
+            chatRecSeconds = 0;
+            chatRecCancelFlag = false;
+            chatMediaRecorder = mime ? new MediaRecorder(chatAudioStream, { mimeType: mime }) : new MediaRecorder(chatAudioStream);
+            chatMediaRecorder.ondataavailable = function (ev) {
+              if (ev.data && ev.data.size > 0) chatAudioChunks.push(ev.data);
+            };
+            chatMediaRecorder.onstop = function () {
+              var recordedSec = chatRecSeconds;
+              var wasCancelled = chatRecCancelFlag;
+              var finalMime = (chatMediaRecorder && chatMediaRecorder.mimeType) || mime || 'audio/webm';
+              var chunksCopy = chatAudioChunks.slice();
+              resetChatVoiceUI();
+              if (wasCancelled || !chunksCopy.length) return;
+              var ext = finalMime.indexOf('mp4') >= 0 ? 'm4a' : (finalMime.indexOf('ogg') >= 0 ? 'ogg' : 'webm');
+              var audioBlob = new Blob(chunksCopy, { type: finalMime });
+              uploadAndSendChatAudio(audioBlob, 'voice_' + Date.now() + '.' + ext, finalMime, recordedSec);
+            };
+            chatMediaRecorder.start();
+            chatVoiceBtn.classList.add('recording');
+            chatVoiceBtn.textContent = '⏹️ 0:00';
+            if (chatVoiceCancelBtn) chatVoiceCancelBtn.style.display = 'inline-flex';
+            chatRecTimer = setInterval(function () {
+              chatRecSeconds++;
+              var m = Math.floor(chatRecSeconds / 60);
+              var s = chatRecSeconds % 60;
+              if (chatVoiceBtn) chatVoiceBtn.textContent = '⏹️ ' + m + ':' + (s < 10 ? '0' : '') + s;
+              if (chatRecSeconds >= 120 && chatMediaRecorder && chatMediaRecorder.state === 'recording') {
+                chatMediaRecorder.stop();
+              }
+            }, 1000);
+          } catch (err) {
+            resetChatVoiceUI();
+            showToast(t('micUnavailable'));
+            if (chatAudioFallbackInput) {
+              chatAudioFallbackInput.value = '';
+              chatAudioFallbackInput.click();
+            }
+          }
+        });
+      }
+
+      if (chatLightboxClose && chatImageLightbox) {
+        chatLightboxClose.addEventListener('click', function () {
+          chatImageLightbox.classList.remove('show');
+          if (chatLightboxImg) chatLightboxImg.src = '';
+        });
+        chatImageLightbox.addEventListener('click', function (e) {
+          if (e.target === chatImageLightbox) {
+            chatImageLightbox.classList.remove('show');
+            if (chatLightboxImg) chatLightboxImg.src = '';
+          }
+        });
+      }
 
       openShareNoteBtn.addEventListener('click', function () {
         shareNoteList.innerHTML = '';
