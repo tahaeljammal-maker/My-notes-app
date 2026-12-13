@@ -200,8 +200,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     responseText = JSONObject(mapOf("message" to (e.message ?: "Network error"))).toString()
                 }
                 val quoted = JSONObject.quote(responseText)
+                val cbQuoted = JSONObject.quote(cbName)
                 runOnUiThread {
-                    webView.evaluateJavascript("if(window[$cbName])window[$cbName]($status,$quoted);", null)
+                    webView.evaluateJavascript("if(window[$cbQuoted])window[$cbQuoted]($status,$quoted);", null)
                 }
             }.start()
         }
@@ -241,8 +242,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     responseText = JSONObject(mapOf("message" to (e.message ?: "Upload error"))).toString()
                 }
                 val quoted = JSONObject.quote(responseText)
+                val cbQuoted = JSONObject.quote(cbName)
                 runOnUiThread {
-                    webView.evaluateJavascript("if(window[$cbName])window[$cbName]($status,$quoted);", null)
+                    webView.evaluateJavascript("if(window[$cbQuoted])window[$cbQuoted]($status,$quoted);", null)
                 }
             }.start()
         }
