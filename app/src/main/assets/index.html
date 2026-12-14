@@ -2623,6 +2623,161 @@
       border-color: rgba(251, 113, 133, 0.45) !important;
       color: #fda4af !important;
     }
+
+    .profile-bio-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 54px;
+      max-height: 110px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+    .profile-bio-input:focus { border-color: #8b5cf6; }
+    html.dark .profile-bio-input {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    .profile-levels-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    html.dark .profile-levels-card {
+      background: #0f172a;
+      border-color: rgba(192, 132, 252, 0.28);
+    }
+    .lvl-overall-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    html.dark .lvl-overall-row { border-bottom-color: #1e293b; }
+    .lvl-overall-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #a855f7);
+      color: #ffffff;
+    }
+    .lvl-overall-xp {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    html.dark .lvl-overall-xp { color: #94a3b8; }
+    .lvl-cats-list { display: flex; flex-direction: column; gap: 7px; }
+    .lvl-cat-row { display: flex; flex-direction: column; gap: 3px; }
+    .lvl-cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+    html.dark .lvl-cat-head { color: #e2e8f0; }
+    .lvl-cat-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    html.dark .lvl-cat-bar { background: #1e293b; }
+    .lvl-cat-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .lvl-cat-fill.notes { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+    .lvl-cat-fill.tasks { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+    .lvl-cat-fill.friends { background: linear-gradient(90deg, #10b981, #8b5cf6); }
+    .friend-avatar-circle.clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .friend-avatar-circle.clickable:active { transform: scale(0.92); }
+    .chat-friend-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: none;
+      padding: 2px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: inherit;
+      min-width: 0;
+    }
+    .chat-friend-trigger:active { background: rgba(148, 163, 184, 0.16); }
+    .friend-profile-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .friend-profile-big-av {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #f59e0b);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    }
+    .friend-profile-bio-box {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    html.dark .friend-profile-bio-box {
+      background: #0f172a;
+      border-color: #334155;
+      color: #cbd5e1;
+    }
+    .friend-mini-lvls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .friend-mini-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    html.dark .friend-mini-pill {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
   </style>
 </head>
 <body>
@@ -2846,7 +3001,10 @@
           <div class="chat-header">
             <div style="display:flex;align-items:center;gap:8px;min-width:0;">
               <button id="chatBackBtn" type="button" class="action-btn">←</button>
-              <span id="chatFriendName" style="font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+              <button id="chatFriendProfileBtn" type="button" class="chat-friend-trigger">
+                <span id="chatFriendAvatar" class="friend-avatar-circle" style="width:28px;height:28px;font-size:13px;">?</span>
+                <span id="chatFriendName" style="font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+              </button>
               <span id="chatStreakBadge" class="friend-streak-pill">🔥 0</span>
             </div>
             <button id="openShareNoteBtn" type="button" class="action-btn">📝 مشاركة ملاحظة</button>
@@ -2945,6 +3103,22 @@
   </div>
 
   <!-- Account & Settings Modal -->
+  <div id="friendProfileModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="friend-profile-box">
+        <div id="fpAvatarCircle" class="friend-profile-big-av">?</div>
+        <div id="fpUsername" style="font-size:17px;font-weight:800;">@friend</div>
+        <div id="fpFriendCode" style="font-size:12px;font-weight:700;opacity:0.75;">VX-0000</div>
+        <span id="fpOverallLvl" class="lvl-overall-badge">LVL 1</span>
+        <div id="fpMiniLvls" class="friend-mini-lvls"></div>
+        <div id="fpBioBox" class="friend-profile-bio-box">لا توجد نبذة بعد.</div>
+      </div>
+      <div class="modal-actions" style="margin-top:14px;justify-content:center;">
+        <button id="closeFriendProfileBtn" type="button" class="new-btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <div id="profileModal" class="modal-overlay">
     <div class="modal-box settings-modal-box">
       <h3 id="settingsModalTitle" class="modal-title" style="text-align:center;margin-bottom:12px;">الحساب والإعدادات</h3>
@@ -2961,6 +3135,39 @@
 
       <label id="profileNameLabel" for="profileNameInput" class="profile-field-label">الاسم</label>
       <input id="profileNameInput" type="text" class="profile-name-input" placeholder="اكتب اسمك لتجرب بدون إنترنت..." maxlength="40" />
+
+      <label id="profileBioLabel" for="profileBioInput" class="profile-field-label">البايو (نبذة عنك)</label>
+      <textarea id="profileBioInput" class="profile-bio-input" maxlength="300" rows="2" placeholder="اكتب نبذة قصيرة عنك يراها أصدقاؤك..."></textarea>
+
+      <div id="profileLevelsCard" class="profile-levels-card">
+        <div class="lvl-overall-row">
+          <span id="overallLvlBadge" class="lvl-overall-badge">المستوى العام: LVL 1</span>
+          <span id="overallXpTxt" class="lvl-overall-xp">0 / 100 XP</span>
+        </div>
+        <div class="lvl-cats-list">
+          <div class="lvl-cat-row">
+            <div class="lvl-cat-head">
+              <span id="notesLvlLabel">📝 الملاحظات</span>
+              <span id="notesLvlVal">LVL 1 (0/100)</span>
+            </div>
+            <div class="lvl-cat-bar"><div id="notesLvlFill" class="lvl-cat-fill notes" style="width:0%"></div></div>
+          </div>
+          <div class="lvl-cat-row">
+            <div class="lvl-cat-head">
+              <span id="tasksLvlLabel">⚔️ المهام اليومية</span>
+              <span id="tasksLvlVal">LVL 1 (0/100)</span>
+            </div>
+            <div class="lvl-cat-bar"><div id="tasksLvlFill" class="lvl-cat-fill tasks" style="width:0%"></div></div>
+          </div>
+          <div class="lvl-cat-row">
+            <div class="lvl-cat-head">
+              <span id="friendsLvlLabel">🛡️ الأصدقاء</span>
+              <span id="friendsLvlVal">LVL 1 (0/100)</span>
+            </div>
+            <div class="lvl-cat-bar"><div id="friendsLvlFill" class="lvl-cat-fill friends" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
 
       <div id="settingsOnlineBox" style="margin-top:10px;margin-bottom:6px;">
         <span id="onlineAcctSectionLabel" class="profile-field-label" style="display:block;margin-bottom:6px;">إنشاء حساب</span>
@@ -3314,7 +3521,15 @@
           hello: 'أهلاً ',
           welcomeDefaultTitle: 'أهلاً بك في Vaunter XP!',
           welcomeDefaultBody: 'اكتب ملاحظاتك هنا وسيتم حفظها تلقائياً بدون إنترنت. كل ملاحظة تكتبها تعطيك 50 XP، وكل يوم ستريك 🔥 يعطيك 100 XP لرفع مستواك (LVL)!',
-          welcomeNamedBody: 'ما يدور في عقلك اكتبه في المفكرة... كل ملاحظة تكتبها تعطيك 50 XP، وكل يوم ستريك 🔥 يعطيك 100 XP يرفع لك ليفلك (LVL) تلقائياً!'
+          welcomeNamedBody: 'ما يدور في عقلك اكتبه في المفكرة... كل ملاحظة تكتبها تعطيك 50 XP، وكل يوم ستريك 🔥 يعطيك 100 XP يرفع لك ليفلك (LVL) تلقائياً!',
+          bioLabel: 'البايو (نبذة عنك)',
+          bioPh: 'اكتب نبذة قصيرة عنك يراها أصدقاؤك...',
+          overallLvlPrefix: 'المستوى العام: LVL ',
+          notesLvlLbl: '📝 الملاحظات',
+          tasksLvlLbl: '⚔️ المهام اليومية',
+          friendsLvlLbl: '🛡️ الأصدقاء',
+          noBioYet: 'لا توجد نبذة بعد.',
+          closeBtn: 'إغلاق'
         },
         en: {
           appTitle: 'Vaunter XP',
@@ -3467,6 +3682,14 @@
           welcomeDefaultTitle: 'Welcome to Vaunter XP!',
           welcomeDefaultBody: 'Write your notes here and they auto-save offline. Every note earns +50 XP, and every daily streak 🔥 earns +100 XP to level up your LVL!',
           welcomeNamedBody: 'Write what is on your mind... every note earns +50 XP and every daily streak 🔥 gives +100 XP to raise your LVL automatically!',
+          bioLabel: 'Bio (About you)',
+          bioPh: 'Write a short bio for your friends to see...',
+          overallLvlPrefix: 'Overall: LVL ',
+          notesLvlLbl: '📝 Notes',
+          tasksLvlLbl: '⚔️ Daily Tasks',
+          friendsLvlLbl: '🛡️ Friends',
+          noBioYet: 'No bio yet.',
+          closeBtn: 'Close',
           friendsTab: 'Friends',
           authTitle: 'Online Friends Account',
           createAcctBtn: 'Create Account',
@@ -3523,7 +3746,7 @@
       };
       var notes = [];
       var slots = [];
-      var profile = { name: '', avatar: '', lang: 'ar', darkMode: true, voiceGender: 'male', pin: '' };
+      var profile = { name: '', avatar: '', lang: 'ar', darkMode: true, voiceGender: 'male', pin: '', bio: '' };
       var draftAvatar = '';
       var draftLang = 'ar';
       var draftDarkMode = false;
@@ -3728,6 +3951,29 @@
       var avatarFileInput = document.getElementById('avatarFileInput');
       var profileNameLabel = document.getElementById('profileNameLabel');
       var profileNameInput = document.getElementById('profileNameInput');
+      var profileBioInput = document.getElementById('profileBioInput');
+      var profileBioLabel = document.getElementById('profileBioLabel');
+      var overallLvlBadge = document.getElementById('overallLvlBadge');
+      var overallXpTxt = document.getElementById('overallXpTxt');
+      var notesLvlLabel = document.getElementById('notesLvlLabel');
+      var notesLvlVal = document.getElementById('notesLvlVal');
+      var notesLvlFill = document.getElementById('notesLvlFill');
+      var tasksLvlLabel = document.getElementById('tasksLvlLabel');
+      var tasksLvlVal = document.getElementById('tasksLvlVal');
+      var tasksLvlFill = document.getElementById('tasksLvlFill');
+      var friendsLvlLabel = document.getElementById('friendsLvlLabel');
+      var friendsLvlVal = document.getElementById('friendsLvlVal');
+      var friendsLvlFill = document.getElementById('friendsLvlFill');
+      var friendProfileModal = document.getElementById('friendProfileModal');
+      var fpAvatarCircle = document.getElementById('fpAvatarCircle');
+      var fpUsername = document.getElementById('fpUsername');
+      var fpFriendCode = document.getElementById('fpFriendCode');
+      var fpOverallLvl = document.getElementById('fpOverallLvl');
+      var fpMiniLvls = document.getElementById('fpMiniLvls');
+      var fpBioBox = document.getElementById('fpBioBox');
+      var closeFriendProfileBtn = document.getElementById('closeFriendProfileBtn');
+      var chatFriendProfileBtn = document.getElementById('chatFriendProfileBtn');
+      var chatFriendAvatar = document.getElementById('chatFriendAvatar');
       var langSettingLabel = document.getElementById('langSettingLabel');
       var langArBtn = document.getElementById('langArBtn');
       var langEnBtn = document.getElementById('langEnBtn');
@@ -3849,6 +4095,12 @@
         resetAvatarBtn.textContent = t('resetAvatar');
         profileNameLabel.textContent = t('nameLabel');
         profileNameInput.placeholder = t('namePh');
+        if (profileBioLabel) profileBioLabel.textContent = t('bioLabel');
+        if (profileBioInput) profileBioInput.placeholder = t('bioPh');
+        if (notesLvlLabel) notesLvlLabel.textContent = t('notesLvlLbl');
+        if (tasksLvlLabel) tasksLvlLabel.textContent = t('tasksLvlLbl');
+        if (friendsLvlLabel) friendsLvlLabel.textContent = t('friendsLvlLbl');
+        if (closeFriendProfileBtn) closeFriendProfileBtn.textContent = t('closeBtn');
         langSettingLabel.textContent = t('langLabel');
         themeSettingLabel.textContent = t('themeLabel');
         themeLightBtn.textContent = t('lightMode');
@@ -3899,6 +4151,7 @@
               profile.darkMode = Boolean(parsed.darkMode);
               profile.voiceGender = parsed.voiceGender === 'female' ? 'female' : 'male';
               profile.pin = typeof parsed.pin === 'string' ? parsed.pin : '';
+              profile.bio = typeof parsed.bio === 'string' ? parsed.bio : '';
             }
           }
         } catch (e) {
@@ -5156,6 +5409,8 @@
         draftDarkMode = Boolean(profile.darkMode);
         draftVoiceGender = profile.voiceGender === 'female' ? 'female' : 'male';
         profileNameInput.value = profile.name || '';
+        if (profileBioInput) profileBioInput.value = profile.bio || '';
+        updateXpHud();
         pinSettingInput.value = profile.pin || '';
         renderDraftSettingsUI();
         profileModal.classList.add('show');
@@ -5246,6 +5501,7 @@
       });
       saveProfileBtn.addEventListener('click', function () {
         profile.name = profileNameInput.value.trim();
+        profile.bio = profileBioInput ? profileBioInput.value.trim().slice(0, 300) : '';
         profile.avatar = draftAvatar;
         profile.lang = draftLang;
         profile.pin = pinSettingInput.value.trim();
@@ -5266,6 +5522,7 @@
         renderEditor();
         renderSlots();
         profileModal.classList.remove('show');
+        if (typeof syncProfileStatsToServer === 'function') syncProfileStatsToServer(true);
         showToast(profile.name ? (t('hello') + profile.name + '!') : t('settingsSaved'));
       });
 
@@ -5593,6 +5850,7 @@
           }
           authPasswordInput.value = '';
           onlineAuthModal.classList.remove('show');
+          if (onlineUser && onlineUser.userId) restoreProfileFromServer(onlineUser.userId);
           renderFriendsArea();
         } catch (err) {
           showAuthError(err.message || 'Error');
@@ -5699,8 +5957,12 @@
           var left = document.createElement('div');
           left.className = 'friend-row-left';
           var av = document.createElement('div');
-          av.className = 'friend-avatar-circle';
+          av.className = 'friend-avatar-circle clickable';
           av.textContent = (peer.name || '?').slice(0, 1).toUpperCase();
+          av.addEventListener('click', function (e) {
+            e.stopPropagation();
+            openFriendProfileModal(peer.id, peer.name);
+          });
           var nm = document.createElement('span');
           nm.className = 'friend-name-txt';
           nm.textContent = peer.name || 'Friend';
@@ -5762,6 +6024,7 @@
             lastDate: ''
           });
           addFriendCodeInput.value = '';
+          awardCategoryXp('friends', 50);
           showToast(t('friendAdded'));
           await fetchAndRenderFriends();
         } catch (err) {
@@ -5782,8 +6045,69 @@
         renderFriendsArea();
       });
 
+      var _friendProfileCache = {};
+      async function openFriendProfileModal(peerId, peerName) {
+        if (!friendProfileModal) return;
+        fpAvatarCircle.textContent = (peerName || '?').slice(0, 1).toUpperCase();
+        fpUsername.textContent = '@' + (peerName || 'Friend');
+        fpFriendCode.textContent = '...';
+        fpOverallLvl.textContent = 'LVL 1';
+        fpMiniLvls.innerHTML = '';
+        fpBioBox.textContent = t('noBioYet');
+        friendProfileModal.classList.add('show');
+        try {
+          var prof = _friendProfileCache[peerId];
+          if (!prof) {
+            var rows = await awListRows(TABLE_PROFILES, [
+              { method: 'equal', attribute: 'userId', values: [peerId] }
+            ]);
+            prof = rows.find(function (r) { return r.userId === peerId; });
+            if (prof) _friendProfileCache[peerId] = prof;
+          }
+          if (prof) {
+            fpUsername.textContent = '@' + (prof.username || peerName || 'Friend');
+            fpFriendCode.textContent = prof.friendCode || '';
+            var bioTxt = (prof.bio || '').trim();
+            fpBioBox.textContent = bioTxt || t('noBioYet');
+            var overallLvl = Number(prof.level) || 1;
+            if (prof.xpData) {
+              try {
+                var fx = JSON.parse(prof.xpData);
+                var nL = calcLevelFromXp(fx.notesXp || 0).level;
+                var tL = calcLevelFromXp(fx.tasksXp || 0).level;
+                var fL = calcLevelFromXp(fx.friendsXp || 0).level;
+                overallLvl = calcLevelFromXp((Number(fx.notesXp) || 0) + (Number(fx.tasksXp) || 0) + (Number(fx.friendsXp) || 0)).level;
+                fpMiniLvls.innerHTML =
+                  '<span class="friend-mini-pill">📝 LVL ' + nL + '</span>' +
+                  '<span class="friend-mini-pill">⚔️ LVL ' + tL + '</span>' +
+                  '<span class="friend-mini-pill">🛡️ LVL ' + fL + '</span>';
+              } catch (e) {}
+            }
+            fpOverallLvl.textContent = t('overallLvlPrefix') + overallLvl;
+          }
+        } catch (e) {}
+      }
+      if (closeFriendProfileBtn) {
+        closeFriendProfileBtn.addEventListener('click', function () {
+          friendProfileModal.classList.remove('show');
+        });
+      }
+      if (friendProfileModal) {
+        friendProfileModal.addEventListener('click', function (e) {
+          if (e.target === friendProfileModal) friendProfileModal.classList.remove('show');
+        });
+      }
+      if (chatFriendProfileBtn) {
+        chatFriendProfileBtn.addEventListener('click', function () {
+          if (!activeFriendRow) return;
+          var p = getFriendPeer(activeFriendRow);
+          openFriendProfileModal(p.id, p.name);
+        });
+      }
+
       async function openChatWithFriend(row) {
         var peer = getFriendPeer(row);
+        if (chatFriendAvatar) chatFriendAvatar.textContent = (peer.name || '?').slice(0, 1).toUpperCase();
         chatFriendName.textContent = peer.name;
         chatStreakBadge.textContent = '🔥 ' + (row.streak || 0);
         await fetchAndRenderMessages();
@@ -5936,6 +6260,7 @@
             text: textPayload,
             createdAt: Math.floor(Date.now() / 1000)
           });
+          awardCategoryXp('friends', 10);
           // Update streak if eligible
           var today = getDateStr(0);
           var yesterday = getDateStr(-1);
@@ -6278,16 +6603,31 @@
       });
 
       loadOnlineUser();
-      if (onlineUser) setTimeout(syncFcmTokenToProfile, 1200);
+      if (onlineUser) { setTimeout(syncFcmTokenToProfile, 1200); setTimeout(function () { restoreProfileFromServer(onlineUser.userId); }, 800); }
       updateSettingsOnlineUI();
 
-      function updateXpHud() {
-        var validNotesCount = notes.filter(function (n) { return !isNoteEmpty(n); }).length;
-        var doneCount = slots.filter(function (s) { return Boolean(s && s.done); }).length;
-        var stCount = (taskStreak && taskStreak.count) ? taskStreak.count : 0;
-        var totalXp = (validNotesCount * 50) + (doneCount * 25) + (stCount * 100);
+      var XP_STORAGE_KEY = 'vaunter_xp_v2';
+      var xpState = { notesXp: 0, tasksXp: 0, friendsXp: 0 };
+      try {
+        var rawXp = localStorage.getItem(XP_STORAGE_KEY);
+        if (rawXp) {
+          var parsedXp = JSON.parse(rawXp);
+          if (parsedXp && typeof parsedXp === 'object') {
+            xpState.notesXp = Number(parsedXp.notesXp) || 0;
+            xpState.tasksXp = Number(parsedXp.tasksXp) || 0;
+            xpState.friendsXp = Number(parsedXp.friendsXp) || 0;
+          }
+        }
+      } catch (e) {}
+
+      function persistXpState() {
+        try { localStorage.setItem(XP_STORAGE_KEY, JSON.stringify(xpState)); } catch (e) {}
+      }
+
+      function calcLevelFromXp(xp) {
+        var total = Math.max(0, Number(xp) || 0);
         var lvl = 1;
-        var rem = totalXp;
+        var rem = total;
         var target = 100;
         while (rem >= target) {
           rem -= target;
@@ -6295,10 +6635,112 @@
           target = lvl * 100;
         }
         var pct = Math.min(100, Math.round((rem / target) * 100));
-        if (xpLevelBadge) xpLevelBadge.textContent = 'LVL ' + lvl;
-        if (xpCounterText) xpCounterText.textContent = rem + ' / ' + target + ' XP';
-        if (xpFillBar) xpFillBar.style.width = pct + '%';
+        return { level: lvl, rem: rem, target: target, pct: pct, total: total };
+      }
+
+      var _syncStatsTimer = null;
+      var _lastSyncedStatsJson = '';
+      async function syncProfileStatsToServer(force) {
+        if (!onlineUser || !onlineUser.userId) return;
+        var overall = calcLevelFromXp(xpState.notesXp + xpState.tasksXp + xpState.friendsXp);
+        var payloadObj = {
+          level: overall.level,
+          xpData: JSON.stringify(xpState),
+          bio: (profile.bio || '').slice(0, 300)
+        };
+        var sig = JSON.stringify(payloadObj);
+        if (!force && sig === _lastSyncedStatsJson) return;
+        try {
+          var rows = await awListRows(TABLE_PROFILES, [
+            { method: 'equal', attribute: 'userId', values: [onlineUser.userId] }
+          ]);
+          var prof = rows.find(function (r) { return r.userId === onlineUser.userId; });
+          if (prof && prof.$id) {
+            await awUpdateRow(TABLE_PROFILES, prof.$id, payloadObj);
+            _lastSyncedStatsJson = sig;
+          }
+        } catch (e) {}
+      }
+
+      function scheduleStatsSync() {
+        if (!onlineUser) return;
+        if (_syncStatsTimer) clearTimeout(_syncStatsTimer);
+        _syncStatsTimer = setTimeout(function () { syncProfileStatsToServer(false); }, 2500);
+      }
+
+      async function restoreProfileFromServer(userId) {
+        if (!userId) return;
+        try {
+          var rows = await awListRows(TABLE_PROFILES, [
+            { method: 'equal', attribute: 'userId', values: [userId] }
+          ]);
+          var prof = rows.find(function (r) { return r.userId === userId; });
+          if (!prof) return;
+          var changed = false;
+          if (prof.xpData) {
+            try {
+              var sXp = JSON.parse(prof.xpData);
+              if (sXp && typeof sXp === 'object') {
+                if ((Number(sXp.notesXp) || 0) > xpState.notesXp) { xpState.notesXp = Number(sXp.notesXp); changed = true; }
+                if ((Number(sXp.tasksXp) || 0) > xpState.tasksXp) { xpState.tasksXp = Number(sXp.tasksXp); changed = true; }
+                if ((Number(sXp.friendsXp) || 0) > xpState.friendsXp) { xpState.friendsXp = Number(sXp.friendsXp); changed = true; }
+              }
+            } catch (e) {}
+          }
+          if (typeof prof.bio === 'string' && prof.bio.trim() && !profile.bio) {
+            profile.bio = prof.bio.trim();
+            persistProfile();
+            if (profileBioInput) profileBioInput.value = profile.bio;
+          }
+          if (changed) {
+            persistXpState();
+            updateXpHud();
+          }
+        } catch (e) {}
+      }
+
+      function awardCategoryXp(cat, amount) {
+        var inc = Math.max(0, Number(amount) || 0);
+        if (!inc) return;
+        if (cat === 'notes') xpState.notesXp += inc;
+        else if (cat === 'tasks') xpState.tasksXp += inc;
+        else if (cat === 'friends') xpState.friendsXp += inc;
+        persistXpState();
+        updateXpHud();
+        scheduleStatsSync();
+      }
+
+      function updateXpHud() {
+        var validNotesCount = notes.filter(function (n) { return !isNoteEmpty(n); }).length;
+        var doneCount = slots.filter(function (s) { return Boolean(s && s.done); }).length;
+        var stCount = (taskStreak && taskStreak.count) ? taskStreak.count : 0;
+        var notesFloor = validNotesCount * 50;
+        var tasksFloor = (doneCount * 25) + (stCount * 100);
+        var grew = false;
+        if (notesFloor > xpState.notesXp) { xpState.notesXp = notesFloor; grew = true; }
+        if (tasksFloor > xpState.tasksXp) { xpState.tasksXp = tasksFloor; grew = true; }
+        if (grew) {
+          persistXpState();
+          scheduleStatsSync();
+        }
+        var notesInfo = calcLevelFromXp(xpState.notesXp);
+        var tasksInfo = calcLevelFromXp(xpState.tasksXp);
+        var friendsInfo = calcLevelFromXp(xpState.friendsXp);
+        var overallInfo = calcLevelFromXp(xpState.notesXp + xpState.tasksXp + xpState.friendsXp);
+
+        if (xpLevelBadge) xpLevelBadge.textContent = 'LVL ' + overallInfo.level;
+        if (xpCounterText) xpCounterText.textContent = overallInfo.rem + ' / ' + overallInfo.target + ' XP';
+        if (xpFillBar) xpFillBar.style.width = overallInfo.pct + '%';
         if (xpStreakPill) xpStreakPill.textContent = '🔥 ' + stCount;
+
+        if (overallLvlBadge) overallLvlBadge.textContent = t('overallLvlPrefix') + overallInfo.level;
+        if (overallXpTxt) overallXpTxt.textContent = overallInfo.rem + ' / ' + overallInfo.target + ' XP';
+        if (notesLvlVal) notesLvlVal.textContent = 'LVL ' + notesInfo.level + ' (' + notesInfo.rem + '/' + notesInfo.target + ')';
+        if (notesLvlFill) notesLvlFill.style.width = notesInfo.pct + '%';
+        if (tasksLvlVal) tasksLvlVal.textContent = 'LVL ' + tasksInfo.level + ' (' + tasksInfo.rem + '/' + tasksInfo.target + ')';
+        if (tasksLvlFill) tasksLvlFill.style.width = tasksInfo.pct + '%';
+        if (friendsLvlVal) friendsLvlVal.textContent = 'LVL ' + friendsInfo.level + ' (' + friendsInfo.rem + '/' + friendsInfo.target + ')';
+        if (friendsLvlFill) friendsLvlFill.style.width = friendsInfo.pct + '%';
       }
 
 
