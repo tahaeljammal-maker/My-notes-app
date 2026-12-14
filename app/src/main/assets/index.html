@@ -7597,6 +7597,232 @@
           return pool[Math.floor(Math.random() * pool.length)];
         }
 
+        // 7b. World Facts & Gaming Encyclopedia (Offline Smart Knowledge)
+        if (/برج خليفه|اطول برج|اطول مبني|اطول ناطحه|burj khalifa|tallest building|tallest tower/.test(norm)) {
+          if (typeof ahmadContext === 'object' && ahmadContext) ahmadContext.lastTopic = 'burj';
+          return isEn
+            ? '🏙️ **Burj Khalifa** (Downtown Dubai, UAE) — The tallest structure in human history:\n' +
+              '• **Height:** 828 meters (2,717 ft) including its spire, with **163 habitable floors** (plus 2 underground levels).\n' +
+              '• **Cost:** Roughly **$1.5 billion USD** (part of the $20B Downtown Dubai development).\n' +
+              '• **Timeline:** Construction began in January 2004 and it officially opened on **January 4, 2010** (designed by Skidmore, Owings & Merrill, lead architect Adrian Smith).\n' +
+              '• **Records & Facts:** Fastest double-deck elevators at **10 m/s** (~36 km/h), home to the world\'s highest observation deck (At The Top SKY on floor 148), Armani Hotel, luxury residences, and can be seen from ~95 km away on a clear day.'
+            : '🏙️ **برج خليفة** (وسط مدينة دبي، الإمارات) — أطول بناء صنعه الإنسان في التاريخ:\n' +
+              '• **الطول:** **828 متراً** (2,717 قدماً)، ويتكون من **163 طابقاً** فوق الأرض (بالإضافة لطابقين تحت الأرض).\n' +
+              '• **التكلفة:** حوالي **1.5 مليار دولار أمريكي** لبناء البرج نفسه.\n' +
+              '• **التاريخ والتصميم:** بدأ البناء في يناير 2004 وافتُتح رسمياً في **4 يناير 2010**، وصممته شركة SOM بقيادة المعماري أدريان سميث على شكل زهرة الصحراء (Hymenocallis) لمقاومة الرياح.\n' +
+              '• **أرقام قياسية:** يضم أسرع مصاعد في العالم بسرعة **10 أمتار/ثانية**، وأعلى منصة مشاهدة (الطابق 148)، وفندق أرماني، ويمكن رؤيته من مسافة تقارب 95 كم في الأجواء الصافية.';
+        }
+        if (typeof ahmadContext === 'object' && ahmadContext && ahmadContext.lastTopic === 'burj' && /كلف|تكلفه|سعر|بني|طول|كم طابق|وين|مصمم|معلوم|cost|tall|height|floor|where|who built|architect/.test(norm)) {
+          return isEn
+            ? '🏙️ **More about Burj Khalifa:**\n• Total height: **828 m** (163 floors).\n• Construction cost: **~$1.5 billion USD**.\n• Built between 2004 and 2010 by Samsung C&T, BESIX, and Arabtec for Emaar Properties.\n• It holds world records for tallest building, highest occupied floor, highest outdoor observation deck, and longest elevator travel distance.'
+            : '🏙️ **تفاصيل إضافية عن برج خليفة:**\n• الطول الكلي: **828 متراً** وعدد الطوابق **163 طابقاً**.\n• التكلفة: **~1.5 مليار دولار أمريكي**.\n• طوّرته شركة إعمار العقارية ونفّذه تحالف شركات بقيادة Samsung C&T.\n• يحمل أرقاماً قياسية عالمية: أطول مبنى، أعلى طابق مأهول، أعلى منصة مراقبة خارجية، وأطول مسافة مصعد في العالم.';
+        }
+
+        if (/اغني رجل|اغني شخص|اغني انسان|اغني واحد|اثري رجل|اثري شخص|richest person|richest man|wealthiest/.test(norm)) {
+          return isEn
+            ? '💰 **Who is the Richest Person in the World?**\n' +
+              '• **#1 Elon Musk:** Consistently ranks #1 globally (surpassing $300B–$400B+ depending on market swings). His wealth comes primarily from **Tesla** (electric vehicles & AI), **SpaceX** (rockets & Starlink satellites), **xAI**, and **X**.\n' +
+              '• **Top Contenders:**\n' +
+              '  - **Jeff Bezos** (Founder of Amazon & Blue Origin)\n' +
+              '  - **Larry Ellison** (Co-founder & CTO of Oracle)\n' +
+              '  - **Mark Zuckerberg** (CEO of Meta: Facebook, Instagram, WhatsApp)\n' +
+              '  - **Bernard Arnault** (Chairman of LVMH luxury group)\n' +
+              '• *Note:* Real-time rankings shift daily with stock market prices.'
+            : '💰 **أغنى رجل في العالم:**\n' +
+              '• **المركز الأول — إيلون ماسك (Elon Musk):** يتصدر قائمة أغنى شخص في العالم (تجاوزت ثروته 300–400 مليار دولار حسب حركة الأسهم)، وتأتي ثروته أساساً من شركاته **Tesla** (السيارات الكهربائية والذكاء الاصطناعي)، **SpaceX** (الصواريخ وإنترنت Starlink)، **xAI**، ومنصة **X**.\n' +
+              '• **أقرب المنافسين في المراتب الأولى:**\n' +
+              '  - **جيف بيزوس (Jeff Bezos):** مؤسس أمازون و Blue Origin.\n' +
+              '  - **لاري إليسون (Larry Ellison):** مؤسس شركة Oracle.\n' +
+              '  - **مارك زوكربيرغ (Mark Zuckerberg):** مؤسس Meta (فيسبوك، إنستغرام، واتساب).\n' +
+              '  - **برنارد أرنو (Bernard Arnault):** رئيس مجموعة LVMH للسلع الفاخرة.\n' +
+              '• *ملاحظة:* الترتيب يتحرك يومياً تبعاً لأسعار أسهم الشركات في البورصة.';
+        }
+
+        if (/gta\s*6|gta\s*vi|جي تي اي\s*6|قراند\s*6|جراند\s*6|جاتا\s*6/.test(norm)) {
+          return isEn
+            ? '🎮 **Grand Theft Auto VI (GTA 6):**\n' +
+              '• **Developer:** Rockstar Games (same studio behind GTA V and Red Dead Redemption 2).\n' +
+              '• **Map & Setting:** Set in the fictional state of **Leonida** (inspired by modern-day Florida), bringing back a massive, hyper-detailed **Vice City** (Miami), swamps, beaches, and multiple counties.\n' +
+              '• **Main Characters:** Two playable protagonists — **Lucia** (the series\' first female lead in the modern HD era) and her partner **Jason**, with a Bonnie & Clyde-inspired crime story.\n' +
+              '• **Platforms & Scale:** Announced for **PS5** and **Xbox Series X/S**. Its first trailer broke YouTube records (90M+ views in 24 hours) and it is widely expected to be the biggest entertainment launch in history.'
+            : '🎮 **لعبة GTA 6 (Grand Theft Auto VI):**\n' +
+              '• **المطوّر:** شركة **Rockstar Games** (نفس مطوّر GTA V و Red Dead Redemption 2).\n' +
+              '• **العالم والخريطة:** تدور في ولاية **Leonida** الخيالية (المستوحاة من فلوريدا)، وتعود فيها مدينة **Vice City** الشهيرة بتفاصيل واقعية ضخمة تشمل الشواطئ، المستنقعات، والمدن المحيطة.\n' +
+              '• **الأبطال والقصة:** بطلان رئيسيان يمكن اللعب بهما: **Lucia** و **Jason**، بقصة جريمة ومطاردات مستوحاة من أسلوب الثنائي الشهير بوني وكلايد.\n' +
+              '• **المنصات والضجة:** مُعلنة لأجهزة **PS5** و **Xbox Series X/S**. حطّم إعلانها الأول أرقام يوتيوب بأكثر من 90 مليون مشاهدة في 24 ساعة، وتُعد أضخم إطلاق ترفيهي منتظر في العالم.';
+        }
+
+        if (/توب\s*10|توب تن|افضل\s*10\s*العاب|احسن\s*10\s*العاب|اشهر\s*10\s*العاب|top\s*10\s*games|best\s*10\s*games|top\s*games/.test(norm)) {
+          return isEn
+            ? '🏆 **Top 10 Most Iconic & Popular Games:**\n' +
+              '1. **Minecraft** — Best-selling game ever (300M+ copies); infinite sandbox building & survival.\n' +
+              '2. **Grand Theft Auto V (GTA V)** — Over 200M copies sold; iconic open-world story & GTA Online.\n' +
+              '3. **Red Dead Redemption 2** — Masterpiece Wild West story with unmatched realism & detail.\n' +
+              '4. **The Witcher 3: Wild Hunt** — Legendary fantasy RPG with deep choices & expansions.\n' +
+              '5. **Elden Ring** — Award-winning open-world Soulslike by FromSoftware & George R.R. Martin.\n' +
+              '6. **The Legend of Zelda: Breath of the Wild** — Redefined open-world exploration & physics.\n' +
+              '7. **Fortnite** — Cultural phenomenon Battle Royale famous for building, live concerts & collabs.\n' +
+              '8. **PUBG / PUBG Mobile** — The game that popularized realistic 100-player Battle Royale.\n' +
+              '9. **Garena Free Fire** — Ultra-popular mobile Battle Royale with fast 10-min matches & character skills.\n' +
+              '10. **Roblox** — Massive user-generated platform with millions of player-made worlds & games.'
+            : '🏆 **قائمة أفضل وأشهر 10 ألعاب في العالم (Top 10 Games):**\n' +
+              '1. **ماين كرافت (Minecraft):** الأكثر مبيعاً في التاريخ (+300 مليون نسخة)؛ عالم مكعبات مفتوح للبناء والبقاء بلا حدود.\n' +
+              '2. **قراند 5 (GTA V):** باعت أكثر من 200 مليون نسخة؛ قصة 3 أبطال في لوس سانتوس مع عالم GTA Online الضخم.\n' +
+              '3. **ريد ديد ريدمبشن 2 (Red Dead Redemption 2):** تحفة الغرب المتوحش من Rockstar بأقوى واقعية وقصة في الألعاب.\n' +
+              '4. **ذا ويتشر 3 (The Witcher 3):** أسطورة ألعاب الـ RPG بقصة عميقة وعالم خيالي مليء بالاختيارات.\n' +
+              '5. **إلدن رينغ (Elden Ring):** لعبة العام 2022؛ عالم مفتوح مليء بالتحديات والزعماء الأسطوريين.\n' +
+              '6. **زيلدا: نفس البرية (Zelda: Breath of the Wild):** ثورة في حرية الاستكشاف والفيزياء على نينتندو.\n' +
+              '7. **فورتنايت (Fortnite):** ظاهرة عالمية في الباتل رويال تشتهر بالبناء والحفلات الحية والتعاونات.\n' +
+              '8. **ببجي (PUBG / PUBG Mobile):** اللعبة التي أطلقت موجة الباتل رويال الواقعية لـ 100 لاعب.\n' +
+              '9. **فري فاير (Free Fire):** ملكة الباتل رويال السريعة على الموبايل بمباريات 10 دقائق ومهارات الشخصيات.\n' +
+              '10. **روبلوكس (Roblox):** منصة ضخمة تضم ملايين الألعاب والعوالم التي يصممها اللاعبون أنفسهم.';
+        }
+
+        if (/ماين\s*كرافت|ماينكرافت|minecraft/.test(norm)) {
+          return isEn
+            ? '⛏️ **Minecraft — Complete Guide:**\n' +
+              '• **Creator & History:** Created in 2009 by Markus "Notch" Persson at **Mojang Studios** (full release November 2011). Microsoft acquired Mojang in 2014 for **$2.5 billion**.\n' +
+              '• **Record:** #1 best-selling video game of all time with **300+ million copies** sold across PC, consoles, and mobile.\n' +
+              '• **Game Modes:**\n' +
+              '  - **Survival:** Mine resources, craft tools, build shelters, and battle mobs (Creepers, Zombies, Endermen) to defeat the **Ender Dragon** & **Wither**.\n' +
+              '  - **Creative:** Unlimited blocks, flying, and building entire cities or Redstone computers.\n' +
+              '  - **Hardcore & Adventure:** One-life survival challenge and custom community maps.'
+            : '⛏️ **لعبة ماين كرافت (Minecraft):**\n' +
+              '• **التاريخ والمطوّر:** ابتكرها المبرمج السويدي ماركوس بيرسون (**Notch**) في استوديو **Mojang** عام 2009 وصدرت رسمياً في 2011، ثم اشترتها **مايكروسوفت** عام 2014 مقابل **2.5 مليار دولار**.\n' +
+              '• **الرقم القياسي:** أكثر لعبة مبيعاً في تاريخ البشرية بأكثر من **300 مليون نسخة**.\n' +
+              '• **أوضاع اللعب الرئيسية:**\n' +
+              '  - **البقاء (Survival):** جمع الموارد، صناعة الأدوات، ومواجهة الوحوش مثل الـ Creeper والوصول لعالم الـ End لهزيمة تنين الـ **Ender Dragon**.\n' +
+              '  - **الإبداع (Creative):** موارد لا نهائية مع الطيران لبناء مدن كاملة أو آلات ذكية بالـ Redstone.\n' +
+              '  - **الهاردكور (Hardcore):** تحدي البقاء بحياة واحدة فقط، بالإضافة لملايين السيرفرات والمودات.';
+        }
+
+        if (/ببجي|بوبجي|pubg/.test(norm)) {
+          return isEn
+            ? '🪖 **PUBG (PlayerUnknown\'s Battlegrounds) & PUBG Mobile:**\n' +
+              '• **Concept:** The pioneer realistic **Battle Royale** where **100 players** parachute onto an island, loot weapons, armor, and vehicles, and fight inside a shrinking safe zone ("Blue Zone") until only 1 player or squad survives (*"Winner Winner Chicken Dinner"*).\n' +
+              '• **Developers:** Created by Brendan Greene & **Krafton** (PC/Console in 2017); **PUBG Mobile** was developed by **Tencent / Lightspeed Studios** (2018) and became a global mobile esports giant with 1B+ downloads.\n' +
+              '• **Iconic Maps & Modes:** **Erangel** (classic 8x8 km), **Miramar** (desert), **Sanhok** (jungle), **Vikendi** (snow), **Livik** (fast 15-min map), plus **Metro Royale**, **TDM (4v4 Arena)**, and seasonal themed events.'
+            : '🪖 **لعبة ببجي (PUBG / PUBG Mobile):**\n' +
+              '• **الفكرة:** اللعبة التي أشعلت عالم الـ **Battle Royale** الواقعي؛ ينزل **100 لاعب** بالمظلات على جزيرة ويجمعون الأسلحة والدروع والمركبات ضمن دائرة أمان تتقلص تدريجياً حتى يبقى ناجٍ واحد أو سكواد واحد (*Winner Winner Chicken Dinner*).\n' +
+              '• **المطوّر:** ابتكرها Brendan Greene وطوّرتها شركة **Krafton** للكمبيوتر عام 2017، وأطلقت **Tencent** نسخة الموبايل **PUBG Mobile** عام 2018 لتتجاوز مليار تحميل عالمياً.\n' +
+              '• **أشهر الخرائط والأطوار:** خريطة **Erangel** الكلاسيكية، **Miramar** الصحراوية، **Sanhok** الاستوائية، **Vikendi** الثلجية، وخريطة **Livik** السريعة، بالإضافة لأطوار **المستودع (TDM 4v4)** و **Metro Royale** والبطولات العالمية.';
+        }
+
+        if (/فري\s*فاير|فريفاير|free\s*fire/.test(norm)) {
+          return isEn
+            ? '🔥 **Garena Free Fire:**\n' +
+              '• **Overview:** One of the world\'s most downloaded mobile Battle Royale games (over **1 billion+ downloads** on Google Play), famous for fast action and smooth performance even on budget phones.\n' +
+              '• **Match Format:** **50 players** drop onto an island for intense, fast-paced **10-minute** matches.\n' +
+              '• **What Makes It Unique:**\n' +
+              '  - **Character Skills:** Over 50 characters with special active/passive abilities (like **DJ Alok**, **Kelly**, **Chrono**, **K**, **Tatsuya**) plus **Pets** with bonus perks.\n' +
+              '  - **Game Modes:** Classic Battle Royale (Bermuda, Purgatory, Kalahari, NeXTerra), **Clash Squad (4v4)** ranked rounds, and **Lone Wolf (1v1 / 2v2)**.\n' +
+              '  - **Free Fire MAX:** Enhanced HD graphics version with cross-play with standard Free Fire.'
+            : '🔥 **لعبة فري فاير (Garena Free Fire):**\n' +
+              '• **نبذة:** من أضخم ألعاب الباتل رويال على الهواتف عالمياً وعربياً (تجاوزت **مليار تحميل** على متجر جوجل)، وتتميز بخفتها وسلاستها حتى على الأجهزة المتوسطة والضعيفة.\n' +
+              '• **نظام اللعب:** ينزل **50 لاعباً** في جولة سريعة وحماسية مدتها حوالي **10 دقائق** حتى الفوز (*Booyah!*).\n' +
+              '• **أبرز ما يميزها:**\n' +
+              '  - **نظام الشخصيات والمهارات:** أكثر من 50 شخصية بقدرات خاصة قابلة للدمج (مثل **Alok** و **Kelly** و **Chrono** و **Tatsuya**) بالإضافة للحيوانات الأليفة (Pets).\n' +
+              '  - **الأطوار والخرائط:** خرائط **Bermuda** و **Kalahari** و **Purgatory**، وطور **كلاش سكواد (Clash Squad 4v4)** التنافسي الشهير، وطور **الذئب الوحيد (1v1 / 2v2)**.\n' +
+              '  - **Free Fire MAX:** نسخة بجرافيكس عالية الدقة وتلعب مع نفس اللاعبين على النسخة العادية.';
+        }
+
+        // 7c. Smartphones Knowledge (iPhone & Samsung Galaxy — Hidden from capabilities list)
+        if (/ايفون\s*18|iphone\s*18/.test(norm)) {
+          return isEn
+            ? '📱 **iPhone 18 Series (2026):**\n' +
+              '• **iPhone 18 Pro (6.3") & 18 Pro Max (6.9"):** Launched in September 2026!\n' +
+              '  - **Chip & OS:** Apple **A20 Pro** (2nm) + Apple C2 modem + iOS 27 with advanced Apple Intelligence.\n' +
+              '  - **Camera & Battery:** 48MP main camera with **variable aperture**, plus up to **45 hours** of video playback on the Pro Max.\n' +
+              '  - **Official US Prices:** **iPhone 18 Pro** starts at **$1,199** (256GB) up to $2,399 (2TB); **18 Pro Max** starts at **$1,299** (256GB) up to $2,499 (2TB).\n' +
+              '• **Standard iPhone 18 & 18e:** Scheduled for Spring 2027 (expected around **$899** for iPhone 18 and **$699** for 18e with the 2nm A20 chip and 6.3" OLED).'
+            : '📱 **سلسلة آيفون 18 (iPhone 18 — 2026):**\n' +
+              '• **آيفون 18 برو (6.3 إنش) و 18 برو ماكس (6.9 إنش):** صدرت رسمياً في سبتمبر 2026:\n' +
+              '  - **المعالج والنظام:** معالج **A20 Pro** بدقة 2 نانومتر + مودم Apple C2 + نظام iOS 27 مع ذكاء Apple Intelligence.\n' +
+              '  - **الكاميرا والبطارية:** كاميرا رئيسية 48MP بفتحة عدسة متغيرة (Variable Aperture)، وبطارية تصل حتى **45 ساعة** تشغيل فيديو على البرو ماكس.\n' +
+              '  - **الأسعار الرسمية:** **iPhone 18 Pro** يبدأ من **1,199 دولار** (256GB) ويصل لـ 2,399 دولار (2TB)، و **18 Pro Max** يبدأ من **1,299 دولار** (256GB).\n' +
+              '• **آيفون 18 العادي و 18e:** متوقع إطلاقهما في ربيع 2027 (بسعر متوقع حوالي **899 دولار** للعادي و **699 دولار** لـ 18e مع معالج A20).';
+        }
+
+        if (/ايفون\s*17|iphone\s*17/.test(norm)) {
+          return isEn
+            ? '📱 **iPhone 17 — Specs & Price:**\n' +
+              '• **Display:** 6.3-inch Super Retina XDR OLED with **120Hz ProMotion**, **3,000 nits** peak brightness, and Ceramic Shield 2.\n' +
+              '• **Chip:** Apple **A19** (3nm) with hardware-accelerated ray tracing, Wi-Fi 7, and Bluetooth 6.\n' +
+              '• **Cameras:** Dual **48MP Fusion** (Main + Ultra Wide) + **18MP Center Stage** selfie camera with Dual Capture (front + back recording).\n' +
+              '• **Battery:** Up to **30 hours** video playback; 50% fast charge in 20 minutes.\n' +
+              '• **Price:** Launched at **$799** (256GB) and adjusted to **$899** in 2026.'
+            : '📱 **آيفون 17 (iPhone 17) — المواصفات والسعر:**\n' +
+              '• **الشاشة:** 6.3 إنش Super Retina XDR OLED بتردد **120Hz ProMotion** وسطوع **3,000 شمعة** مع زجاج Ceramic Shield 2.\n' +
+              '• **المعالج:** شريحة **Apple A19** (بدقة 3 نانومتر) مع دعم Wi-Fi 7 و Bluetooth 6.\n' +
+              '• **الكاميرات:** كاميرتان خلفيتان **48MP** (أساسية + واسعة جداً) + كاميرا سيلفي **18MP Center Stage** مع تصوير مزدوج (أمامي وخلفي معاً).\n' +
+              '• **البطارية:** حتى **30 ساعة** تشغيل فيديو، وشحن سريع 50% خلال 20 دقيقة.\n' +
+              '• **السعر:** نزل بسعر **799 دولار** لنسخة 256GB (وارتفع رسمياً إلى **899 دولار** في 2026).';
+        }
+
+        if (/s\s*26|اس\s*26/.test(norm)) {
+          return isEn
+            ? '📱 **Samsung Galaxy S26 Series (2026):**\n' +
+              '• **Galaxy S26 (Base):** 6.3" Dynamic AMOLED 2X (120Hz, 2,600 nits), **Exynos 2600 (2nm)**, **12GB RAM**, 256/512GB, triple camera (50+10+12MP), **4,300 mAh** battery, Android 16 / One UI 8.5 + Galaxy AI. Price: **~$900** (around $730–$900 depending on market).\n' +
+              '• **Galaxy S26 Ultra:** 6.9" Dynamic LTPO AMOLED 2X (120Hz) with built-in **Privacy Display**, **Snapdragon 8 Elite Gen 5 (3nm)**, 12/16GB RAM, **200MP** (f/1.4) + 50MP 5x + 10MP 3x + 50MP Ultra Wide, **5,000 mAh**, built-in **S Pen**. Price: **~$1,299** (256GB) / ~$1,100–$1,390 in regional markets.'
+            : '📱 **سلسلة سامسونج Galaxy S26 (إصدار 2026):**\n' +
+              '• **Galaxy S26 العادي:** شاشة 6.3 إنش Dynamic AMOLED 2X بتردد 120Hz، معالج **Exynos 2600** (بدقة 2 نانومتر)، **12GB رام**، تخزين 256/512GB، كاميرا ثلاثية (50+10+12MP)، بطارية **4,300 mAh**، أندرويد 16 وواجهة One UI 8.5 مع Galaxy AI. السعر العالمي حوالي **900 دولار** (وببعض الأسواق العربية بين **730–900 دولار**).\n' +
+              '• **Galaxy S26 Ultra:** شاشة 6.9 إنش مع ميزة **Privacy Display** لحماية الخصوصية، معالج **Snapdragon 8 Elite Gen 5** (3 نانومتر)، 12/16GB رام، كاميرا **200MP** بفتحة f/1.4، بطارية **5,000 mAh**، وقلم **S Pen** مدمج. السعر الرسمي حوالي **1,300 دولار** لنسخة 256GB (وبالأسواق العربية بين **1,100–1,390 دولار**).';
+        }
+
+        if (/s\s*25|اس\s*25/.test(norm)) {
+          return isEn
+            ? '📱 **Samsung Galaxy S25 (2025) — Specs & Price:**\n' +
+              '• **Display:** 6.2-inch Dynamic AMOLED 2X, 120Hz, 2,600 nits, Gorilla Glass Victus 2.\n' +
+              '• **Chip & RAM:** **Snapdragon 8 Elite for Galaxy** (3nm) with **12GB RAM** (up from 8GB on S24) and 7 years of OS updates.\n' +
+              '• **Cameras & Battery:** 50MP main (OIS) + 12MP Ultra Wide + 10MP 3x Telephoto, 12MP selfie, **4,000 mAh** battery.\n' +
+              '• **Price:** Launched at **$799** (128GB) / **$859** (256GB); available now around **$630–$700**.'
+            : '📱 **سامسونج Galaxy S25 (إصدار 2025) — المواصفات والسعر:**\n' +
+              '• **الشاشة:** 6.2 إنش Dynamic AMOLED 2X بتردد 120Hz وسطوع 2,600 شمعة.\n' +
+              '• **المعالج والرام:** معالج **Snapdragon 8 Elite for Galaxy** (3 نانومتر) مع **12GB رام** ودعم 7 سنوات تحديثات.\n' +
+              '• **الكاميرا والبطارية:** خلفية ثلاثية (50MP أساسية + 12MP واسعة + 10MP تقريب 3x)، سيلفي 12MP، وبطارية **4,000 mAh**.\n' +
+              '• **السعر:** نزل بسعر **799 دولار** (128GB) و **859 دولار** (256GB)، وحالياً سعره بالسوق حوالي **630–700 دولار**.';
+        }
+
+        if (/s\s*24|اس\s*24/.test(norm)) {
+          return isEn
+            ? '📱 **Samsung Galaxy S24 (2024) — Specs & Price:**\n' +
+              '• **Display:** 6.2-inch Dynamic AMOLED 2X, 120Hz, 2,600 nits, IP68 water/dust resistance.\n' +
+              '• **Chip & RAM:** Snapdragon 8 Gen 3 (or Exynos 2400 depending on region) with **8GB RAM** and full **Galaxy AI** features.\n' +
+              '• **Cameras & Battery:** 50MP main + 12MP Ultra Wide + 10MP 3x Telephoto, **4,000 mAh** battery.\n' +
+              '• **Price:** Launched at **$799** (128GB) / **$859** (256GB); current market price around **$550–$650**.'
+            : '📱 **سامسونج Galaxy S24 (إصدار 2024) — المواصفات والسعر:**\n' +
+              '• **الشاشة:** 6.2 إنش Dynamic AMOLED 2X بتردد 120Hz وسطوع 2,600 شمعة، مقاوم للماء والغبار IP68.\n' +
+              '• **المعالج والرام:** Snapdragon 8 Gen 3 (أو Exynos 2400 حسب المنطقة) مع **8GB رام** وميزات **Galaxy AI**.\n' +
+              '• **الكاميرا والبطارية:** 50MP أساسية + 12MP واسعة + 10MP زوم 3x، وبطارية **4,000 mAh**.\n' +
+              '• **السعر:** نزل بسعر **799 دولار** (128GB)، وحالياً سعره بالسوق حوالي **550–650 دولار**.';
+        }
+
+        if (/ايفون|آيفون|iphone/.test(norm)) {
+          return isEn
+            ? '📱 **Apple iPhone Lineup Quick Guide:**\n' +
+              '• **iPhone 18 Pro / Pro Max (2026):** A20 Pro (2nm) chip, variable-aperture 48MP camera, from **$1,199 / $1,299**.\n' +
+              '• **iPhone 17 (2025/2026):** A19 chip, 6.3" 120Hz OLED, dual 48MP cameras, **$799–$899**.\n' +
+              'Ask me specifically about **iPhone 17** or **iPhone 18** for full specs!'
+            : '📱 **ملخص هواتف آيفون الحديثة:**\n' +
+              '• **آيفون 18 برو / برو ماكس (2026):** معالج A20 Pro (2nm)، كاميرا 48MP بفتحة متغيرة، يبدأ من **1,199 / 1,299 دولار**.\n' +
+              '• **آيفون 17:** معالج A19، شاشة 6.3 إنش 120Hz، كاميرتين 48MP، بسعر **799–899 دولار**.\n' +
+              'اسألني عن **آيفون 18** أو **آيفون 17** بالتحديد لأعطيك كامل المواصفات!';
+        }
+
+        if (/سامسونج|جالكسي|جلاكسي|samsung|galaxy/.test(norm)) {
+          return isEn
+            ? '📱 **Samsung Galaxy S-Series Quick Guide:**\n' +
+              '• **Galaxy S26 / S26 Ultra (2026):** Latest flagships (Exynos 2600 / SD 8 Elite Gen 5, ~$900 / $1,299).\n' +
+              '• **Galaxy S25 (2025):** SD 8 Elite, 12GB RAM, ~$630–$799.\n' +
+              '• **Galaxy S24 (2024):** SD 8 Gen 3 / Exynos 2400, 8GB RAM, ~$550–$650.\n' +
+              'Ask me specifically about **S26**, **S25**, or **S24** for full details!'
+            : '📱 **ملخص سلسلة سامسونج Galaxy S:**\n' +
+              '• **S26 / S26 Ultra (2026):** أحدث جيل (900$ للعادي / 1,300$ للألترا).\n' +
+              '• **S25 (2025):** معالج Snapdragon 8 Elite و 12GB رام (حوالي 630–799$).\n' +
+              '• **S24 (2024):** معالج SD 8 Gen 3 و 8GB رام (حوالي 550–650$).\n' +
+              'اسألني عن **S26** أو **S25** أو **S24** بالتحديد لأعطيك كامل التفاصيل!';
+        }
+
         // 8. Natural Social Replies (Salam, Greetings, Farewells, How are you, Thanks)
         var userCall = profile.name ? (' ' + profile.name) : '';
         if (/السلام عليكم|سلام عليكم|وعليكم السلام/.test(norm)) {
