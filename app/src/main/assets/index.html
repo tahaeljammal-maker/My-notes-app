@@ -5293,6 +5293,31 @@
           if (u) localStorage.setItem(ONLINE_USER_KEY, JSON.stringify(u));
           else localStorage.removeItem(ONLINE_USER_KEY);
         } catch (e) {}
+        if (u) syncFcmTokenToProfile();
+      }
+      var _lastSyncedFcm = '';
+      window.__onFcmToken = async function (token) {
+        if (!token || !onlineUser || !onlineUser.userId) return;
+        if (_lastSyncedFcm === token) return;
+        try {
+          var savedTok = localStorage.getItem('vaunter_fcm_tok_' + onlineUser.userId) || '';
+          if (savedTok === token) { _lastSyncedFcm = token; return; }
+          var rows = await awListRows(TABLE_PROFILES, [
+            { method: 'equal', attribute: 'userId', values: [onlineUser.userId] }
+          ]);
+          var prof = rows.find(function (r) { return r.userId === onlineUser.userId; });
+          if (prof && prof.$id) {
+            await awUpdateRow(TABLE_PROFILES, prof.$id, { fcmToken: token });
+            _lastSyncedFcm = token;
+            try { localStorage.setItem('vaunter_fcm_tok_' + onlineUser.userId, token); } catch (e) {}
+          }
+        } catch (e) {}
+      };
+      function syncFcmTokenToProfile() {
+        if (!onlineUser) return;
+        if (window.AndroidPush && typeof window.AndroidPush.requestToken === 'function') {
+          try { window.AndroidPush.requestToken(); } catch (e) {}
+        }
       }
       function copyTextValue(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -5600,6 +5625,7 @@
       }
       function renderFriendsArea() {
         updateSettingsOnlineUI();
+        if (onlineUser && !_lastSyncedFcm) syncFcmTokenToProfile();
         if (!onlineUser) {
           friendsAuthCard.style.display = 'flex';
           friendsDashWrap.style.display = 'none';
@@ -6241,6 +6267,7 @@
       });
 
       loadOnlineUser();
+      if (onlineUser) setTimeout(syncFcmTokenToProfile, 1200);
       updateSettingsOnlineUI();
 
       function updateXpHud() {
